@@ -15,6 +15,12 @@ type ComparisonItem = {
   rightImage: string;
   description: string;
 };
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return Object.keys(encyclopediaData).map(id => ({ id }));
+}
+
 export default function EncyclopediaPage({
   params,
 }: {

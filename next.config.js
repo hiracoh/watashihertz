@@ -1,5 +1,24 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      { source: '/content/results', destination: '/content', permanent: false },
+    ];
+  },
+  async rewrites() {
+    return {
+      // Keep plain /content prerendered and retain the existing query URLs.
+      beforeFiles: [
+        { type: 'query', key: 'q' },
+        { type: 'query', key: 'tag' },
+        { type: 'query', key: 'tab', value: '(?!articles$).+' },
+      ].map(condition => ({
+        source: '/content',
+        destination: '/content/results',
+        has: [condition],
+      })),
+    };
+  },
   images: {
     remotePatterns: [
       // note の画像CDN（主にこの2つ）
