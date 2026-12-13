@@ -1,33 +1,89 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import type { AnimationEvent, SyntheticEvent } from 'react';
+import type { AnimationEvent, CSSProperties, SyntheticEvent } from 'react';
 import cards from '@/data/cards.json';
 import { isPaid } from '@/lib/plan';
 import CardItem from '@/components/CardItem';
 import styles from './page.module.css';
 
 const REVEAL_MARGIN = 96;
+const IMAGE_WAIT_MS = 800;
 const seenCards = new Set<string>();
+const decodingImages = new WeakSet<HTMLImageElement>();
 
-function revealWhenImageSettles(event: SyntheticEvent<HTMLElement>) {
-  if (!(event.target instanceof HTMLImageElement)) return;
+function finishImage(img: HTMLImageElement, ready: boolean) {
+  const tile = img.closest<HTMLElement>('[data-image="pending"]');
+  if (!tile) return;
 
-  const tile = event.target.closest<HTMLElement>('[data-reveal="waiting"]');
-  if (tile) tile.dataset.reveal = 'ready';
+  if (tile.dataset.reveal === 'waiting') {
+    delete tile.dataset.image;
+    tile.dataset.reveal = 'ready';
+  } else if (ready) {
+    tile.dataset.image = 'late';
+  } else {
+    delete tile.dataset.image;
+  }
+}
+
+function decodeImage(img: HTMLImageElement) {
+  if (!img.closest('[data-image="pending"]') || decodingImages.has(img)) return;
+
+  const src = img.currentSrc;
+  decodingImages.add(img);
+  const done = () => {
+    decodingImages.delete(img);
+    if (!img.isConnected) return;
+    if (img.currentSrc === src) finishImage(img, img.naturalWidth > 0);
+    else if (img.complete && img.naturalWidth > 0) decodeImage(img);
+  };
+
+  if (img.decode) void img.decode().then(done, done);
+  else done();
+}
+
+function imageLoaded(event: SyntheticEvent<HTMLElement>) {
+  if (event.target instanceof HTMLImageElement) decodeImage(event.target);
+}
+
+function imageFailed(event: SyntheticEvent<HTMLElement>) {
+  if (event.target instanceof HTMLImageElement) finishImage(event.target, false);
 }
 
 function startFallback(event: AnimationEvent<HTMLElement>) {
   const tile = event.target;
   if (tile instanceof HTMLElement && tile.dataset.reveal === 'waiting') {
-    // Keep the same CSS animation running if the image arrives after the fallback starts.
+    // The text fade continues if the image arrives while the fallback is playing.
     tile.dataset.reveal = 'fallback';
   }
 }
 
 function finishReveal(event: AnimationEvent<HTMLElement>) {
-  const tile = event.target;
-  if (tile instanceof HTMLElement) delete tile.dataset.reveal;
+  const target = event.target;
+  if (target instanceof HTMLImageElement) {
+    const tile = target.closest<HTMLElement>('[data-image="late"]');
+    if (tile) delete tile.dataset.image;
+  } else if (target instanceof HTMLElement) {
+    delete target.dataset.reveal;
+  }
+}
+
+function prepareTile(tile: HTMLElement, wait: number) {
+  const img = tile.querySelector('img');
+  if (!img || (img.complete && !img.naturalWidth)) {
+    if (wait) tile.dataset.reveal = 'ready';
+    return;
+  }
+
+  if (wait) {
+    if (wait !== IMAGE_WAIT_MS) tile.style.setProperty('--card-image-wait', `${wait}ms`);
+    tile.dataset.reveal = 'waiting';
+  } else if (img.complete) {
+    return;
+  }
+
+  tile.dataset.image = 'pending';
+  if (img.complete) decodeImage(img);
 }
 
 export default function CardsPage() {
@@ -38,32 +94,38 @@ export default function CardsPage() {
   const searched = useRef(false);
 
   useEffect(() => {
-    if (!grid.current || searched.current || !window.IntersectionObserver ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const list = grid.current;
+    if (!list) return;
+    if (searched.current || !window.IntersectionObserver ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      list.dataset.revealStarted = '';
+      return;
+    }
 
     const revealObserver = new IntersectionObserver(entries => {
       if (searched.current) return;
 
+      // Keep the initial wait budget tied to the first paint, including hydration time.
+      const starting = list.dataset.revealStarted === undefined;
+      const elapsed = starting ? list.getAnimations?.()[0]?.currentTime : null;
+      const initialWait = typeof elapsed === 'number' ? Math.max(0, IMAGE_WAIT_MS - elapsed) : 0;
       for (const entry of entries) {
         if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
-        revealObserver.unobserve(entry.target);
         const tile = entry.target;
+        revealObserver.unobserve(tile);
         const id = tile.dataset.cardId;
         if (!id || seenCards.has(id)) continue;
         seenCards.add(id);
 
-        // The initial viewport keeps its server-rendered content visible.
-        if (!entry.rootBounds || entry.boundingClientRect.top < entry.rootBounds.bottom - REVEAL_MARGIN) continue;
-
-        const img = tile.querySelector('img');
-        tile.dataset.reveal = img && !img.complete ? 'waiting' : 'ready';
+        const belowViewport = entry.rootBounds &&
+          entry.boundingClientRect.top >= entry.rootBounds.bottom - REVEAL_MARGIN;
+        prepareTile(tile, belowViewport ? IMAGE_WAIT_MS : initialWait);
       }
+      if (starting) list.dataset.revealStarted = '';
     }, { rootMargin: `0px 0px ${REVEAL_MARGIN}px 0px` });
 
     observer.current = revealObserver;
-    grid.current.querySelectorAll<HTMLElement>('[data-card-id]').forEach(tile => {
-      if (!seenCards.has(tile.dataset.cardId ?? '')) revealObserver.observe(tile);
-    });
+    list.querySelectorAll<HTMLElement>('[data-card-id]').forEach(tile => revealObserver.observe(tile));
 
     return () => {
       revealObserver.disconnect();
@@ -88,9 +150,13 @@ export default function CardsPage() {
     if (!searched.current) {
       searched.current = true;
       observer.current?.disconnect();
-      grid.current?.querySelectorAll<HTMLElement>('[data-reveal]').forEach(tile => {
-        delete tile.dataset.reveal;
-      });
+      if (grid.current) {
+        grid.current.dataset.revealStarted = '';
+        grid.current.querySelectorAll<HTMLElement>('[data-reveal], [data-image]').forEach(tile => {
+          delete tile.dataset.reveal;
+          delete tile.dataset.image;
+        });
+      }
     }
     setQ(next);
   }
@@ -115,8 +181,9 @@ export default function CardsPage() {
       <section
         ref={grid}
         className={styles.grid}
-        onLoadCapture={revealWhenImageSettles}
-        onErrorCapture={revealWhenImageSettles}
+        style={{ '--card-image-wait': `${IMAGE_WAIT_MS}ms` } as CSSProperties}
+        onLoadCapture={imageLoaded}
+        onErrorCapture={imageFailed}
         onAnimationStart={startFallback}
         onAnimationEnd={finishReveal}
       >

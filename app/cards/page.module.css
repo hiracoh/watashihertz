@@ -34,6 +34,17 @@
   }
 }
 
+/* One startup clock covers the server-rendered list until the observer takes over. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .grid:not([data-reveal-started]) {
+    animation: startup var(--card-image-wait) steps(1, end) both;
+  }
+
+  .grid:not([data-reveal-started]) .tile {
+    opacity: var(--card-startup-opacity, 1);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .tile[data-reveal="ready"] {
     animation: reveal 300ms ease-out;
@@ -41,8 +52,22 @@
 
   .tile[data-reveal="waiting"],
   .tile[data-reveal="fallback"] {
-    animation: revealAfterWait 300ms ease-out 180ms both;
+    animation: revealAfterWait 300ms ease-out var(--card-image-wait) both;
   }
+
+  .tile[data-image="pending"] img {
+    /* Fail open if the image event or decoding never settles. */
+    animation: imageAfterWait 180ms ease-out 8s both;
+  }
+
+  .tile[data-image="late"] img {
+    animation: imageIn 180ms ease-out both;
+  }
+}
+
+@keyframes startup {
+  from { --card-startup-opacity: 0; }
+  to { --card-startup-opacity: 1; }
 }
 
 /* Separate names restart the fade from zero when an image arrives during the wait. */
@@ -54,4 +79,14 @@
 @keyframes revealAfterWait {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes imageAfterWait {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes imageIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
