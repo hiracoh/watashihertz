@@ -1,0 +1,57 @@
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+}
+
+.tile {
+  min-width: 0;
+}
+
+/* Reserve CardItem's existing layout before its runtime styles are mounted. */
+@media (min-width: 601px) {
+  .tile > :global(.card) {
+    aspect-ratio: 63 / 88;
+    grid-template-rows: 12% 64% 24%;
+  }
+
+  .tile :global(.imgWrap) {
+    height: 100%;
+    max-height: calc(100% - 12px);
+  }
+}
+
+@media (max-width: 600px) {
+  .tile :global(.imgWrap) {
+    height: 44vw;
+    max-height: 260px;
+  }
+
+  .tile :global(.desc) {
+    overflow: visible !important;
+    -webkit-line-clamp: unset !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile[data-reveal="ready"] {
+    animation: reveal 300ms ease-out;
+  }
+
+  .tile[data-reveal="waiting"],
+  .tile[data-reveal="fallback"] {
+    animation: revealAfterWait 300ms ease-out 180ms both;
+  }
+}
+
+/* Separate names restart the fade from zero when an image arrives during the wait. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealAfterWait {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
