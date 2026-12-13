@@ -1,3 +1,4 @@
+import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
 import Link from 'next/link';
 import encyclopedias from '@/data/encyclopedias.json';
@@ -17,7 +18,7 @@ const magazineCopyFont = Noto_Serif_JP({
 
 export default function EncyclopediasPage() {
   return (
-    <main
+    <ContentReveal as="main" kind="book"
       style={{
         maxWidth: 1200,
         margin: '0 auto',
@@ -74,7 +75,7 @@ export default function EncyclopediasPage() {
               textDecoration: 'none',
             }}
           >
-            <article>
+            <article data-reveal-unit data-reveal-initial="">
               {/* 本の表紙 */}
 {book.type === 'magazine' ? (
   <div
@@ -353,6 +354,6 @@ WebkitTextStroke: '0.3px rgba(35,18,10,0.35)',
           </Link>
         ))}
       </section>
-    </main>
+    </ContentReveal>
   );
 }

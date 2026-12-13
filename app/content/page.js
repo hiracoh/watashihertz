@@ -1,3 +1,4 @@
+import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
 import articlesData from '../../data/articles.json';
 
@@ -147,7 +148,7 @@ style={{
           </div>
 
           {/* ④ カード一覧 */}
-          <div
+          <ContentReveal kind="article"
             style={{
               display: 'grid',
               gap: '1rem',
@@ -155,8 +156,10 @@ style={{
               marginTop: '1rem',
             }}
           >
-            {articles.map(a => (
+            {articles.map((a, index) => (
               <article
+                data-reveal-unit
+                data-reveal-initial={index < 3 ? '' : undefined}
                 key={a.link}
                 style={{ background: 'var(--card)', border: '1px solid var(--border-soft)', borderRadius: 12, overflow: 'hidden' }}
               >
@@ -265,7 +268,7 @@ style={{
                 </div>
               </article>
             ))}
-          </div>
+          </ContentReveal>
 
           <p style={{ color: 'var(--text-subtle)', fontSize: 13, marginTop: '0.75rem' }}>
             すべての記事：{' '}

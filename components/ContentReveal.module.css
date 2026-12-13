@@ -1,0 +1,46 @@
+@keyframes appear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes ready {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lateMark {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .scope :global([data-reveal-initial]),
+  .scope :global([data-unit-state="waiting"]),
+  .scope :global([data-unit-state="ready"]) {
+    animation: appear var(--unit-fade, 220ms) ease-out var(--unit-wait) backwards;
+  }
+
+  .scope :global([data-unit-state="ready"]) {
+    animation-name: ready;
+    animation-delay: 0ms;
+  }
+
+  .scope[data-content-reveal="book"] :global([data-book-mark="pending"]) {
+    opacity: 0 !important;
+  }
+
+  .scope[data-content-reveal="book"] :global([data-book-mark="late"]) {
+    animation: lateMark 180ms ease-out;
+  }
+
+  .scope :global([data-reveal-unit]:focus-within) {
+    animation: none;
+  }
+}
+
+/* Keep the approved desktop motion. On narrower screens use the card-list fade. */
+@media (max-width: 768px) {
+  .scope[data-content-reveal="article"],
+  .scope[data-content-reveal="book"] {
+    --unit-fade: 300ms;
+  }
+}

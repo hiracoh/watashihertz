@@ -1,3 +1,4 @@
+import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -85,7 +86,7 @@ items.forEach((item) => {
 });
 
 return (
-  <main
+  <ContentReveal as="main" kind="spread"
   className={styles.paperPage}
   style={{
         maxWidth: 1200,
@@ -108,7 +109,7 @@ return (
       </Link>
 
       {/* ===== あらすじページ ===== */}
-      <article
+      <article data-reveal-unit data-reveal-initial=""
   className={styles.introPage}
   style={{
           position: 'relative',
@@ -309,7 +310,7 @@ return (
       : styles.encyclopediaGridSingle
   }
 >        {group.items.map((item) => (
-          <article
+          <article data-reveal-unit
             key={item.id}
             style={{
               padding: 24,
@@ -396,7 +397,7 @@ return (
     }}
   >
     {comparisons.map((comparison, index) => (
-      <article
+      <article data-reveal-unit
         key={index}
         className={styles.comparisonSpread}
       >
@@ -437,6 +438,6 @@ return (
 {comparisons.length > 0 &&
   renderInterludes('after', 'comparisons')}
 
-    </main>
+    </ContentReveal>
   );
 }

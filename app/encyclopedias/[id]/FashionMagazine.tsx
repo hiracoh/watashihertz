@@ -1,5 +1,7 @@
 'use client';
 
+import ContentReveal from '@/components/ContentReveal';
+
 import Image from 'next/image';
 import { Fragment } from 'react';
 import InterludeBlock from './InterludeBlock';
@@ -80,7 +82,7 @@ export default function FashionMagazine({
       ));
 
   return (
-    <main className="magazinePage">
+    <ContentReveal as="main" kind="spread" className="magazinePage">
       {renderInterludes('before', 'items')}
       {/* 雑誌上部 */}
      
@@ -93,7 +95,7 @@ export default function FashionMagazine({
     )}
 
     {book.magazineIntro.title && (
-      <h2 className="magazineIntroTitle">
+      <h2 className="magazineIntroTitle" style={{ fontFamily: zenOldMincho.style.fontFamily }}>
         {book.magazineIntro.title}
       </h2>
     )}
@@ -109,7 +111,7 @@ export default function FashionMagazine({
 {book.items.map((item) => (
   <Fragment key={item.id}>
     {renderInterludes('before', `item:${item.id}`)}
-    <article className="fashionArticle">
+    <article data-reveal-unit className="fashionArticle">
       <div className="fashionHeading">
   <div className="fashionHeadingMeta">
     <span className="fashionHeadingNumber">
@@ -404,7 +406,6 @@ export default function FashionMagazine({
 
 .magazineIntroTitle {
   margin: 0 0 44px;
-  font-family: ${zenOldMincho.style.fontFamily};
   font-size: 34px;
   line-height: 1.5;
   font-weight: 600;
@@ -747,6 +748,6 @@ export default function FashionMagazine({
           }
         }
       `}</style>
-    </main>
+    </ContentReveal>
   );
 }
