@@ -2,7 +2,7 @@ import './globals.css';
 import ContentDropdown from '../components/ContentDropdown';
 import { Zen_Maru_Gothic } from 'next/font/google';
 
-const zenMaru = Zen_Maru_Gothic({ subsets: ['latin'], weight: ['400','500','700'] });
+const zenMaru = Zen_Maru_Gothic({ subsets: ['latin'], weight: ['400','500','700'], preload: false });
 
 export const metadata = {
   title: 'ワタシヘルツ',
