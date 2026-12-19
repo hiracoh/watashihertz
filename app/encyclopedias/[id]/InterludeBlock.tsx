@@ -137,7 +137,7 @@ borderBottom: design.borderBottom
   } as CSSProperties;
 
   return (
-    <section className={styles.interlude} style={variables}>
+    <section data-reveal-unit className={styles.interlude} style={variables}>
       {interlude.label && (
         <div className={styles.label}>{interlude.label}</div>
       )}

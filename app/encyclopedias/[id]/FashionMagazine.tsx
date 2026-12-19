@@ -87,7 +87,7 @@ export default function FashionMagazine({
       {/* 雑誌上部 */}
      
 {book.magazineIntro && (
-  <section className="magazineIntro">
+  <section data-reveal-unit data-reveal-initial="" className="magazineIntro">
     {book.magazineIntro.label && (
       <div className="magazineIntroLabel">
         {book.magazineIntro.label}
@@ -108,10 +108,10 @@ export default function FashionMagazine({
   </section>
 )}
 
-{book.items.map((item) => (
+{book.items.map((item, index) => (
   <Fragment key={item.id}>
     {renderInterludes('before', `item:${item.id}`)}
-    <article data-reveal-unit className="fashionArticle">
+    <article data-reveal-unit data-reveal-initial={!book.magazineIntro && index === 0 ? '' : undefined} className="fashionArticle">
       <div className="fashionHeading">
   <div className="fashionHeadingMeta">
     <span className="fashionHeadingNumber">

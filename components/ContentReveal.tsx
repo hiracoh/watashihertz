@@ -20,6 +20,7 @@ export default function ContentReveal({ as: Root = 'div', kind, ...props }: Prop
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const pending = new Map<HTMLElement, () => void>();
+    let firstObservation = true;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting || !(entry.target instanceof HTMLElement)) continue;
@@ -27,6 +28,14 @@ export default function ContentReveal({ as: Root = 'div', kind, ...props }: Prop
         observer.unobserve(unit);
 
         const initial = unit.hasAttribute('data-reveal-initial');
+        if (kind === 'spread' && !initial) {
+          // Preserve content already on screen when the page hydrates or restores scroll.
+          if (!firstObservation || entry.boundingClientRect.top >= window.innerHeight) {
+            unit.dataset.unitState = 'entered';
+          }
+          continue;
+        }
+
         const onScreen = entry.boundingClientRect.top < window.innerHeight;
         // Never hide an item that has already become visible during hydration.
         const alreadyVisible = onScreen && getComputedStyle(unit).opacity !== '0';
@@ -71,7 +80,8 @@ export default function ContentReveal({ as: Root = 'div', kind, ...props }: Prop
         unit.addEventListener('error', check, true);
         check();
       }
-    }, { rootMargin: '0px 0px 96px 0px' });
+      firstObservation = false;
+    }, { rootMargin: kind === 'spread' ? '0px' : '0px 0px 96px 0px' });
 
     container.querySelectorAll('[data-reveal-unit]').forEach(unit => observer.observe(unit));
     return () => {

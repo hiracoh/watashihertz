@@ -12,6 +12,11 @@
   from { opacity: 0; }
 }
 
+@keyframes enterSpread {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .scope :global([data-reveal-initial]),
   .scope :global([data-unit-state="waiting"]),
@@ -37,10 +42,21 @@
   }
 }
 
+.scope[data-content-reveal="spread"] {
+  --unit-fade: 280ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scope[data-content-reveal="spread"] :global([data-unit-state="entered"]:not(:focus-within)) {
+    animation: enterSpread var(--unit-fade) ease-out;
+  }
+}
+
 /* Keep the approved desktop motion. On narrower screens use the card-list fade. */
 @media (max-width: 768px) {
   .scope[data-content-reveal="article"],
-  .scope[data-content-reveal="book"] {
+  .scope[data-content-reveal="book"],
+  .scope[data-content-reveal="spread"] {
     --unit-fade: 300ms;
   }
 }
