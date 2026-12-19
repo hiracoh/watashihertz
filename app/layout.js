@@ -1,4 +1,5 @@
 import './globals.css';
+import MenuLink from '../components/MenuLink';
 import ContentDropdown from '../components/ContentDropdown';
 import { Zen_Maru_Gothic } from 'next/font/google';
 
@@ -21,9 +22,9 @@ export default function RootLayout({ children }) {
           background:'var(--ivory)', position:'sticky', top:0, zIndex:1000
         }}>
           <nav style={{ display:'flex', gap:'1rem', alignItems:'center' }}>
-            <a href="/" style={{ fontWeight:700, textDecoration:'none', color:'var(--ink)' }}>ワタシヘルツ</a>
+            <MenuLink href="/" style={{ fontWeight:700, textDecoration:'none', color:'var(--ink)' }}>ワタシヘルツ</MenuLink>
             <div style={{ display:'flex', gap:'0.75rem' }}>
-              <a href="/plans" style={{ textDecoration:'none', color:'#444' }}>プラン</a>
+              <MenuLink href="/plans" style={{ textDecoration:'none', color:'#444' }}>プラン</MenuLink>
               <ContentDropdown />
             </div>
           </nav>

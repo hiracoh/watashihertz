@@ -1,9 +1,17 @@
 'use client';
 
-import { useState } from 'react';
+import MenuLink from './MenuLink';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
 
 export default function ContentDropdown() {
   const [open, setOpen] = useState(false);
+  const trigger = useRef(null);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   return (
     <div
@@ -18,10 +26,15 @@ export default function ContentDropdown() {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') setOpen(false);
+        if (event.key === 'Escape' && open) {
+          event.preventDefault();
+          setOpen(false);
+          trigger.current?.focus();
+        }
       }}
     >
       <button
+        ref={trigger}
         type="button"
         className="content-dropdown-trigger"
         aria-expanded={open}
@@ -32,9 +45,9 @@ export default function ContentDropdown() {
       </button>
       {open && (
         <div className="content-dropdown-list" id="content-dropdown-links">
-          <a href="/content">記事</a>
-          <a href="/encyclopedias">図鑑</a>
-          <a href="/cards">カード</a>
+          <MenuLink href="/content" onNavigate={() => setOpen(false)}>記事</MenuLink>
+          <MenuLink href="/encyclopedias" onNavigate={() => setOpen(false)}>図鑑</MenuLink>
+          <MenuLink href="/cards" onNavigate={() => setOpen(false)}>カード</MenuLink>
         </div>
       )}
     </div>
