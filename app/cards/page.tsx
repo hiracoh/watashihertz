@@ -90,7 +90,7 @@ export default function CardsPage() {
   const paidCards = useMemo(() => (cards as any[]).filter(isPaid), []);
   const [q, setQ] = useState('');
   const grid = useRef<HTMLElement>(null);
-  const observer = useRef<IntersectionObserver>();
+  const observer = useRef<IntersectionObserver | undefined>(undefined);
   const searched = useRef(false);
 
   useEffect(() => {

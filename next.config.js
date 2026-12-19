@@ -20,6 +20,8 @@ const nextConfig = {
     };
   },
   images: {
+    // Preserve the refresh interval for images updated at an existing URL.
+    minimumCacheTTL: 60,
     remotePatterns: [
       // note の画像CDN（主にこの2つ）
       { protocol: 'https', hostname: 'assets.st-note.com' },

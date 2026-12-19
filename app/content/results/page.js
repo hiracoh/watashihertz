@@ -4,12 +4,14 @@ function firstValue(value) {
   return (Array.isArray(value) ? value[0] : value) ?? '';
 }
 
-export default function ContentResultsPage({ searchParams }) {
+export default async function ContentResultsPage({ searchParams }) {
+  const { tab, q, tag } = await searchParams;
+
   return (
     <ArticleContent
-      tab={firstValue(searchParams.tab) || 'articles'}
-      q={firstValue(searchParams.q).trim().toLowerCase()}
-      tag={firstValue(searchParams.tag).trim()}
+      tab={firstValue(tab) || 'articles'}
+      q={firstValue(q).trim().toLowerCase()}
+      tag={firstValue(tag).trim()}
     />
   );
 }

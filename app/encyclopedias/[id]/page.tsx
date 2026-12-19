@@ -21,13 +21,14 @@ export function generateStaticParams() {
   return Object.keys(encyclopediaData).map(id => ({ id }));
 }
 
-export default function EncyclopediaPage({
+export default async function EncyclopediaPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
   const book =
-    encyclopediaData[params.id as keyof typeof encyclopediaData];
+    encyclopediaData[id as keyof typeof encyclopediaData];
 
   if (!book) {
   notFound();
