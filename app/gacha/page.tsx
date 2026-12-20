@@ -1,70 +1,435 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
-import cards from '@/data/cards.json';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { CSSProperties } from 'react';
 import CardItem from '@/components/CardItem';
+import cards from '@/data/cards.json';
+import styles from './page.module.css';
 
-// 端末ごとのキー（初回のみ保存）
-function getOrCreateUserKey() {
-  if (typeof window === 'undefined') return 'guest';
-  const k = localStorage.getItem('userKey');
-  if (k) return k;
-  const nk = crypto?.randomUUID?.() ?? String(Math.random());
-  localStorage.setItem('userKey', nk);
-  return nk;
+const DRAW_KEY = 'watashihertz:gacha:draw';
+const DAY_MS = 24 * 60 * 60 * 1000;
+const JST_OFFSET_MS = 9 * 60 * 60 * 1000;
+const CARDS_PER_GROUP = 10;
+const MOTION_TIMINGS = {
+  shuffling: { collect: 250, collectStep: 13, mix: 470, deal: 300, dealStep: 27 },
+  'changing-range': { collect: 155, collectStep: 6, mix: 0, deal: 210, dealStep: 14 },
+} as const;
+type DeckMotion = keyof typeof MOTION_TIMINGS;
+const REVEAL_LIFT_MS = 440;
+const REVEAL_HOLD_MS = 210;
+const IMAGE_TIMEOUT_MS = 7000;
+
+const cardsById = new Map(cards.map(card => [card.id, card]));
+const cardIds = [...cardsById.keys()];
+
+type Card = (typeof cards)[number];
+type Entrance = { centerX: number; centerY: number; width: number; height: number };
+type Session = { day: string; cardId: string | null; entrance?: Entrance };
+
+function japanDay(now = Date.now()) {
+  return new Date(now + JST_OFFSET_MS).toISOString().slice(0, 10);
 }
 
-// JSTの日付（YYYY-MM-DD）
-function todayJST() {
-  const parts = new Intl.DateTimeFormat('ja-JP', {
-    timeZone: 'Asia/Tokyo',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date());
-  const y = parts.find(p => p.type === 'year')?.value;
-  const m = parts.find(p => p.type === 'month')?.value;
-  const d = parts.find(p => p.type === 'day')?.value;
-  return `${y}-${m}-${d}`;
-}
-
-// FNV風ハッシュ（手軽な32bit）
-function hash32(s: string) {
-  let h = 2166136261 >>> 0;
-  for (let i = 0; i < s.length; i++) {
-    h ^= s.charCodeAt(i);
-    h = Math.imul(h, 16777619);
+function readDraw(day: string) {
+  const stored = localStorage.getItem(DRAW_KEY);
+  if (!stored) return null;
+  try {
+    const draw = JSON.parse(stored);
+    return draw?.day === day && typeof draw.cardId === 'string' ? draw.cardId : null;
+  } catch {
+    return null;
   }
-  return h >>> 0;
+}
+
+function shuffle(ids: string[]) {
+  const order = [...ids];
+  const random = new Uint32Array(1);
+  const range = 2 ** 32;
+
+  for (let index = order.length - 1; index > 0; index--) {
+    const count = index + 1;
+    const limit = range - (range % count);
+    // Rejection sampling avoids modulo bias when count does not divide the range.
+    do {
+      crypto.getRandomValues(random);
+    } while (random[0] >= limit);
+    const other = random[0] % count;
+    [order[index], order[other]] = [order[other], order[index]];
+  }
+  return order;
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function Deck({ onDraw }: { onDraw: (cardId: string, entrance: Entrance) => void }) {
+  const [order, setOrder] = useState(() => shuffle(cardIds));
+  const [group, setGroup] = useState(0);
+  const [mode, setMode] = useState<'stack' | 'spread'>('stack');
+  const [phase, setPhase] = useState<'ready' | DeckMotion | 'saving'>('ready');
+  const [shuffleMessage, setShuffleMessage] = useState('');
+  const busy = useRef(false);
+  const timer = useRef<number | undefined>(undefined);
+  const stack = useRef<HTMLDivElement>(null);
+  const hand = useRef<HTMLDivElement>(null);
+  const groupCount = Math.ceil(order.length / CARDS_PER_GROUP);
+  const groupStart = (index: number) =>
+    Math.min(index * CARDS_PER_GROUP, Math.max(0, order.length - CARDS_PER_GROUP));
+  const start = groupStart(group);
+  const end = Math.min(start + CARDS_PER_GROUP, order.length);
+  const remaining = order.length - (end - start);
+  const locked = phase !== 'ready';
+  const spread = mode === 'spread';
+  const staggerCount = end - start - 1;
+  const motion = phase === 'shuffling' || phase === 'changing-range' ? phase : undefined;
+  const timing = MOTION_TIMINGS[motion ?? 'shuffling'];
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  function playMotion(kind: DeckMotion) {
+    const message = kind === 'shuffling' ? '山札をシャッフルしました。' : '';
+    setShuffleMessage('');
+    if (prefersReducedMotion()) {
+      setShuffleMessage(message);
+      return;
+    }
+
+    busy.current = true;
+    const { collect, collectStep, mix, deal, dealStep } = MOTION_TIMINGS[kind];
+    const collectEnd = spread ? collect + collectStep * staggerCount : 0;
+    const dealStart = collectEnd + mix;
+    const duration = dealStart + (spread ? deal + dealStep * staggerCount : 0);
+    const pile = stack.current?.getBoundingClientRect();
+    if (pile?.width && hand.current) {
+      // Read the layout once before writing any offsets. CSS moves the cards from there.
+      const slots = Array.from(hand.current.querySelectorAll('button'), button => ({
+        button,
+        rect: button.getBoundingClientRect(),
+      }));
+      slots.forEach(({ button, rect }, index) => {
+        button.style.setProperty('--stack-x', `${pile.left + pile.width / 2 - rect.left - rect.width / 2}px`);
+        button.style.setProperty('--stack-y', `${pile.top + pile.height / 2 - rect.top - rect.height / 2}px`);
+        button.style.setProperty('--stack-scale', String(pile.width / rect.width));
+        button.style.setProperty('--collect-delay', `${(staggerCount - index) * collectStep}ms`);
+        button.style.setProperty('--deal-delay', `${dealStart + index * dealStep}ms`);
+      });
+    }
+    setPhase(kind);
+    timer.current = window.setTimeout(() => {
+      busy.current = false;
+      setPhase('ready');
+      setShuffleMessage(message);
+    }, duration);
+  }
+
+  function shuffleDeck() {
+    if (busy.current) return;
+    setOrder(shuffle(order));
+    playMotion('shuffling');
+  }
+
+  function choose(position: number, button: HTMLButtonElement) {
+    if (busy.current) return;
+    const cardId = order[position];
+    if (cardId === undefined) return;
+
+    busy.current = true;
+    setPhase('saving');
+    const card = button.firstElementChild ?? button;
+    const rect = card.getBoundingClientRect();
+    onDraw(cardId, {
+      centerX: window.scrollX + rect.left + rect.width / 2,
+      centerY: window.scrollY + rect.top + rect.height / 2,
+      width: rect.width,
+      height: rect.height,
+    });
+  }
+
+  function changeGroup(next: number) {
+    if (busy.current || next === group || next < 0 || next >= groupCount) return;
+    playMotion('changing-range');
+    setGroup(next);
+  }
+
+  if (!order.length) return <p className={styles.notice}>カードを準備中です。</p>;
+
+  return (
+    <>
+      <div className={styles.toolbar}>
+        <h2>山札 <span>{order.length}枚</span></h2>
+        <button type="button" className={styles.control} onClick={shuffleDeck} aria-disabled={locked}>
+          <span aria-hidden="true">⤨</span> シャッフル
+        </button>
+      </div>
+      <div className={styles.modes} role="group" aria-label="カードの引き方">
+        {([
+          ['stack', '山札から引く'],
+          ['spread', '広げて選ぶ'],
+        ] as const).map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            className={styles.control}
+            aria-pressed={mode === value}
+            aria-disabled={locked}
+            onClick={() => {
+              if (busy.current) return;
+              setShuffleMessage('');
+              setMode(value);
+            }}
+          >{label}</button>
+        ))}
+      </div>
+      <div
+        className={`${styles.stage} ${styles.pickStage}`}
+        data-spread={spread}
+        data-motion={motion}
+        style={{
+          '--collect-duration': `${timing.collect}ms`,
+          '--mix-duration': `${timing.mix}ms`,
+          '--mix-delay': `${spread ? timing.collect + timing.collectStep * staggerCount : 0}ms`,
+          '--deal-duration': `${timing.deal}ms`,
+        } as CSSProperties}
+      >
+        <div className={styles.pile} data-empty={spread && remaining === 0}>
+          <div ref={stack} className={styles.stack} data-single={order.length === 1}>
+            {spread ? (
+              <div className={styles.cardBack} aria-hidden="true" />
+            ) : (
+              <button
+                type="button"
+                className={styles.stackButton}
+                aria-label="山札の一番上を引く"
+                aria-disabled={locked}
+                onClick={event => choose(0, event.currentTarget)}
+              ><span className={styles.cardBack} aria-hidden="true" /></button>
+            )}
+          </div>
+          <span className={styles.pileLabel}>
+            {spread ? (remaining > 0 ? `残り ${remaining}枚` : '') : '山札を押して1枚引く'}
+          </span>
+        </div>
+        {spread && (
+          <div ref={hand} className={styles.hand} role="group" aria-label="広げたカード">
+            {order.slice(start, end).map((_, index) => {
+              const position = start + index;
+              return (
+                <button
+                  key={index}
+                  type="button"
+                  className={styles.cardSlot}
+                  aria-label={`${position + 1}番目のカードを引く`}
+                  aria-disabled={locked}
+                  onClick={event => choose(position, event.currentTarget)}
+                >
+                  <span className={styles.cardBack} aria-hidden="true" />
+                </button>
+              );
+            })}
+          </div>
+        )}
+      </div>
+      {spread && (
+        <div className={styles.pager} role="group" aria-label="山札の表示範囲">
+          <button
+            type="button"
+            className={styles.control}
+            onClick={() => changeGroup(group - 1)}
+            aria-label="前の範囲"
+            aria-disabled={locked || group === 0}
+          >←</button>
+          <label className={styles.range}>
+            <span>表示する位置</span>
+            <select value={group} onChange={event => changeGroup(Number(event.target.value))} aria-disabled={locked}>
+              {Array.from({ length: groupCount }, (_, index) => (
+                <option key={index} value={index}>
+                  {groupStart(index) + 1}〜{Math.min(groupStart(index) + CARDS_PER_GROUP, order.length)}番
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            className={styles.control}
+            onClick={() => changeGroup(group + 1)}
+            aria-label="次の範囲"
+            aria-disabled={locked || group + 1 === groupCount}
+          >→</button>
+        </div>
+      )}
+      <p className={styles.srOnly} role="status">{shuffleMessage || (spread ? `${start + 1}〜${end}番を表示中` : '')}</p>
+    </>
+  );
+}
+
+function CardReveal({ card, entrance }: { card: Card; entrance?: Entrance }) {
+  const [imageState, setImageState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
+  const [pauseDone, setPauseDone] = useState(!entrance);
+  const result = useRef<HTMLDivElement>(null);
+  const reveal = useRef<HTMLDivElement>(null);
+  const turned = pauseDone && imageState !== 'loading';
+
+  useLayoutEffect(() => {
+    const element = reveal.current;
+    if (!element || !entrance || prefersReducedMotion()) return;
+    const rect = element.getBoundingClientRect();
+    // Keep the takeoff aligned with the selected slot if the browser scrolls during the view change.
+    element.style.setProperty('--pick-x', `${entrance.centerX - window.scrollX - rect.left - rect.width / 2}px`);
+    element.style.setProperty('--pick-y', `${entrance.centerY - window.scrollY - rect.top - rect.height / 2}px`);
+    element.style.setProperty('--pick-scale-x', String(entrance.width / rect.width));
+    element.style.setProperty('--pick-scale-y', String(entrance.height / rect.height));
+    element.style.setProperty('--lift-duration', `${REVEAL_LIFT_MS}ms`);
+    element.dataset.lift = 'true';
+    return () => { delete element.dataset.lift; };
+  }, [entrance]);
+
+  useEffect(() => {
+    if (entrance) result.current?.focus({ preventScroll: true });
+    const liftAndHold = entrance && !prefersReducedMotion() ? REVEAL_LIFT_MS + REVEAL_HOLD_MS : 0;
+    const pause = window.setTimeout(() => setPauseDone(true), liftAndHold);
+    const timeout = window.setTimeout(() => {
+      setImageState(state => state === 'loading' ? 'unavailable' : state);
+    }, IMAGE_TIMEOUT_MS);
+    return () => {
+      window.clearTimeout(pause);
+      window.clearTimeout(timeout);
+    };
+  }, [entrance]);
+
+  return (
+    <>
+      <div className={styles.stage} ref={result} tabIndex={-1} role="group" aria-label="抽選結果">
+        <div ref={reveal} className={styles.reveal}>
+          <div className={styles.turner} data-turned={turned}>
+            <div className={`${styles.revealBack} ${styles.cardBack}`} aria-hidden="true" />
+            <div className={styles.front} aria-hidden={!turned}>
+              <CardItem
+                card={card}
+                imageDisplay={{
+                  sizes: '(max-width: 420px) calc(100vw - 100px), 292px',
+                  loading: 'eager',
+                  onLoad: () => setImageState(state => state === 'loading' ? 'ready' : state),
+                  onError: () => setImageState('unavailable'),
+                  unavailable: imageState === 'unavailable',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+      <p className={styles.resultNote} role="status">
+        {turned ? <><span className={styles.srOnly}>{card.name}。</span>今日のカードは何度でも見返せます。</> : 'カードをめくっています…'}
+      </p>
+    </>
+  );
 }
 
 export default function GachaPage() {
-  const [userKey, setUserKey] = useState('guest');
-  useEffect(() => setUserKey(getOrCreateUserKey()), []);
+  const [session, setSession] = useState<Session | 'storage-error' | null>(null);
 
-  const pool = useMemo(() => cards as any[], []);
-  const today = useMemo(() => todayJST(), []);
-  const card = useMemo(() => {
-    if (!pool.length) return null;
-    const idx = hash32(`${today}-${userKey}`) % pool.length;
-    return pool[idx];
-  }, [pool, today, userKey]);
+  const showSession = useCallback((next: Session) => {
+    setSession(current =>
+      current && current !== 'storage-error' && current.day === next.day && current.cardId === next.cardId
+        ? current : next,
+    );
+  }, []);
 
-  if (!card) return <main style={{ padding: 24 }}>カード準備中です。</main>;
+  useEffect(() => {
+    let midnightTimer: number;
+
+    function refresh() {
+      window.clearTimeout(midnightTimer);
+      const now = Date.now();
+      const day = japanDay(now);
+      try {
+        showSession({ day, cardId: readDraw(day) });
+      } catch {
+        setSession('storage-error');
+      }
+      const untilMidnight = DAY_MS - ((now + JST_OFFSET_MS) % DAY_MS);
+      midnightTimer = window.setTimeout(refresh, untilMidnight);
+    }
+
+    function handleStorage(event: StorageEvent) {
+      if (event.key === DRAW_KEY || event.key === null) refresh();
+    }
+
+    refresh();
+    window.addEventListener('focus', refresh);
+    window.addEventListener('pageshow', refresh);
+    window.addEventListener('storage', handleStorage);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      window.clearTimeout(midnightTimer);
+      window.removeEventListener('focus', refresh);
+      window.removeEventListener('pageshow', refresh);
+      window.removeEventListener('storage', handleStorage);
+      document.removeEventListener('visibilitychange', refresh);
+    };
+  }, [showSession]);
+
+  async function drawCard(expectedDay: string, cardId: string, entrance: Entrance) {
+    function save() {
+      const day = japanDay();
+      const existing = readDraw(day);
+      if (existing !== null || day !== expectedDay) {
+        showSession({ day, cardId: existing });
+        return;
+      }
+      localStorage.setItem(DRAW_KEY, JSON.stringify({ day, cardId }));
+      showSession({ day, cardId, entrance });
+    }
+
+    try {
+      if (navigator.locks) {
+        await navigator.locks.request(DRAW_KEY, save);
+      } else {
+        save();
+      }
+    } catch {
+      setSession('storage-error');
+    }
+  }
+
+  const currentDraw = session && session !== 'storage-error' ? session.cardId : null;
+  const card = currentDraw !== null ? cardsById.get(currentDraw) : undefined;
 
   return (
-    <main style={{ maxWidth: 720, margin: '0 auto', padding: 16 }}>
-      <header style={{ marginBottom: 12 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 800, margin: 0 }}>今日の1枚</h1>
-        <p style={{ opacity: 0.7, fontSize: 12, marginTop: 4 }}>{today}</p>
+    <section className={styles.page} aria-labelledby="gacha-title">
+      <header className={styles.intro}>
+        <h1 id="gacha-title">今日の一枚</h1>
+        <p>今日の意識をふんわり彩る</p>
       </header>
-
-      {/* ← ここでCardItemを使うので、/cards と同じ見た目・挙動になります */}
-      <CardItem card={card as any} />
-
-      <p style={{ fontSize: 12, opacity: 0.6, marginTop: 8 }}>
-        ※ 端末ごとのキー＋JST基準で日替わり固定です。
+      <div className={styles.table}>
+        {session === null ? (
+          <p className={styles.notice} role="status">山札を準備しています…</p>
+        ) : session === 'storage-error' ? (
+          <p className={styles.notice} role="alert">結果を保存できません。ブラウザのサイトデータの保存を許可して、再読み込みしてください。</p>
+        ) : card ? (
+          <CardReveal key={`${session.day}:${card.id}`} card={card} entrance={session.entrance} />
+        ) : currentDraw !== null ? (
+          <p className={styles.notice} role="status">今日引いたカードを表示できません。明日またお試しください。</p>
+        ) : (
+          <Deck key={session.day} onDraw={(id, entrance) => void drawCard(session.day, id, entrance)} />
+        )}
+      </div>
+      {process.env.NODE_ENV === 'development' && currentDraw !== null && (
+        <div className={styles.devReset}>
+          <button type="button" onClick={() => {
+            try {
+              localStorage.removeItem(DRAW_KEY);
+              showSession({ day: japanDay(), cardId: null });
+            } catch {
+              setSession('storage-error');
+            }
+          }}>今日の結果をリセット（開発用）</button>
+        </div>
+      )}
+      <p className={styles.rule}>
+        <span>無料・ログイン不要。</span> <span>1日1回、日本時間の午前0時に更新。</span>
       </p>
-    </main>
+      <noscript><p className={styles.rule}>カードを引くにはJavaScriptを有効にしてください。</p></noscript>
+    </section>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 
-export default function MenuLink({ href, style, children, onNavigate }) {
+/** @param {{ href: string, className?: string, style?: import('react').CSSProperties, children: import('react').ReactNode, onNavigate?: () => void }} props */
+export default function MenuLink({ href, className, style, children, onNavigate }) {
   const router = useRouter();
 
   function navigate(event) {
@@ -16,5 +17,5 @@ export default function MenuLink({ href, style, children, onNavigate }) {
     router.push(href);
   }
 
-  return <a href={href} style={style} onClick={navigate}>{children}</a>;
+  return <a href={href} className={className} style={style} onClick={navigate}>{children}</a>;
 }

@@ -109,6 +109,26 @@ body {
 }
 
 
+.site-header {
+  padding: 1rem clamp(0.65rem, 3vw, 1.25rem);
+}
+
+.site-nav,
+.site-nav-links {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.site-nav {
+  flex-wrap: wrap;
+  gap: 0.5rem clamp(0.5rem, 2vw, 1rem);
+}
+
+.site-nav-links {
+  gap: clamp(0.4rem, 1.75vw, 0.75rem);
+}
+
 /* 全ページ共通：コンテンツのドロップダウン */
 .content-dropdown {
   position: relative;

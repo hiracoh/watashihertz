@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import type { ImageProps } from 'next/image';
 
 type Card = {
   id: string;
@@ -9,6 +10,10 @@ type Card = {
   description?: string; // 1〜3文想定
   message?: string;     // 旧フィールド（後方互換）
   tags?: string[];
+};
+
+type ImageDisplay = Pick<ImageProps, 'sizes' | 'loading' | 'onLoad' | 'onError'> & {
+  unavailable?: boolean;
 };
 
 function paletteFromTags(tags: string[] = []) {
@@ -69,7 +74,7 @@ const NOISE_SVG_DATAURI =
 <circle cx='6' cy='6' r='0.5' fill='rgba(0,0,0,0.03)'/>\
 </svg>\")";
 
-export default function CardItem({ card }: { card: Card }) {
+export default function CardItem({ card, imageDisplay }: { card: Card; imageDisplay?: ImageDisplay }) {
   const title = card.name || (card.message ? String(card.message).slice(0, 18) : 'カード');
   const desc = card.description || card.message || '';
   const tags = card.tags || [];
@@ -162,14 +167,21 @@ export default function CardItem({ card }: { card: Card }) {
           zIndex: 1,
         }}
       >
-        <Image
-          src={card.image}
-          alt={title}
-          fill
-          sizes="(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw"
-          style={{ objectFit: 'contain' }}
-          priority={false}
-        />
+        {imageDisplay?.unavailable ? (
+          <span>画像を表示できません</span>
+        ) : (
+          <Image
+            src={card.image}
+            alt={title}
+            fill
+            sizes={imageDisplay?.sizes ?? '(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw'}
+            style={{ objectFit: 'contain' }}
+            priority={false}
+            loading={imageDisplay?.loading}
+            onLoad={imageDisplay?.onLoad}
+            onError={imageDisplay?.onError}
+          />
+        )}
       </div>
 
       {/* タグ＋説明 */}

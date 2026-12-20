@@ -5,6 +5,7 @@ import type { AnimationEvent, CSSProperties, SyntheticEvent } from 'react';
 import cards from '@/data/cards.json';
 import { isPaid } from '@/lib/plan';
 import CardItem from '@/components/CardItem';
+import MenuLink from '@/components/MenuLink';
 import styles from './page.module.css';
 
 const REVEAL_MARGIN = 96;
@@ -163,6 +164,13 @@ export default function CardsPage() {
 
   return (
     <main style={{ padding: 24, maxWidth: 1200, margin: '0 auto' }}>
+      <MenuLink href="/gacha" className={styles.todayCardLink}>
+        <span className={styles.todayCardBack} aria-hidden="true" />
+        <span className={styles.todayCardCopy}>
+          <strong>今日の一枚</strong>
+          <span>今日の意識をふんわり彩る</span>
+        </span>
+      </MenuLink>
       <div style={{ marginBottom: 16 }}>
         <input
           value={q}

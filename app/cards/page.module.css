@@ -1,3 +1,61 @@
+.todayCardLink {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: var(--radius);
+  color: var(--ink);
+  text-decoration: none;
+  transition: background-color 180ms ease-out, box-shadow 180ms ease-out, transform 180ms ease-out;
+}
+
+.todayCardBack {
+  flex: 0 0 2rem;
+  aspect-ratio: 2 / 3;
+  border-radius: 0.22rem;
+  background: #573139;
+}
+
+.todayCardCopy {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.todayCardCopy span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+@media (hover: hover) {
+  .todayCardLink:hover {
+    background-color: #eee8dc;
+    box-shadow: 0 5px 16px rgb(52 37 24 / 10%);
+    transform: translateY(-2px);
+  }
+}
+
+.todayCardLink:active {
+  background-color: #eee8dc;
+}
+
+.todayCardLink:focus-visible {
+  outline: 2px solid #65523d;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todayCardLink {
+    transition: none;
+  }
+
+  .todayCardLink:hover {
+    transform: none;
+  }
+}
+
 .grid {
   display: grid;
   gap: 16px;

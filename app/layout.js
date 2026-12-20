@@ -17,15 +17,16 @@ export default function RootLayout({ children }) {
   return (
     <html lang="ja">
       <body className={zenMaru.className}>
-        <header style={{
-          padding:'1rem 1.25rem', borderBottom:'1px solid var(--line)',
+        <header className="site-header" style={{
+          borderBottom:'1px solid var(--line)',
           background:'var(--ivory)', position:'sticky', top:0, zIndex:1000
         }}>
-          <nav style={{ display:'flex', gap:'1rem', alignItems:'center' }}>
+          <nav className="site-nav">
             <MenuLink href="/" style={{ fontWeight:700, textDecoration:'none', color:'var(--ink)' }}>ワタシヘルツ</MenuLink>
-            <div style={{ display:'flex', gap:'0.75rem' }}>
-              <MenuLink href="/plans" style={{ textDecoration:'none', color:'#444' }}>プラン</MenuLink>
+            <div className="site-nav-links">
+              <MenuLink href="/gacha" style={{ textDecoration:'none', color:'#444' }}>今日の一枚</MenuLink>
               <ContentDropdown />
+              <MenuLink href="/plans" style={{ textDecoration:'none', color:'#444' }}>サポート</MenuLink>
             </div>
           </nav>
         </header>
