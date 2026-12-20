@@ -25,7 +25,7 @@
 .table {
   --table-ink: #faf3e4;
   --table-muted: #dedfca;
-  --card-back-image: none;
+  --card-back-image: url('/forest-earth-card-back.svg');
   --card-width: 21rem;
   padding: clamp(0.75rem, 3vw, 2rem);
   border: 1px solid #32442b;
@@ -128,33 +128,10 @@
   place-items: center;
   isolation: isolate;
   overflow: hidden;
-  border: 1px solid #d4a891;
+  border: 1px solid transparent;
   border-radius: inherit;
-  background:
-    var(--card-back-image) center / cover no-repeat,
-    repeating-linear-gradient(135deg, #ffe4cb17 0 1px, transparent 1px 6px),
-    radial-gradient(ellipse at 40% 40%, #a06064, #573139);
-  box-shadow: 0 5px 12px #1e1317a0, inset 0 0 0 3px #39262f92;
-}
-
-.cardBack::before {
-  position: absolute;
-  inset: clamp(4px, 1vw, 8px);
-  border: 1px solid #f4d2b88a;
-  border-radius: 0.3rem;
-  content: '';
-}
-
-.cardBack::after {
-  position: absolute;
-  width: 32%;
-  aspect-ratio: 1;
-  border: 1px solid #f6d8b4;
-  border-radius: 25% 50% 25% 50%;
-  background: #d2a08845;
-  box-shadow: inset 0 0 0 3px #f5d3ae38, 0 0 0 4px #f5d3ae23;
-  transform: rotate(45deg);
-  content: '';
+  background: var(--card-back-image) center / 100% 100% no-repeat border-box;
+  box-shadow: 0 5px 12px #1e1317a0;
 }
 
 .cardSlot .cardBack {
@@ -250,10 +227,9 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  border: 1px solid #d4a891;
+  border: 1px solid transparent;
   border-radius: inherit;
-  background: linear-gradient(135deg, #8e565c, #633940);
-  box-shadow: inset -2px -2px 0 #4b2932;
+  background: var(--card-back-image) center / 100% 100% no-repeat border-box;
   content: "";
 }
 
