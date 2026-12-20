@@ -367,16 +367,6 @@
   }
 }
 
-.devReset {
-  margin-top: 0.75rem;
-  text-align: center;
-}
-
-.devReset button {
-  min-height: 44px;
-  font: inherit;
-}
-
 .pager {
   display: flex;
   align-items: flex-end;

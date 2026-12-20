@@ -414,19 +414,6 @@ export default function GachaPage() {
           <Deck key={session.day} onDraw={(id, entrance) => void drawCard(session.day, id, entrance)} />
         )}
       </div>
-      {/* Remove this preview control and its handler before release. */}
-      {process.env.NODE_ENV === 'development' && currentDraw !== null && (
-        <div className={styles.devReset}>
-          <button type="button" onClick={() => {
-            try {
-              localStorage.removeItem(DRAW_KEY);
-              showSession({ day: japanDay(), cardId: null });
-            } catch {
-              setSession('storage-error');
-            }
-          }}>もう一度引く</button>
-        </div>
-      )}
       <p className={styles.rule}>
         <span>無料・ログイン不要。</span> <span>1日1回、日本時間の午前0時に更新。</span>
       </p>
