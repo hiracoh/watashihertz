@@ -29,10 +29,6 @@
     animation-delay: 0ms;
   }
 
-  .scope[data-content-reveal="book"] :global([data-book-mark="pending"]) {
-    opacity: 0 !important;
-  }
-
   .scope[data-content-reveal="book"] :global([data-book-mark="late"]) {
     animation: lateMark 180ms ease-out;
   }

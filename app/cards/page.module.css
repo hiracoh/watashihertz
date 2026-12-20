@@ -126,11 +126,6 @@
     animation: revealAfterWait 300ms ease-out var(--card-image-wait) both;
   }
 
-  .tile[data-image="pending"] img {
-    /* Fail open if the image event or decoding never settles. */
-    animation: imageAfterWait 180ms ease-out 8s both;
-  }
-
   .tile[data-image="late"] img {
     animation: imageIn 180ms ease-out both;
   }
@@ -150,11 +145,6 @@
 @keyframes revealAfterWait {
   from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes imageAfterWait {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 @keyframes imageIn {

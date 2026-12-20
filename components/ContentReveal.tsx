@@ -20,6 +20,17 @@ export default function ContentReveal({ as: Root = 'div', kind, ...props }: Prop
         window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const pending = new Map<HTMLElement, () => void>();
+    const pendingMarks = new WeakSet<HTMLImageElement>();
+    function revealMark(event: Event) {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement) || !pendingMarks.delete(image)) return;
+      const unit = image.closest('[data-reveal-unit]');
+      if (image.naturalWidth && unit && getComputedStyle(unit).opacity !== '0') {
+        image.dataset.bookMark = 'late';
+      }
+    }
+    if (kind === 'book') container.addEventListener('load', revealMark, true);
+
     let firstObservation = true;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
@@ -39,42 +50,35 @@ export default function ContentReveal({ as: Root = 'div', kind, ...props }: Prop
         const onScreen = entry.boundingClientRect.top < window.innerHeight;
         // Never hide an item that has already become visible during hydration.
         const alreadyVisible = onScreen && getComputedStyle(unit).opacity !== '0';
-        if (alreadyVisible && kind !== 'book') continue;
-        if (!alreadyVisible && (!initial || !onScreen)) unit.dataset.unitState = 'waiting';
 
         const images = Array.from(unit.querySelectorAll('img'));
-        const pendingMarks = kind === 'book' ? images.filter(img => !img.complete) : [];
-        for (const image of pendingMarks) image.dataset.bookMark = 'pending';
+        if (kind === 'book') {
+          for (const image of images) {
+            if (!image.complete) pendingMarks.add(image);
+          }
+        }
+        if (alreadyVisible) continue;
+        if (!initial || !onScreen) unit.dataset.unitState = 'waiting';
+
         const remove = () => {
           window.clearTimeout(timeout);
           unit.removeEventListener('load', check, true);
           unit.removeEventListener('error', check, true);
           pending.delete(unit);
         };
-        const fonts = kind === 'book' && document.fonts?.status === 'loading'
-          ? document.fonts.ready : undefined;
         let settling = false;
         function check() {
           if (settling || !pending.has(unit) || images.some(img => !img.complete)) return;
           settling = true;
           const decodes = images.map(img => img.naturalWidth && img.decode?.());
-          void Promise.allSettled([...decodes, fonts]).then(() => {
+          void Promise.allSettled(decodes).then(() => {
             if (!pending.has(unit)) return;
             remove();
-            const revealTogether = !alreadyVisible && getComputedStyle(unit).opacity === '0';
-            for (const image of pendingMarks) {
-              if (image.naturalWidth && !revealTogether) image.dataset.bookMark = 'late';
-              else delete image.dataset.bookMark;
-            }
-            // Keep the fallback fade running if the book is already being shown.
-            if (revealTogether) unit.dataset.unitState = 'ready';
+            // Keep the fallback fade running if the unit is already being shown.
+            if (getComputedStyle(unit).opacity === '0') unit.dataset.unitState = 'ready';
           });
         }
-        // Books track a late mark separately, without extending the whole-cover wait.
-        const timeout = window.setTimeout(() => {
-          remove();
-          for (const image of pendingMarks) delete image.dataset.bookMark;
-        }, kind === 'book' ? 8000 : budget);
+        const timeout = window.setTimeout(remove, budget);
         pending.set(unit, remove);
         unit.addEventListener('load', check, true);
         unit.addEventListener('error', check, true);
@@ -87,6 +91,7 @@ export default function ContentReveal({ as: Root = 'div', kind, ...props }: Prop
     return () => {
       observer.disconnect();
       pending.forEach(remove => remove());
+      container.removeEventListener('load', revealMark, true);
       container.querySelectorAll<HTMLElement>('[data-book-mark]').forEach(image => {
         delete image.dataset.bookMark;
       });

@@ -13,14 +13,14 @@ const IMAGE_WAIT_MS = 800;
 const seenCards = new Set<string>();
 const decodingImages = new WeakSet<HTMLImageElement>();
 
-function finishImage(img: HTMLImageElement, ready: boolean) {
+function finishImage(img: HTMLImageElement, fadeLate = false) {
   const tile = img.closest<HTMLElement>('[data-image="pending"]');
   if (!tile) return;
 
   if (tile.dataset.reveal === 'waiting') {
     delete tile.dataset.image;
     tile.dataset.reveal = 'ready';
-  } else if (ready) {
+  } else if (fadeLate) {
     tile.dataset.image = 'late';
   } else {
     delete tile.dataset.image;
@@ -35,7 +35,7 @@ function decodeImage(img: HTMLImageElement) {
   const done = () => {
     decodingImages.delete(img);
     if (!img.isConnected) return;
-    if (img.currentSrc === src) finishImage(img, img.naturalWidth > 0);
+    if (img.currentSrc === src) finishImage(img);
     else if (img.complete && img.naturalWidth > 0) decodeImage(img);
   };
 
@@ -44,11 +44,14 @@ function decodeImage(img: HTMLImageElement) {
 }
 
 function imageLoaded(event: SyntheticEvent<HTMLElement>) {
-  if (event.target instanceof HTMLImageElement) decodeImage(event.target);
+  const img = event.target;
+  if (!(img instanceof HTMLImageElement)) return;
+  if (img.closest('[data-reveal="waiting"]')) decodeImage(img);
+  else finishImage(img, true);
 }
 
 function imageFailed(event: SyntheticEvent<HTMLElement>) {
-  if (event.target instanceof HTMLImageElement) finishImage(event.target, false);
+  if (event.target instanceof HTMLImageElement) finishImage(event.target);
 }
 
 function startFallback(event: AnimationEvent<HTMLElement>) {
