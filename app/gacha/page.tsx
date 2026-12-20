@@ -17,7 +17,7 @@ const MOTION_TIMINGS = {
 type DeckMotion = keyof typeof MOTION_TIMINGS;
 const REVEAL_LIFT_MS = 440;
 const REVEAL_HOLD_MS = 210;
-const IMAGE_TIMEOUT_MS = 7000;
+const IMAGE_WAIT_MS = 1500;
 
 const cardsById = new Map(cards.map(card => [card.id, card]));
 const cardIds = [...cardsById.keys()];
@@ -265,14 +265,16 @@ function Deck({ onDraw }: { onDraw: (cardId: string, entrance: Entrance) => void
 
 function CardReveal({ card, entrance }: { card: Card; entrance?: Entrance }) {
   const [imageState, setImageState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
-  const [pauseDone, setPauseDone] = useState(!entrance);
+  const [animate] = useState(() => Boolean(entrance) && !prefersReducedMotion());
+  const [pauseDone, setPauseDone] = useState(false);
+  const [expiredWhile, setExpiredWhile] = useState<'downloading' | 'decoding' | null>(null);
   const result = useRef<HTMLDivElement>(null);
   const reveal = useRef<HTMLDivElement>(null);
-  const turned = pauseDone && imageState !== 'loading';
+  const turned = !animate || (pauseDone && (expiredWhile !== null || imageState !== 'loading'));
 
   useLayoutEffect(() => {
     const element = reveal.current;
-    if (!element || !entrance || prefersReducedMotion()) return;
+    if (!element || !entrance || !animate) return;
     const rect = element.getBoundingClientRect();
     // Keep the takeoff aligned with the selected slot if the browser scrolls during the view change.
     element.style.setProperty('--pick-x', `${entrance.centerX - window.scrollX - rect.left - rect.width / 2}px`);
@@ -282,28 +284,54 @@ function CardReveal({ card, entrance }: { card: Card; entrance?: Entrance }) {
     element.style.setProperty('--lift-duration', `${REVEAL_LIFT_MS}ms`);
     element.dataset.lift = 'true';
     return () => { delete element.dataset.lift; };
-  }, [entrance]);
+  }, [animate, entrance]);
 
   useEffect(() => {
-    if (entrance) result.current?.focus({ preventScroll: true });
-    const liftAndHold = entrance && !prefersReducedMotion() ? REVEAL_LIFT_MS + REVEAL_HOLD_MS : 0;
-    const pause = window.setTimeout(() => setPauseDone(true), liftAndHold);
-    const timeout = window.setTimeout(() => {
-      setImageState(state => state === 'loading' ? 'unavailable' : state);
-    }, IMAGE_TIMEOUT_MS);
+    const stage = result.current;
+    if (!entrance || !stage) return;
+    stage.focus({ preventScroll: true });
+
+    function keepResultInView() {
+      const element = reveal.current;
+      if (!element) return;
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+      const bounds = element.getBoundingClientRect();
+      const top = headerBottom + 12;
+      const visibleHeight = Math.min(bounds.height, window.innerHeight - top);
+      if (bounds.top < top || bounds.top + visibleHeight > window.innerHeight + 1) {
+        window.scrollBy({ top: bounds.top - top, behavior: 'instant' });
+      }
+    }
+
+    if (!animate) {
+      keepResultInView();
+      return;
+    }
+    const scroll = window.setTimeout(keepResultInView, REVEAL_LIFT_MS);
+    const pause = window.setTimeout(() => setPauseDone(true), REVEAL_LIFT_MS + REVEAL_HOLD_MS);
     return () => {
+      window.clearTimeout(scroll);
       window.clearTimeout(pause);
-      window.clearTimeout(timeout);
     };
-  }, [entrance]);
+  }, [animate, entrance]);
+
+  useEffect(() => {
+    if (!animate || imageState !== 'loading') return;
+    const timeout = window.setTimeout(() => {
+      const image = reveal.current?.querySelector('img');
+      setExpiredWhile(image?.complete ? 'decoding' : 'downloading');
+    }, IMAGE_WAIT_MS);
+    return () => window.clearTimeout(timeout);
+  }, [animate, imageState]);
 
   return (
     <>
       <div className={styles.stage} ref={result} tabIndex={-1} role="group" aria-label="抽選結果">
         <div ref={reveal} className={styles.reveal}>
-          <div className={styles.turner} data-turned={turned}>
+          <div className={styles.turner} data-turned={turned} data-animate={animate}>
             <div className={`${styles.revealBack} ${styles.cardBack}`} aria-hidden="true" />
-            <div className={styles.front} aria-hidden={!turned}>
+            <div className={styles.front} aria-hidden={!turned} inert={!turned}
+              data-image-late={expiredWhile === 'downloading' && imageState === 'ready'}>
               <CardItem
                 card={card}
                 imageDisplay={{
