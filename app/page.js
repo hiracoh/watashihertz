@@ -25,7 +25,7 @@ function ArticleCardInline({ a }) {
             }}
           />
         )}
-        <div style={{ flex: 1, minWidth: 0 }}>
+        <div style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
           <h3
             style={{
               margin: "0 0 4px",
@@ -212,7 +212,7 @@ const featured = Array.isArray(articles)
         {/* --- ガイド固定表示（featured 全部） --- */}
         {featured.length > 0 && (
           <section style={{ marginTop: 24 }}>
-           <div style={{ display: "grid", gap: 16 }}>
+           <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 16 }}>
               {featured.map((a) => (
                 <ArticleCardInline key={a.id} a={a} />
               ))}
