@@ -414,6 +414,7 @@ export default function GachaPage() {
           <Deck key={session.day} onDraw={(id, entrance) => void drawCard(session.day, id, entrance)} />
         )}
       </div>
+      {/* Remove this preview control and its handler before release. */}
       {process.env.NODE_ENV === 'development' && currentDraw !== null && (
         <div className={styles.devReset}>
           <button type="button" onClick={() => {
@@ -423,7 +424,7 @@ export default function GachaPage() {
             } catch {
               setSession('storage-error');
             }
-          }}>今日の結果をリセット（開発用）</button>
+          }}>もう一度引く</button>
         </div>
       )}
       <p className={styles.rule}>
