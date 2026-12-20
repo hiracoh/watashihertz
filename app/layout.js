@@ -1,6 +1,5 @@
 import './globals.css';
-import MenuLink from '../components/MenuLink';
-import ContentDropdown from '../components/ContentDropdown';
+import SiteNavigation from '../components/SiteNavigation';
 import { Zen_Maru_Gothic } from 'next/font/google';
 
 const zenMaru = Zen_Maru_Gothic({ subsets: ['latin'], weight: ['400','500','700'], preload: false });
@@ -21,14 +20,7 @@ export default function RootLayout({ children }) {
           borderBottom:'1px solid var(--line)',
           background:'var(--ivory)', position:'sticky', top:0, zIndex:1000
         }}>
-          <nav className="site-nav">
-            <MenuLink href="/" style={{ fontWeight:700, textDecoration:'none', color:'var(--ink)' }}>ワタシヘルツ</MenuLink>
-            <div className="site-nav-links">
-              <MenuLink href="/gacha" style={{ textDecoration:'none', color:'#444' }}>今日の一枚</MenuLink>
-              <ContentDropdown />
-              <MenuLink href="/plans" style={{ textDecoration:'none', color:'#444' }}>サポート</MenuLink>
-            </div>
-          </nav>
+          <SiteNavigation />
         </header>
         <main style={{ padding:'var(--page-padding-y) var(--page-padding-x)', maxWidth:'var(--page-max-width)', margin:'0 auto' }}>
           {children}

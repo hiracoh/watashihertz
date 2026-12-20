@@ -174,3 +174,55 @@ body {
 .content-dropdown-list a:focus-visible {
   background: var(--ivory);
 }
+
+.site-home-mobile {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .site-header {
+    padding-block: 0.45rem;
+  }
+
+  .site-nav,
+  .site-nav-links {
+    gap: 0.25rem;
+  }
+
+  .site-nav-links {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .site-nav .site-nav-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 0.25rem;
+    border-radius: 0.6rem;
+    font-size: 0.875rem;
+  }
+
+  .site-nav-item[aria-current] {
+    background-color: #eee5d7;
+  }
+
+  .site-home-name {
+    display: none;
+  }
+
+  .site-home-mobile {
+    display: inline-flex;
+  }
+
+  .site-home-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
