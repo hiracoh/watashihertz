@@ -4,7 +4,7 @@
   gap: 0.875rem;
   width: fit-content;
   max-width: 100%;
-  margin-bottom: 1rem;
+  margin: 0 auto 1rem;
   padding: 0.65rem 0.9rem;
   border-radius: var(--radius);
   color: var(--ink);
@@ -22,11 +22,24 @@
 .todayCardCopy {
   display: grid;
   gap: 0.15rem;
+  text-align: left;
 }
 
 .todayCardCopy span {
   color: var(--muted);
   font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+  .todayCardLink {
+    gap: 0.5rem;
+    padding-inline: 0.45rem;
+  }
+
+  .todayCardCopy span {
+    font-size: 0.84375rem;
+  }
 }
 
 @media (hover: hover) {
