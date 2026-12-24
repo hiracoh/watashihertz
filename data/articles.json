@@ -11,6 +11,39 @@
     "featured": true
   },
   {
+    "id": "article-032",
+    "title": "思考停止してこそ大逆転＜後編＞",
+    "summary": "物語風に描く人生逆転3部作",
+    "tags": [ "人間・人生とは","よりよく生きる" ],
+    "charCount": 6800,
+    "url": "https://note.com/hiracoh/n/n307cc3459c86",
+    "thumb": "https://assets.st-note.com/production/uploads/images/348412000/rectangle_large_type_2_47a7d72a8f553e22145f47b98d247277.jpeg?width=1200",
+    "type": "article",
+    "planRequired": 0
+  },
+  {
+    "id": "article-031",
+    "title": "思考停止してこそ大逆転＜中編＞",
+    "summary": "物語風に描く人生逆転3部作",
+    "tags": [ "人間・人生とは","よりよく生きる" ],
+    "charCount": 4300,
+    "url": "https://note.com/hiracoh/n/n788d96aca10c",
+    "thumb": "https://assets.st-note.com/production/uploads/images/348382183/rectangle_large_type_2_c6bf5a9015664a6c5b0b5143c10c9a4a.jpeg?width=1200",
+    "type": "article",
+    "planRequired": 0
+  },
+  {
+    "id": "article-030",
+    "title": "思考停止してこそ大逆転＜前編＞",
+    "summary": "物語風に描く人生逆転3部作",
+    "tags": [ "人間・人生とは","よりよく生きる" ],
+    "charCount": 4300,
+    "url": "https://note.com/hiracoh/n/n7aa0410d5b18",
+    "thumb": "https://assets.st-note.com/production/uploads/images/348363520/rectangle_large_type_2_1f4b77ebb3a92de0e21cd463cf500e2e.jpeg?width=1200",
+    "type": "article",
+    "planRequired": 0
+  },
+  {
     "id": "article-029",
     "title": "大衆のあり方が映す社会",
     "summary": "人類が対峙する今と未来",
