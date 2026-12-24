@@ -427,7 +427,7 @@ export default function GachaPage() {
     <section className={styles.page} aria-labelledby="gacha-title">
       <header className={styles.intro}>
         <h1 id="gacha-title">今日の一枚</h1>
-        <p>今日の意識をふんわり彩る</p>
+        <p>１日の意識をふんわり彩る</p>
       </header>
       <div className={styles.table}>
         {session === null ? (

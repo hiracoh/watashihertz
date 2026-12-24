@@ -1,5 +1,6 @@
 import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
+import ArticleTitleFit from './ArticleTitleFit';
 import articlesData from '../../data/articles.json';
 
 // タグ一覧を集めるユーティリティ
@@ -19,7 +20,7 @@ export default function ArticleContent({ tab = 'articles', q = '', tag = '' }) {
 
   const tabs = [
   { key: 'articles', label: '記事', href: '/content' },
-  { key: 'encyclopedias', label: '図鑑', href: '/encyclopedias' },
+  { key: 'encyclopedias', label: '図鑑・雑誌', href: '/encyclopedias' },
     { key: 'cards', label: 'カード', href: '/cards' },
 ];
 
@@ -82,7 +83,7 @@ style={{
         <div>
           <h2 style={{ marginTop: 0 }}>記事</h2>
           <p style={{ color: 'var(--muted)' }}>
-            テーマ別に整理した記事の一覧です（クリックで note に移動）。
+            note記事をテーマ別に整理し並べています（クリックでnoteに移動）。
           </p>
 
           {/* ① 検索フォーム */}
@@ -92,11 +93,11 @@ style={{
               name="q"
               defaultValue={q}
               placeholder="キーワード検索（例：嫉妬 / 選択）"
-              style={{ flex: 1, padding: '0.55rem 0.75rem', borderRadius: 10, border: '1px solid #ddd' }}
+              style={{ flex: 1, minWidth: 0, padding: '0.55rem 0.75rem', borderRadius: 10, border: '1px solid #ddd' }}
             />
             <button
               type="submit"
-              style={{ padding: '0.55rem 0.9rem', borderRadius: 10, border: '1px solid var(--button-outline)', background: 'var(--card)' }}
+              style={{ whiteSpace: 'nowrap', padding: '0.55rem 0.9rem', borderRadius: 10, border: '1px solid var(--button-outline)', background: 'var(--card)' }}
             >
               検索
             </button>
@@ -149,10 +150,11 @@ style={{
             style={{
               display: 'grid',
               gap: '1rem',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px,1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
               marginTop: '1rem',
             }}
           >
+            {articles.length > 0 && <ArticleTitleFit key={JSON.stringify([q, tag])} />}
             {articles.map((a, index) => (
               <article
                 data-reveal-unit
@@ -213,12 +215,12 @@ style={{
 
                 {/* ▼ テキスト */}
                 <div style={{ padding: '1rem' }}>
-                  <h3 style={{ margin: '0 0 0.25rem' }}>
+                  <h3 data-article-title style={{ margin: '0 0 0.25rem' }}>
                     <a
                       href={a.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ textDecoration: 'none', color: 'var(--ink)' }}
+                      style={{ textDecoration: 'none', color: 'var(--ink)', fontSize: 'calc(1em * var(--article-title-scale, 1))', overflowWrap: 'anywhere' }}
                     >
                       {a.title}
                     </a>

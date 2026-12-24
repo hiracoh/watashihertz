@@ -74,7 +74,7 @@ function ContentDropdown({ pathname, current }) {
       {open && (
         <div className="content-dropdown-list" id="content-dropdown-links">
           <MenuLink href="/content" onNavigate={() => setOpen(false)}>記事</MenuLink>
-          <MenuLink href="/encyclopedias" onNavigate={() => setOpen(false)}>図鑑</MenuLink>
+          <MenuLink href="/encyclopedias" onNavigate={() => setOpen(false)}>図鑑・雑誌</MenuLink>
           <MenuLink href="/cards" onNavigate={() => setOpen(false)}>カード</MenuLink>
         </div>
       )}

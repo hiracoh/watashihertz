@@ -2,6 +2,7 @@ import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
 import Link from 'next/link';
 import encyclopedias from '@/data/encyclopedias.json';
+import styles from './page.module.css';
 import { Bodoni_Moda, Noto_Serif_JP } from 'next/font/google';
 
 const magazineTitleFont = Bodoni_Moda({
@@ -39,7 +40,7 @@ export default function EncyclopediasPage() {
             letterSpacing: '0.08em',
           }}
         >
-          図鑑
+          図鑑・雑誌
         </h1>
 
         <p
@@ -51,7 +52,7 @@ export default function EncyclopediasPage() {
             color: 'var(--muted)',
           }}
         >
-          人間に現れるさまざまな姿を、ひとつの視点から眺めます。
+          人間を一つのテーマで切り取り、本の形式で並べています。
         </p>
       </div>
 
@@ -78,16 +79,8 @@ export default function EncyclopediasPage() {
             <article data-reveal-unit data-reveal-initial="">
               {/* 本の表紙 */}
 {book.type === 'magazine' ? (
-  <div
-    style={{
-      position: 'relative',
-      width: '100%',
-      aspectRatio: '3 / 4',
-      overflow: 'hidden',
-      background: '#E5E1DB',
-      boxShadow: '5px 10px 22px rgba(45,30,20,0.22)',
-    }}
-  >
+  <div className={styles.magazine}>
+  <div className={styles.magazineCover}>
     {/* 雑誌タイトル：背面 */}
     <div
       style={{
@@ -184,10 +177,12 @@ lineHeight: 1,
       WATASHI HERTZ
     </div>
   </div>
+  </div>
 ) : (
+<div className={styles.hardcover}>
 <div
+  className={styles.hardcoverCover}
   style={{
-    aspectRatio: '3 / 4',
                   borderRadius: '4px 12px 12px 4px',
                   border: '1px solid #2E1B12',
                  background: `
@@ -227,7 +222,7 @@ lineHeight: 1,
 )
 `,
                   boxShadow:
-  'inset 0 0 18px rgba(20,10,5,0.28), inset 2px 2px 3px rgba(255,230,190,0.08), 5px 10px 22px rgba(45,30,20,0.22)',
+  'inset 0 0 18px rgba(20,10,5,0.28), inset 2px 2px 3px rgba(255,230,190,0.08), 1px 2px 3px rgba(45,30,20,0.30)',
                   padding: 24,
                   display: 'flex',
                   flexDirection: 'column',
@@ -238,38 +233,6 @@ lineHeight: 1,
                   overflow: 'hidden',
                 }}
               >
-  {/* 紙の厚み：右端 */}
-  <div
-    style={{
-      position: 'absolute',
-      top: 8,
-      right: 0,
-      bottom: 8,
-      width: 3,
-      background:
-        'repeating-linear-gradient(0deg, #d8c49f 0 1px, #bda681 1px 2px, #e1cfaa 2px 4px)',
-      boxShadow: 'inset 1px 0 2px rgba(55,30,15,0.35)',
-      opacity: 0.7,
-      zIndex: 0,
-    }}
-  />
-
-  {/* 紙の厚み：下端 */}
-  <div
-    style={{
-      position: 'absolute',
-      left: 18,
-      right: 8,
-      bottom: 0,
-      height: 3,
-      background:
-        'repeating-linear-gradient(90deg, #d8c49f 0 1px, #bda681 1px 2px, #e1cfaa 2px 4px)',
-      boxShadow: 'inset 0 1px 2px rgba(55,30,15,0.35)',
-      opacity: 0.7,
-      zIndex: 0,
-    }}
-  />
-
                {/* 本の背 */}
 <div
   style={{
@@ -319,6 +282,7 @@ WebkitTextStroke: '0.1px rgba(35,18,10,0.25)',
   style={{
     position: 'relative',
     width: 230,
+    maxWidth: '100%',
     height: 230,
     margin: '20px 0 20px',
   }}
@@ -348,6 +312,7 @@ WebkitTextStroke: '0.3px rgba(35,18,10,0.35)',
 >
   WATASHI HERTZ
 </div>
+              </div>
               </div>
               )}
             </article>

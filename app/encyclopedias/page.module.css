@@ -1,0 +1,81 @@
+.magazine {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 3 / 4;
+  box-sizing: border-box;
+  padding: 0 8px 5px 0;
+  transform: skewY(-0.65deg);
+}
+
+/* Right and bottom edges of the page block, tucked beneath the cover. */
+.magazine::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0 0 3px;
+  z-index: -1;
+  border: 1px solid #b9ab96;
+  border-bottom-width: 2px;
+  border-radius: 2px 3px 4px 2px;
+  background:
+    repeating-linear-gradient(90deg, #eee6d7 0 1px, #cdbfa9 1px 2px, #e7ddcc 2px 3px) right / 8px 100% no-repeat,
+    repeating-linear-gradient(0deg, #eee6d7 0 1px, #cdbfa9 1px 2px, #e7ddcc 2px 3px);
+  box-shadow: 3px 7px 13px rgba(45, 30, 20, 0.18);
+}
+
+.magazineCover {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px 3px 2px 2px;
+  background: #e5e1db;
+  box-shadow: 1px 1px 3px rgba(45, 30, 20, 0.27);
+}
+
+.magazineCover::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 5;
+  width: 12px;
+  background: linear-gradient(90deg, rgba(53, 39, 31, 0.22), rgba(53, 39, 31, 0.07) 30%, transparent);
+  pointer-events: none;
+}
+
+.hardcover {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 3 / 4;
+  padding: 0 16px 7px 0;
+}
+
+.hardcover::before,
+.hardcover::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+/* The back board projects slightly past the page block. */
+.hardcover::before {
+  inset: 5px 0 0 2px;
+  z-index: -2;
+  border: 1px solid #2e1b12;
+  border-radius: 4px 11px 11px 4px;
+  background: linear-gradient(135deg, #80563a, #54331f);
+  box-shadow: 5px 9px 18px rgba(45, 30, 20, 0.21);
+}
+
+.hardcover::after {
+  inset: 6px 3px 2px 3px;
+  z-index: -1;
+  border-radius: 2px 8px 8px 2px;
+  background:
+    repeating-linear-gradient(90deg, #d8c49f 0 1px, #bda681 1px 2px, #e1cfaa 2px 4px) right / 13px 100% no-repeat,
+    repeating-linear-gradient(0deg, #d8c49f 0 1px, #bda681 1px 2px, #e1cfaa 2px 4px);
+  box-shadow: inset -1px -1px 2px rgba(55, 30, 15, 0.26);
+}
+
+.hardcoverCover {
+  height: 100%;
+}
