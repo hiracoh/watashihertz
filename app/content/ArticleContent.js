@@ -82,7 +82,7 @@ style={{
         <div>
           <h2 style={{ marginTop: 0 }}>記事</h2>
           <p style={{ color: 'var(--muted)' }}>
-            note記事をテーマで整理し並べています（クリックでnoteに移動）。
+            note記事をテーマ別に整理し並べています（クリックでnoteに移動）。
           </p>
 
           {/* ① 検索フォーム */}
