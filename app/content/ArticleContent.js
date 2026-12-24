@@ -93,11 +93,11 @@ style={{
               name="q"
               defaultValue={q}
               placeholder="キーワード検索（例：嫉妬 / 選択）"
-              style={{ flex: 1, padding: '0.55rem 0.75rem', borderRadius: 10, border: '1px solid #ddd' }}
+              style={{ flex: 1, minWidth: 0, padding: '0.55rem 0.75rem', borderRadius: 10, border: '1px solid #ddd' }}
             />
             <button
               type="submit"
-              style={{ padding: '0.55rem 0.9rem', borderRadius: 10, border: '1px solid var(--button-outline)', background: 'var(--card)' }}
+              style={{ whiteSpace: 'nowrap', padding: '0.55rem 0.9rem', borderRadius: 10, border: '1px solid var(--button-outline)', background: 'var(--card)' }}
             >
               検索
             </button>
@@ -150,7 +150,7 @@ style={{
             style={{
               display: 'grid',
               gap: '1rem',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px,1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
               marginTop: '1rem',
             }}
           >

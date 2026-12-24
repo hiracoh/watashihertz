@@ -17,28 +17,33 @@ export default function ArticleTitleFit() {
     if (!canvas) return;
 
     let active = true;
+    let fontReady = false;
     let gridWidth = -1;
     let textUnit = -1;
+    let measuredFont = '';
     const widths = new Map<string, number>();
 
-    const fit = (force = false) => {
-      if (!active) return;
+    const fit = () => {
+      if (!active || !fontReady) return;
       const nextGridWidth = grid.clientWidth;
       const nextTextUnit = probe.getBoundingClientRect().width;
-      if (!force && gridWidth === nextGridWidth && textUnit === nextTextUnit) return;
+      if (gridWidth === nextGridWidth && textUnit === nextTextUnit) return;
       gridWidth = nextGridWidth;
       textUnit = nextTextUnit;
 
       const { fontStyle, fontWeight, fontSize, fontFamily } = getComputedStyle(headings[0]);
       const font = `${fontStyle} ${fontWeight} ${fontSize} ${fontFamily}`;
+      if (font !== measuredFont) {
+        measuredFont = font;
+        widths.clear();
+        canvas.font = font;
+      }
       const measurements = headings.map(heading => {
         const title = (heading.textContent ?? '').trim().replace(/\s+/g, ' ');
-        const key = `${font}\n${title}`;
-        let width = widths.get(key);
+        let width = widths.get(title);
         if (width === undefined) {
-          canvas.font = font;
           width = canvas.measureText(title).width;
-          widths.set(key, width);
+          widths.set(title, width);
         }
         const available = heading.getBoundingClientRect().width;
         // Keep long titles at full size when shrinking cannot save a line.
@@ -53,14 +58,13 @@ export default function ArticleTitleFit() {
       });
     };
 
-    fit();
     const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(() => fit());
     observer?.observe(grid);
     observer?.observe(probe);
-    void document.fonts?.ready.then(() => {
+    void Promise.resolve(document.fonts?.ready).then(() => {
       if (!active) return;
-      widths.clear();
-      fit(true);
+      fontReady = true;
+      fit();
     });
 
     return () => {
