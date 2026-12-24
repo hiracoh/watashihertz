@@ -1,5 +1,6 @@
 import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
+import ArticleTitleFit from './ArticleTitleFit';
 import articlesData from '../../data/articles.json';
 
 // タグ一覧を集めるユーティリティ
@@ -153,6 +154,7 @@ style={{
               marginTop: '1rem',
             }}
           >
+            {articles.length > 0 && <ArticleTitleFit key={JSON.stringify([q, tag])} />}
             {articles.map((a, index) => (
               <article
                 data-reveal-unit
@@ -213,12 +215,12 @@ style={{
 
                 {/* ▼ テキスト */}
                 <div style={{ padding: '1rem' }}>
-                  <h3 style={{ margin: '0 0 0.25rem' }}>
+                  <h3 data-article-title style={{ margin: '0 0 0.25rem' }}>
                     <a
                       href={a.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ textDecoration: 'none', color: 'var(--ink)' }}
+                      style={{ textDecoration: 'none', color: 'var(--ink)', fontSize: 'calc(1em * var(--article-title-scale, 1))', overflowWrap: 'anywhere' }}
                     >
                       {a.title}
                     </a>
