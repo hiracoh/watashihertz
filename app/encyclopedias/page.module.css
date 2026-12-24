@@ -3,7 +3,7 @@
   isolation: isolate;
   aspect-ratio: 3 / 4;
   box-sizing: border-box;
-  padding: 0 8px 7px 0;
+  padding: 0 8px 5px 0;
   transform: skewY(-0.65deg);
 }
 
@@ -46,7 +46,7 @@
   position: relative;
   isolation: isolate;
   aspect-ratio: 3 / 4;
-  padding: 0 16px 14px 0;
+  padding: 0 16px 7px 0;
 }
 
 .hardcover::before,
@@ -58,7 +58,7 @@
 
 /* The back board projects slightly past the page block. */
 .hardcover::before {
-  inset: 5px 0 0 4px;
+  inset: 5px 0 0 2px;
   z-index: -2;
   border: 1px solid #2e1b12;
   border-radius: 4px 11px 11px 4px;
@@ -67,7 +67,7 @@
 }
 
 .hardcover::after {
-  inset: 6px 3px 3px 5px;
+  inset: 6px 3px 2px 3px;
   z-index: -1;
   border-radius: 2px 8px 8px 2px;
   background:
