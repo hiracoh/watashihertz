@@ -171,7 +171,7 @@ export default function CardsPage() {
         <span className={styles.todayCardBack} aria-hidden="true" />
         <span className={styles.todayCardCopy}>
           <strong>今日の一枚</strong>
-          <span>今日の意識をふんわり彩る</span>
+          <span>１日の意識をふんわり彩る</span>
         </span>
       </MenuLink>
       <div style={{ marginBottom: 16 }}>

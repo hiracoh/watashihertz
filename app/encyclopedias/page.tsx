@@ -2,6 +2,7 @@ import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
 import Link from 'next/link';
 import encyclopedias from '@/data/encyclopedias.json';
+import styles from './page.module.css';
 import { Bodoni_Moda, Noto_Serif_JP } from 'next/font/google';
 
 const magazineTitleFont = Bodoni_Moda({
@@ -39,7 +40,7 @@ export default function EncyclopediasPage() {
             letterSpacing: '0.08em',
           }}
         >
-          図鑑
+          図鑑・雑誌
         </h1>
 
         <p
@@ -51,7 +52,7 @@ export default function EncyclopediasPage() {
             color: 'var(--muted)',
           }}
         >
-          人間に現れるさまざまな姿を、ひとつの視点から眺めます。
+          人間を一つのテーマで切り取り、本の形式で並べています。
         </p>
       </div>
 
@@ -78,16 +79,8 @@ export default function EncyclopediasPage() {
             <article data-reveal-unit data-reveal-initial="">
               {/* 本の表紙 */}
 {book.type === 'magazine' ? (
-  <div
-    style={{
-      position: 'relative',
-      width: '100%',
-      aspectRatio: '3 / 4',
-      overflow: 'hidden',
-      background: '#E5E1DB',
-      boxShadow: '5px 10px 22px rgba(45,30,20,0.22)',
-    }}
-  >
+  <div className={styles.magazine}>
+  <div className={styles.magazineCover}>
     {/* 雑誌タイトル：背面 */}
     <div
       style={{
@@ -183,6 +176,7 @@ lineHeight: 1,
     >
       WATASHI HERTZ
     </div>
+  </div>
   </div>
 ) : (
 <div

@@ -19,7 +19,7 @@ export default function ArticleContent({ tab = 'articles', q = '', tag = '' }) {
 
   const tabs = [
   { key: 'articles', label: '記事', href: '/content' },
-  { key: 'encyclopedias', label: '図鑑', href: '/encyclopedias' },
+  { key: 'encyclopedias', label: '図鑑・雑誌', href: '/encyclopedias' },
     { key: 'cards', label: 'カード', href: '/cards' },
 ];
 
@@ -82,7 +82,7 @@ style={{
         <div>
           <h2 style={{ marginTop: 0 }}>記事</h2>
           <p style={{ color: 'var(--muted)' }}>
-            テーマ別に整理した記事の一覧です（クリックで note に移動）。
+            note記事をテーマで整理し並べています（クリックでnoteに移動）。
           </p>
 
           {/* ① 検索フォーム */}
