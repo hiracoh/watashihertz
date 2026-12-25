@@ -24,7 +24,7 @@ export function selectCards(cards: readonly Card[], { include, exclude }: Catego
   );
 }
 
-const allCards: Card[] = data;
-export const generalCards = selectCards(allCards, { exclude: ['professional'] });
-const generalIds = new Set(generalCards.map(card => card.id));
-export const excludedIds = allCards.filter(card => !generalIds.has(card.id)).map(card => card.id);
+export const allCards: Card[] = data;
+export const drawCards = selectCards(allCards, { exclude: ['professional'] });
+const drawIds = new Set(drawCards.map(card => card.id));
+export const excludedIds = allCards.filter(card => !drawIds.has(card.id)).map(card => card.id);
