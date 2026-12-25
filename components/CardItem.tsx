@@ -3,14 +3,7 @@
 import Image from 'next/image';
 import type { ImageProps } from 'next/image';
 
-type Card = {
-  id: string;
-  image: string;
-  name?: string;
-  description?: string; // 1〜3文想定
-  message?: string;     // 旧フィールド（後方互換）
-  tags?: string[];
-};
+import type { Card } from '@/lib/cards';
 
 type ImageDisplay = Pick<ImageProps, 'sizes' | 'loading' | 'onLoad' | 'onError'> & {
   unavailable?: boolean;
