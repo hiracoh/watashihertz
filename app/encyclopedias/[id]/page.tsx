@@ -1,3 +1,5 @@
+import catalog from '@/data/encyclopedias.json';
+import { pageMetadata, pages } from '@/lib/site';
 import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,6 +21,22 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return Object.keys(encyclopediaData).map(id => ({ id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const book = encyclopediaData[id as keyof typeof encyclopediaData];
+  if (!book) notFound();
+
+  // The listing supplies the published title and cover, including magazine covers.
+  const entry = catalog.find(item => item.id === id);
+  const intro = 'magazineIntro' in book ? book.magazineIntro : book.intro;
+  return pageMetadata({
+    path: `${pages.books.path}/${id}`,
+    title: entry?.title ?? book.title,
+    description: entry?.cover.lead ?? intro.text[0] ?? pages.books.description,
+    image: entry?.cover.image ?? book.cover.image,
+  });
 }
 
 export default async function EncyclopediaPage({

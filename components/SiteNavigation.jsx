@@ -4,7 +4,7 @@ import MenuLink from './MenuLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-export default function SiteNavigation() {
+export default function SiteNavigation({ siteName }) {
   const pathname = usePathname();
   const section = pathname?.split('/')[1];
 
@@ -13,7 +13,7 @@ export default function SiteNavigation() {
       <MenuLink href="/" className="site-nav-item" ariaCurrent={pathname === '/' ? 'page' : undefined}
         style={{ fontWeight:700, textDecoration:'none', color:'var(--ink)' }}>
         <img className="site-home-logo" src="/studio-jinrui.webp" width="162" height="104"
-          alt="スタジオジンルイ ホーム" />
+          alt={siteName + " ホーム"} />
       </MenuLink>
       <div className="site-nav-links">
         <MenuLink href="/gacha" className="site-nav-item" ariaCurrent={section === 'gacha' ? 'page' : undefined}

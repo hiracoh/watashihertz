@@ -1,4 +1,7 @@
 import ArticleContent from '../ArticleContent';
+import { pageMetadata, pages } from '@/lib/site';
+
+export const metadata = pageMetadata(pages.articles, false);
 
 function firstValue(value) {
   return (Array.isArray(value) ? value[0] : value) ?? '';

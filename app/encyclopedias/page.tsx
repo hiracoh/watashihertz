@@ -4,6 +4,9 @@ import Link from 'next/link';
 import encyclopedias from '@/data/encyclopedias.json';
 import styles from './page.module.css';
 import { Bodoni_Moda, Noto_Serif_JP } from 'next/font/google';
+import { pageMetadata, pages } from '@/lib/site';
+
+export const metadata = pageMetadata(pages.books);
 
 const magazineTitleFont = Bodoni_Moda({
   subsets: ['latin'],

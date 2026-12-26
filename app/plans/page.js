@@ -1,4 +1,7 @@
 import MenuLink from '@/components/MenuLink';
+import { pageMetadata, pages, siteName } from '@/lib/site';
+
+export const metadata = pageMetadata(pages.support);
 
 const linkStyle = { color: 'var(--ink)', textUnderlineOffset: '0.2em' };
 
@@ -6,7 +9,7 @@ export default function Plans() {
   return (
     <section>
       <h1 style={{ fontSize: '1.5rem', marginTop: 0 }}>サポート</h1>
-      <p>スタジオジンルイでは、すべてのカードを無料でご覧いただけます。</p>
+      <p>{siteName}では、すべてのカードを無料でご覧いただけます。</p>
 
       <div className="card">
         <h2 style={{ fontSize: '1.2rem', marginTop: 0 }}>作品を楽しむ</h2>

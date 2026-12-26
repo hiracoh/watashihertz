@@ -1,0 +1,57 @@
+import type { Metadata } from 'next';
+
+export const siteName = 'スタジオジンルイ';
+// Change only after the new production host and its certificate are verified.
+export const siteUrl = 'https://watashihertz.vercel.app';
+export const isProduction = process.env.VERCEL_ENV === 'production';
+export const siteDescription = '人間として生きる上での地図';
+
+export const pages = {
+  home: {
+    path: '/', title: '', image: '/washitsu2.jpg',
+    description: `${siteDescription}。記事、カード、図鑑・雑誌を通して、人間や人生を切り取ります。`,
+  },
+  cards: {
+    path: '/cards', title: 'カード一覧', image: '/chizu.webp',
+    description: '人間や人生をイラストと短い文章で表現したカードを、言葉やタグで探せます。すべて無料です。',
+  },
+  daily: {
+    path: '/gacha', title: '今日の一枚', image: '/sagasu.webp',
+    description: '１日の意識をふんわり彩る。山札から引くか、広げて選ぶか。無料・ログイン不要で一日一枚引けます。',
+  },
+  articles: {
+    path: '/content', title: '記事一覧', image: '/shiru.webp',
+    description: '人間や人生をめぐるnote記事をテーマ別に整理し並べています。キーワードやタグで探せます。',
+  },
+  books: {
+    path: '/encyclopedias', title: '図鑑・雑誌', image: '/chizu.webp',
+    description: '人間を一つのテーマで切り取り、本の形式で並べています。',
+  },
+  guide: {
+    path: '/guide', title: 'このサイトの歩き方', image: '/chizu.webp',
+    description: '記事、カード、図鑑・雑誌を通して、探す、知る、じぶんごとにする。スタジオジンルイの歩き方を紹介します。',
+  },
+  support: {
+    path: '/plans', title: 'サポート', image: '/washitsu2.jpg',
+    description: '無料で読めるカードと今日の一枚、図鑑・雑誌、note記事への案内です。',
+  },
+};
+
+type PageInfo = { path: string; title: string; description: string; image: string };
+
+export function pageMetadata(page: PageInfo, index = true): Metadata {
+  const title = page.title ? `${page.title}｜${siteName}` : siteName;
+  const { path, description, image } = page;
+  const alt = page.title || siteName;
+  return {
+    title,
+    description,
+    robots: { index: isProduction && index, follow: isProduction },
+    alternates: index ? { canonical: path } : undefined,
+    openGraph: {
+      siteName, title, description, url: path, type: 'website', locale: 'ja_JP',
+      images: [{ url: image, alt }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [{ url: image, alt }] },
+  };
+}

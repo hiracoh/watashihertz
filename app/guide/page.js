@@ -1,3 +1,7 @@
+import { pageMetadata, pages } from '@/lib/site';
+
+export const metadata = pageMetadata(pages.guide);
+
 function GuideHeading({ image, children }) {
   return (
     <h2 style={{ display: "flex", alignItems: "center", gap: "0.5rem", margin: "5.5rem 0 0.75rem", background: "#EAE3D8", borderRadius: "10px", padding: "0.25rem 0.75rem" }}>
