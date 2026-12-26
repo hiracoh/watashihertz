@@ -3,7 +3,7 @@ import data from '@/data/cards.json';
 export type Card = {
   id: string;
   image: string;
-  plan?: string;
+  plan?: string; // 旧台帳との互換用。新規入稿では省略可能。
   name?: string;
   description?: string;
   message?: string;
