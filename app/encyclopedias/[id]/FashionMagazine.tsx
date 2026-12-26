@@ -1,5 +1,7 @@
 'use client';
 
+import ItemLink from './ItemLink';
+import styles from './page.module.css';
 import ContentReveal from '@/components/ContentReveal';
 
 import Image from 'next/image';
@@ -111,7 +113,8 @@ export default function FashionMagazine({
 {book.items.map((item, index) => (
   <Fragment key={item.id}>
     {renderInterludes('before', `item:${item.id}`)}
-    <article data-reveal-unit data-reveal-initial={!book.magazineIntro && index === 0 ? '' : undefined} className="fashionArticle">
+    <article id={item.id} data-reveal-unit data-reveal-initial={!book.magazineIntro && index === 0 ? '' : undefined}
+      className={`fashionArticle ${styles.itemTarget}`}>
       <div className="fashionHeading">
   <div className="fashionHeadingMeta">
     <span className="fashionHeadingNumber">
@@ -121,6 +124,7 @@ export default function FashionMagazine({
     <span className="fashionHeadingEn">
       YOROI
     </span>
+    <ItemLink id={item.id} title={item.title} />
   </div>
 
   <h2 className={zenOldMincho.className}>

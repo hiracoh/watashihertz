@@ -67,7 +67,12 @@ const NOISE_SVG_DATAURI =
 <circle cx='6' cy='6' r='0.5' fill='rgba(0,0,0,0.03)'/>\
 </svg>\")";
 
-export default function CardItem({ card, imageDisplay }: { card: Card; imageDisplay?: ImageDisplay }) {
+export default function CardItem({ card, imageDisplay, detail = false }: {
+  card: Card;
+  imageDisplay?: ImageDisplay;
+  detail?: boolean;
+}) {
+  const Heading = detail ? 'h1' : 'h3';
   const title = card.name || (card.message ? String(card.message).slice(0, 18) : 'カード');
   const desc = card.description || card.message || '';
   const tags = card.tags || [];
@@ -93,6 +98,7 @@ export default function CardItem({ card, imageDisplay }: { card: Card; imageDisp
         backgroundClip:   'padding-box, padding-box, border-box',
         display: 'grid',
         position: 'relative',
+        ...(detail && { aspectRatio: 'auto', gridTemplateRows: 'auto auto auto' }),
       }}
     >
       {/* ノイズ */}
@@ -114,13 +120,13 @@ export default function CardItem({ card, imageDisplay }: { card: Card; imageDisp
           background: color.nameBar,
           display: 'flex',
           alignItems: 'center',
-          padding: '0 12px',
+          padding: detail ? '12px' : '0 12px',
           borderBottom: `1px solid ${color.frame}`,
           position: 'relative',
           zIndex: 1,
         }}
       >
-        <h3
+        <Heading
           style={{
             margin: 0,
             fontSize: 20,
@@ -129,14 +135,15 @@ export default function CardItem({ card, imageDisplay }: { card: Card; imageDisp
             color: '#5A3C0D',
             textShadow: '0 1.5px 0 rgba(255,255,255,0.45)',
             fontFamily: `'BIZ UDPGothic', 'Noto Sans JP', system-ui, sans-serif`,
-            whiteSpace: 'nowrap',
+            whiteSpace: detail ? 'normal' : 'nowrap',
+            overflowWrap: detail ? 'anywhere' : undefined,
             overflow: 'hidden',
             textOverflow: 'ellipsis',
           }}
           title={title}
         >
           {title}
-        </h3>
+        </Heading>
       </div>
 
       {/* 画像枠 */}
@@ -145,6 +152,7 @@ export default function CardItem({ card, imageDisplay }: { card: Card; imageDisp
         style={{
           position: 'relative',
           margin: 10,
+          ...(detail && { aspectRatio: '3 / 2', height: 'auto', maxHeight: 'none' }),
           border: '4px solid transparent',
           background: [
             `linear-gradient(180deg, ${color.surfaceTint} 0%, rgba(255,255,255,0.8) 100%)`,
@@ -220,8 +228,8 @@ export default function CardItem({ card, imageDisplay }: { card: Card; imageDisp
             fontSize: 13.5,
             lineHeight: 1.55,
             color: '#1d1d1d',
-            display: '-webkit-box',
-            WebkitLineClamp: 3,
+            display: detail ? 'block' : '-webkit-box',
+            WebkitLineClamp: detail ? undefined : 3,
             WebkitBoxOrient: 'vertical',
             overflow: 'hidden',
           }}

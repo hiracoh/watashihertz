@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AnimationEvent, CSSProperties, SyntheticEvent } from 'react';
 import type { Card } from '@/lib/cards';
+import { cardPath } from '@/lib/workPaths';
 import CardItem from '@/components/CardItem';
 import MenuLink from '@/components/MenuLink';
 import styles from './page.module.css';
@@ -199,6 +200,9 @@ export default function CardList({ cards }: { cards: Card[] }) {
         {visible.map((c) => (
           <div key={c.id} className={styles.tile} data-card-id={c.id}>
             <CardItem card={c} />
+            <MenuLink href={cardPath(c.id)} className={styles.detailLink}>
+              <span className={styles.srOnly}>{c.name}の</span>個別ページへ
+            </MenuLink>
           </div>
         ))}
       </section>

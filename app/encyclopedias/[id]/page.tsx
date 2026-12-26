@@ -1,3 +1,5 @@
+import { bookPath } from '@/lib/workPaths';
+import ItemLink from './ItemLink';
 import catalog from '@/data/encyclopedias.json';
 import { pageMetadata, pages } from '@/lib/site';
 import ContentReveal from '@/components/ContentReveal';
@@ -32,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const entry = catalog.find(item => item.id === id);
   const intro = 'magazineIntro' in book ? book.magazineIntro : book.intro;
   return pageMetadata({
-    path: `${pages.books.path}/${id}`,
+    path: bookPath(id),
     title: entry?.title ?? book.title,
     description: entry?.cover.lead ?? intro.text[0] ?? pages.books.description,
     image: entry?.cover.image ?? book.cover.image,
@@ -336,6 +338,8 @@ return (
   }
 >        {group.items.map((item) => (
           <article data-reveal-unit
+            id={item.id}
+            className={styles.itemTarget}
             key={item.id}
             style={{
               padding: 24,
@@ -352,6 +356,7 @@ return (
               }}
             >
               {item.number}
+              <ItemLink id={item.id} title={item.title} />
             </div>
 
             {item.image && (

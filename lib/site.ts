@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { booksPath, cardsPath } from './workPaths';
 
 export const siteName = 'スタジオジンルイ';
 // Change only after the new production host and its certificate are verified.
@@ -12,7 +13,7 @@ export const pages = {
     description: `${siteDescription}。記事、カード、図鑑・雑誌を通して、人間や人生を切り取ります。`,
   },
   cards: {
-    path: '/cards', title: 'カード一覧', image: '/chizu.webp',
+    path: cardsPath, title: 'カード一覧', image: '/chizu.webp',
     description: '人間や人生をイラストと短い文章で表現したカードを、言葉やタグで探せます。すべて無料です。',
   },
   daily: {
@@ -24,7 +25,7 @@ export const pages = {
     description: '人間や人生をめぐるnote記事をテーマ別に整理し並べています。キーワードやタグで探せます。',
   },
   books: {
-    path: '/encyclopedias', title: '図鑑・雑誌', image: '/chizu.webp',
+    path: booksPath, title: '図鑑・雑誌', image: '/chizu.webp',
     description: '人間を一つのテーマで切り取り、本の形式で並べています。',
   },
   guide: {

@@ -200,3 +200,17 @@
     line-height: 1.85;
   }
 }
+
+.itemTarget {
+  scroll-margin-top: 80px;
+}
+
+.itemLink {
+  display: inline-block;
+  margin-inline-start: 0.75rem;
+  padding: 0.4rem 0;
+  color: #6b6258;
+  font: 0.8125rem/1.4 system-ui, sans-serif;
+  letter-spacing: normal;
+  text-underline-offset: 0.2em;
+}
