@@ -110,7 +110,7 @@ body {
 
 
 .site-header {
-  padding: 1rem clamp(0.65rem, 3vw, 1.25rem);
+  padding: 0.45rem clamp(0.65rem, 3vw, 1.25rem);
 }
 
 .site-nav,
@@ -175,15 +175,13 @@ body {
   background: var(--ivory);
 }
 
-.site-home-mobile {
-  display: none;
+.site-home-logo {
+  display: block;
+  width: 68px;
+  height: auto;
 }
 
 @media (max-width: 600px) {
-  .site-header {
-    padding-block: 0.45rem;
-  }
-
   .site-nav {
     gap: 0.25rem;
     justify-content: space-between;
@@ -208,20 +206,11 @@ body {
     background-color: #eee5d7;
   }
 
-  .site-home-name {
-    display: none;
+  .site-nav .site-nav-item:has(.site-home-logo) {
+    padding-inline: 0;
   }
 
-  .site-home-mobile {
-    display: inline-flex;
-  }
-
-  .site-home-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+  .site-home-logo {
+    width: clamp(46px, 14vw, 56px);
   }
 }

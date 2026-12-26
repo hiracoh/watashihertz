@@ -12,14 +12,8 @@ export default function SiteNavigation() {
     <nav className="site-nav">
       <MenuLink href="/" className="site-nav-item" ariaCurrent={pathname === '/' ? 'page' : undefined}
         style={{ fontWeight:700, textDecoration:'none', color:'var(--ink)' }}>
-        <span className="site-home-name">ワタシヘルツ</span>
-        <span className="site-home-mobile">
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor"
-            strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-            <path d="m3 10 9-7 9 7M5.5 9v10a1.5 1.5 0 0 0 1.5 1.5h3v-5.75h4v5.75h3a1.5 1.5 0 0 0 1.5-1.5V9" />
-          </svg>
-          <span className="site-home-label">ホーム</span>
-        </span>
+        <img className="site-home-logo" src="/studio-jinrui.webp" width="162" height="104"
+          alt="スタジオジンルイ ホーム" />
       </MenuLink>
       <div className="site-nav-links">
         <MenuLink href="/gacha" className="site-nav-item" ariaCurrent={section === 'gacha' ? 'page' : undefined}

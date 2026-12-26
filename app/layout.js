@@ -5,7 +5,7 @@ import { Zen_Maru_Gothic } from 'next/font/google';
 const zenMaru = Zen_Maru_Gothic({ subsets: ['latin'], weight: ['400','500','700'], preload: false });
 
 export const metadata = {
-  title: 'ワタシヘルツ',
+  title: 'スタジオジンルイ',
   description: '人間として生きる上での地図',
   icons: {
     icon: "/favicon4.png",
@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <footer style={{ padding:'var(--page-padding-y) var(--page-padding-x)', borderTop:'1px solid var(--line)', color:'var(--muted)' }}>
-          © {new Date().getFullYear()} ワタシヘルツ
+          © {new Date().getFullYear()} スタジオジンルイ
         </footer>
       </body>
     </html>
