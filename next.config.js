@@ -1,7 +1,18 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
+    // Retain known sharing URLs without keeping old JPEGs in the deployment.
+    // Add a previous filename and its source key here when replacing a published image.
+    const previousImages = { '6b808886ff4221b6fa3b.jpg': 'studio' };
+    const { files } = require('./.generated/og.json');
     return [
+      ...Object.entries(previousImages)
+        .filter(([old, key]) => files[key] && files[key] !== old)
+        .map(([old, key]) => ({
+          source: `/og/${old}`,
+          destination: `/og/${files[key]}`,
+          permanent: false,
+        })),
       { source: '/content/results', destination: '/content', permanent: false },
     ];
   },

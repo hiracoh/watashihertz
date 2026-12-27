@@ -39,6 +39,13 @@ async function render(source) {
   const layers = source === 'studio'
     ? [await layer('/washitsu2.jpg', 720, 480, 25), await layer('/studio-jinrui.webp', 126, 81, 523)]
     : [await layer(source, 840, 544)];
+  if (source === 'studio') {
+    // A-1 uses the 720 × 480 photo coordinates, before the logo is added.
+    const photo = layers[0];
+    photo.input = await sharp(photo.input, { raw: photo.raw })
+      .composite([{ input: path.join(__dirname, 'studio-mask.svg'), blend: 'dest-in' }])
+      .raw().toBuffer();
+  }
   const jpeg = await sharp({ create: { width, height, channels: 3, background } })
     .composite(layers)
     .jpeg({ quality: 88, chromaSubsampling: '4:4:4', mozjpeg: true })
