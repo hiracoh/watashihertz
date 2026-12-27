@@ -1,4 +1,3 @@
-import styles from "./home-preview.module.css";
 import articles from "../data/articles.json"; // 相対パスで安全（Imageは使わないのでimport不要）
 import { pageMetadata, pages } from '@/lib/site';
 
@@ -105,7 +104,6 @@ const featured = Array.isArray(articles)
     <>
       {/* ======================= フルブリード・ヒーロー（画面いっぱい） ======================= */}
       <section
-        className={styles.hero}
         style={{
           position: "relative",
           width: "100vw",
@@ -116,16 +114,12 @@ const featured = Array.isArray(articles)
           border: "none",
           borderRadius: 0,
           backgroundImage: "url('/washitsu2.jpg')",
+          mask: "url(/home-b.svg) center / 100% 100% no-repeat",
           backgroundSize: "cover",
           backgroundPosition: "center 60%",
           filter: "saturate(0.88) contrast(1.06)",
         }}
       >
-        {/* 比較用のURLフラグメント。写真と既存の効果を一緒に切り抜く。 */}
-        <span id="a1" className={styles.anchor} />
-        <span id="a" className={styles.anchor} />
-        <span id="b" className={styles.anchor} />
-        <span id="c" className={styles.anchor} />
         {/* 薄ノイズ */}
         <div
           style={{

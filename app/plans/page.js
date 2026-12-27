@@ -20,11 +20,6 @@ export default function Plans() {
           <li><MenuLink style={linkStyle} href="/content">記事一覧</MenuLink>から、noteの記事に移動できます。</li>
         </ul>
       </div>
-
-      <p style={{ color: 'var(--text-secondary)', lineHeight: 1.8 }}>
-        自分の人生を振り返る習慣づくりを支えるサービスを検討しています。
-        内容や料金、開始時期は未定です。
-      </p>
     </section>
   );
 }
