@@ -6,7 +6,8 @@
     "image": "/cards/101.webp",
     "description": "対話後に大きな疲れを感じるなら“くらってる”可能性がある。不要なエゴや気の遣い方などを見直すことで改善されることも。",
     "tags": ["人間の傾向"],
-    "categories": ["professional"]
+    "categories": ["professional"],
+    "categoryStamp": "専門職"
   },
  {
     "id": "c097",

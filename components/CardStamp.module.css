@@ -1,0 +1,53 @@
+.titleBar {
+  gap: 6px;
+  min-height: 40px;
+  flex-wrap: wrap;
+  align-content: center;
+}
+
+.titleBar > :is(h1, h3) {
+  min-width: 0;
+  color: #343839 !important;
+}
+
+.plate {
+  position: relative;
+  margin-left: auto;
+  max-width: 100%;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  color: #48504e;
+  letter-spacing: .08em;
+  text-indent: .08em;
+  text-shadow: -.45px -.45px .5px rgb(25 36 33 / 35%), .65px .65px .5px rgb(255 255 255 / 75%);
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(64 73 71 / 37%);
+  border-radius: 4px;
+  box-shadow: inset .5px .5px .5px rgb(30 37 35 / 17%), .6px .6px .5px rgb(255 255 255 / 60%);
+}
+
+@media (max-width: 369px) {
+  .titleBar {
+    padding-inline: 5px !important;
+    gap: 3px;
+  }
+
+  .titleBar > :is(h1, h3) {
+    font-size: 16px !important;
+    letter-spacing: 0 !important;
+  }
+
+  .plate {
+    padding-inline: 2px;
+  }
+}

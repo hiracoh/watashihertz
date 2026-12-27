@@ -9,6 +9,7 @@ export type Card = {
   message?: string;
   tags?: string[];
   categories?: string[];
+  categoryStamp?: string; // 銀灰色のカードに刻む表示名。分類や抽選には使わない。
 };
 
 type CategoryPolicy = {

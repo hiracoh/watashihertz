@@ -1,6 +1,6 @@
 'use client';
 
-import preview from './CardPreview.module.css';
+import stamp from './CardStamp.module.css';
 
 import Image from 'next/image';
 import type { ImageProps } from 'next/image';
@@ -9,6 +9,13 @@ import type { Card } from '@/lib/cards';
 
 type ImageDisplay = Pick<ImageProps, 'sizes' | 'loading' | 'onLoad' | 'onError'> & {
   unavailable?: boolean;
+};
+
+const silver = {
+  nameBar: 'linear-gradient(#d4d5d2, #b5b8b6)',
+  frame: '#969b99',
+  shadow: 'rgb(75 80 79 / 18%)',
+  surfaceTint: 'rgb(169 174 173 / 32%)',
 };
 
 function paletteFromTags(tags: string[] = []) {
@@ -78,21 +85,20 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
   const title = card.name || (card.message ? String(card.message).slice(0, 18) : 'カード');
   const desc = card.description || card.message || '';
   const tags = card.tags || [];
-  const color = paletteFromTags(tags);
-  const sample = card.id === 'c098';
-  const tint = `var(--preview-surfaceTint, ${color.surfaceTint})`;
+  const label = card.categoryStamp?.trim();
+  const color = label ? silver : paletteFromTags(tags);
 
   return (
     <article
-      className={sample ? "card " + preview.sample : "card"}
+      className="card"
       style={{
         borderRadius: 18,
         overflow: 'hidden',
         border: '8px solid transparent',
-        boxShadow: `0 10px 26px var(--preview-shadow, ${color.shadow})`,
+        boxShadow: `0 10px 26px ${color.shadow}`,
         background: [
           // 淡い色
-          `linear-gradient(180deg, ${tint} 0%, rgba(255,255,255,0.8) 100%)`,
+          `linear-gradient(180deg, ${color.surfaceTint} 0%, rgba(255,255,255,0.8) 100%)`,
           // 白
           `linear-gradient(white, white)`,
           // シルバーの縁
@@ -105,9 +111,6 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         ...(detail && { aspectRatio: 'auto', gridTemplateRows: 'auto auto auto' }),
       }}
     >
-      {sample && ['a', 'b', 'c'].map(id => (
-        <span key={id} id={id} className={preview.anchor} aria-hidden />
-      ))}
       {/* ノイズ */}
       <div
         aria-hidden
@@ -123,13 +126,13 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
 
       {/* 名前バー */}
       <div
-        className={sample ? preview.titleBar : undefined}
+        className={label ? stamp.titleBar : undefined}
         style={{
-          background: `var(--preview-nameBar, ${color.nameBar})`,
+          background: `${color.nameBar}`,
           display: 'flex',
           alignItems: 'center',
           padding: detail ? '12px' : '0 12px',
-          borderBottom: `1px solid var(--preview-frame, ${color.frame})`,
+          borderBottom: `1px solid ${color.frame}`,
           position: 'relative',
           zIndex: 1,
         }}
@@ -152,7 +155,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         >
           {title}
         </Heading>
-        {sample && <span className={preview.plate}>専門職</span>}
+        {label && <span className={stamp.plate}>{label}</span>}
       </div>
 
       {/* 画像枠 */}
@@ -164,7 +167,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
           ...(detail && { aspectRatio: '3 / 2', height: 'auto', maxHeight: 'none' }),
           border: '4px solid transparent',
           background: [
-            `linear-gradient(180deg, ${tint} 0%, rgba(255,255,255,0.8) 100%)`,
+            `linear-gradient(180deg, ${color.surfaceTint} 0%, rgba(255,255,255,0.8) 100%)`,
             `linear-gradient(white, white)`,
             `linear-gradient(180deg, #E1E1E1 0%, #B8B8B8 40%, #999999 100%)`
           ].join(', '),
