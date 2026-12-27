@@ -1,11 +1,13 @@
 'use client';
 
+import { usePageViews } from './usePageViews';
 import MenuLink from './MenuLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-export default function SiteNavigation({ siteName }) {
+export default function SiteNavigation({ siteName, analytics }) {
   const pathname = usePathname();
+  usePageViews(pathname, analytics);
   const section = pathname?.split('/')[1];
 
   return (
