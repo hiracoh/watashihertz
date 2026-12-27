@@ -1,5 +1,7 @@
 'use client';
 
+import preview from './CardPreview.module.css';
+
 import Image from 'next/image';
 import type { ImageProps } from 'next/image';
 
@@ -80,15 +82,15 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
 
   return (
     <article
-      className="card"
+      className={card.id === "c098" ? "card " + preview.sample : "card"}
       style={{
         borderRadius: 18,
         overflow: 'hidden',
         border: '8px solid transparent',
-        boxShadow: `0 10px 26px ${color.shadow}`,
+        boxShadow: `0 10px 26px ${`var(--preview-shadow, ${color.shadow})`}`,
         background: [
           // 淡い色
-          `linear-gradient(180deg, ${color.surfaceTint} 0%, rgba(255,255,255,0.8) 100%)`,
+          `linear-gradient(180deg, ${`var(--preview-surfaceTint, ${color.surfaceTint})`} 0%, rgba(255,255,255,0.8) 100%)`,
           // 白
           `linear-gradient(white, white)`,
           // シルバーの縁
@@ -101,6 +103,9 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         ...(detail && { aspectRatio: 'auto', gridTemplateRows: 'auto auto auto' }),
       }}
     >
+      {card.id === "c098" && ["red", "green", "blue", "a", "b", "c"].map(id => (
+        <span key={id} id={id} className={preview.anchor} aria-hidden />
+      ))}
       {/* ノイズ */}
       <div
         aria-hidden
@@ -117,11 +122,11 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
       {/* 名前バー */}
       <div
         style={{
-          background: color.nameBar,
+          background: `var(--preview-nameBar, ${color.nameBar})`,
           display: 'flex',
           alignItems: 'center',
           padding: detail ? '12px' : '0 12px',
-          borderBottom: `1px solid ${color.frame}`,
+          borderBottom: `1px solid ${`var(--preview-frame, ${color.frame})`}`,
           position: 'relative',
           zIndex: 1,
         }}
@@ -155,7 +160,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
           ...(detail && { aspectRatio: '3 / 2', height: 'auto', maxHeight: 'none' }),
           border: '4px solid transparent',
           background: [
-            `linear-gradient(180deg, ${color.surfaceTint} 0%, rgba(255,255,255,0.8) 100%)`,
+            `linear-gradient(180deg, ${`var(--preview-surfaceTint, ${color.surfaceTint})`} 0%, rgba(255,255,255,0.8) 100%)`,
             `linear-gradient(white, white)`,
             `linear-gradient(180deg, #E1E1E1 0%, #B8B8B8 40%, #999999 100%)`
           ].join(', '),

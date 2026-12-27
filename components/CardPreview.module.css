@@ -1,0 +1,47 @@
+.anchor {
+  position: absolute;
+  top: 0;
+  scroll-margin-top: 100px;
+}
+
+.sample:has([id="red"]:target) {
+  --preview-nameBar: linear-gradient(180deg, #E8A08A, #B65A43);
+  --preview-frame: #B65A43;
+  --preview-shadow: rgba(182,90,67, .35);
+  --preview-surfaceTint: rgba(230,176,160, .35);
+}
+
+.sample:has([id="green"]:target) {
+  --preview-nameBar: linear-gradient(180deg, #A9D7B3, #5E9A6C);
+  --preview-frame: #5E9A6C;
+  --preview-shadow: rgba(94,154,108, .35);
+  --preview-surfaceTint: rgba(120,180,140, .35);
+}
+
+.sample:has([id="blue"]:target) {
+  --preview-nameBar: linear-gradient(180deg, #B0C7E2, #5C7EA6);
+  --preview-frame: #5C7EA6;
+  --preview-shadow: rgba(92,126,166, .35);
+  --preview-surfaceTint: rgba(146,176,210, .35);
+}
+
+.sample:has([id="a"]:target) {
+  --preview-nameBar: linear-gradient(180deg, #E9D092, #B88D49);
+  --preview-frame: #B88D49;
+  --preview-shadow: rgba(184,141,73, .35);
+  --preview-surfaceTint: rgba(207,170,97, .35);
+}
+
+.sample:has([id="b"]:target) {
+  --preview-nameBar: linear-gradient(180deg, #D5CCC1, #94897C);
+  --preview-frame: #94897C;
+  --preview-shadow: rgba(148,137,124, .35);
+  --preview-surfaceTint: rgba(160,149,135, .35);
+}
+
+.sample:has([id="c"]:target) {
+  --preview-nameBar: linear-gradient(180deg, #D5C4DB, #9983A7);
+  --preview-frame: #9983A7;
+  --preview-shadow: rgba(153,131,167, .35);
+  --preview-surfaceTint: rgba(173,151,188, .35);
+}
