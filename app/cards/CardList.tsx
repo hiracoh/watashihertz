@@ -1,7 +1,7 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
-import type { AnimationEvent, CSSProperties, SyntheticEvent } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { AnimationEvent, CSSProperties, MouseEvent, SyntheticEvent } from 'react';
 import type { DisplayCard } from '@/lib/cards';
 import { cardPath } from '@/lib/workPaths';
 import CardItem from '@/components/CardItem';
@@ -95,6 +95,36 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
   const grid = useRef<HTMLElement>(null);
   const observer = useRef<IntersectionObserver | undefined>(undefined);
   const searched = useRef(false);
+
+  // A normal link lets the browser restore the list from its back/forward cache.
+  // On a fresh history load, restore the filtered grid before restoring its position.
+  const restoreY = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const state = window.history.state?.cardList;
+    if (typeof state?.query !== 'string' || !Number.isFinite(state.y)) return;
+    restoreY.current = state.y;
+    if (state.query) changeQuery(state.query);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (restoreY.current === null || q !== window.history.state?.cardList?.query) return;
+    window.scrollTo(0, restoreY.current);
+    restoreY.current = null;
+  }, [q]);
+
+  function openCard(event: MouseEvent<HTMLAnchorElement>) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const selection = window.getSelection();
+    if (event.detail && selection && !selection.isCollapsed &&
+        selection.containsNode(event.currentTarget, true)) {
+      event.preventDefault();
+      return;
+    }
+    window.history.replaceState({
+      ...window.history.state,
+      cardList: { query: q, y: window.scrollY },
+    }, '');
+  }
 
   useEffect(() => {
     const list = grid.current;
@@ -198,12 +228,10 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
         onAnimationEnd={finishReveal}
       >
         {visible.map((c) => (
-          <div key={c.id} className={styles.tile} data-card-id={c.id}>
+          <a key={c.id} className={styles.tile} data-card-id={c.id}
+            href={cardPath(c.id)} draggable={false} onClick={openCard}>
             <CardItem card={c} />
-            <MenuLink href={cardPath(c.id)} className={styles.detailLink}>
-              <span className={styles.srOnly}>{c.name}の</span>個別ページへ
-            </MenuLink>
-          </div>
+          </a>
         ))}
       </section>
     </main>

@@ -79,7 +79,18 @@
 }
 
 .tile {
+  -webkit-user-select: text;
+  user-select: text;
   min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 18px;
+  scroll-margin-top: 5rem;
+}
+
+.tile:focus-visible {
+  outline: 2px solid #65523d;
+  outline-offset: 3px;
 }
 
 /* Reserve CardItem's existing layout before its runtime styles are mounted. */
@@ -160,43 +171,19 @@
 }
 
 .detailActions {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  margin-top: 0.35rem;
-}
-
-.detailActions .detailLink {
-  margin: 0;
+  display: grid;
+  justify-items: center;
+  margin-top: 1rem;
 }
 
 .detailLink {
-  display: block;
-  width: fit-content;
-  margin: 0.35rem auto 0;
   padding: 0.65rem 0.5rem;
   color: var(--text-secondary);
   font-size: 0.875rem;
   text-underline-offset: 0.25em;
 }
 
-/* Avoid loading another Japanese font subset for the repeated navigation label. */
-.tile .detailLink {
-  font-family: system-ui, sans-serif;
-}
-
 .detailLink:focus-visible {
   outline: 2px solid #65523d;
   outline-offset: 2px;
-}
-
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }

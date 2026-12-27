@@ -3,7 +3,7 @@ import CardItem from '@/components/CardItem';
 import ShareLink from '@/components/ShareLink';
 import MenuLink from '@/components/MenuLink';
 import { publicCards } from '@/lib/cards';
-import { pageMetadata } from '@/lib/site';
+import { pageMetadata, siteUrl } from '@/lib/site';
 import { cardPath, cardsPath } from '@/lib/workPaths';
 import styles from '../page.module.css';
 
@@ -37,8 +37,9 @@ export default async function CardPage(props: Props) {
     <div className={styles.detail}>
       <CardItem card={card} detail imageDisplay={{ sizes: '(max-width: 520px) 90vw, 420px' }} />
       <div className={styles.detailActions}>
+        <ShareLink href={new URL(cardPath(card.id), siteUrl).href}
+          title={card.name || card.message || 'カード'} label="共有" card />
         <MenuLink href={cardsPath} className={styles.detailLink}>← カード一覧へ</MenuLink>
-        <ShareLink href={cardPath(card.id)} title={card.name || card.message || 'カード'} label="リンクをコピー" />
       </div>
     </div>
   );

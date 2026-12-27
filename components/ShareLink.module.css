@@ -33,3 +33,36 @@
   outline: 2px solid #65523d;
   outline-offset: 2px;
 }
+
+.cardShare {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 11rem);
+  color: #55483a;
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.cardShare > span:first-child {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  min-width: 88px;
+  padding-inline: 1rem;
+  border: 1px solid #d9cbb6;
+  border-radius: 12px;
+  background: #f1e9dc;
+}
+
+.cardShare .status {
+  height: 1.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+  color: #6b6258;
+}
+
+.cardShare:focus-visible {
+  outline: 2px solid #65523d;
+  outline-offset: 2px;
+}
