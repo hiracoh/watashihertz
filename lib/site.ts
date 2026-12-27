@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import og from '../.generated/og.json';
 import { booksPath, cardsPath } from './workPaths';
 
 export const siteName = 'スタジオジンルイ';
@@ -9,41 +10,49 @@ export const siteDescription = '人間として生きる上での地図';
 
 export const pages = {
   home: {
-    path: '/', title: '', image: '/washitsu2.jpg',
+    path: '/', title: '',
     description: `${siteDescription}。記事、カード、図鑑・雑誌を通して、人間や人生を切り取ります。`,
   },
   cards: {
-    path: cardsPath, title: 'カード一覧', image: '/chizu.webp',
+    path: cardsPath, title: 'カード一覧',
     description: '人間や人生をイラストと短い文章で表現したカードを、言葉やタグで探せます。すべて無料です。',
   },
   daily: {
-    path: '/gacha', title: '今日の一枚', image: '/sagasu.webp',
+    path: '/gacha', title: '今日の一枚',
     description: '１日の意識をふんわり彩る。山札から引くか、広げて選ぶか。無料・ログイン不要で一日一枚引けます。',
   },
   articles: {
-    path: '/content', title: '記事一覧', image: '/shiru.webp',
+    path: '/content', title: '記事一覧',
     description: '人間や人生をめぐるnote記事をテーマ別に整理し並べています。キーワードやタグで探せます。',
   },
   books: {
-    path: booksPath, title: '図鑑・雑誌', image: '/chizu.webp',
+    path: booksPath, title: '図鑑・雑誌',
     description: '人間を一つのテーマで切り取り、本の形式で並べています。',
   },
   guide: {
-    path: '/guide', title: 'このサイトの歩き方', image: '/chizu.webp',
+    path: '/guide', title: 'このサイトの歩き方',
     description: '記事、カード、図鑑・雑誌を通して、探す、知る、じぶんごとにする。スタジオジンルイの歩き方を紹介します。',
   },
   support: {
-    path: '/plans', title: 'サポート', image: '/washitsu2.jpg',
+    path: '/plans', title: 'サポート',
     description: '無料で読めるカードと今日の一枚、図鑑・雑誌、note記事への案内です。',
   },
 };
 
-type PageInfo = { path: string; title: string; description: string; image: string };
+type PageInfo = { path: string; title: string; description: string; image?: string };
 
 export function pageMetadata(page: PageInfo, index = true): Metadata {
   const title = page.title ? `${page.title}｜${siteName}` : siteName;
   const { path, description, image } = page;
-  const alt = page.title || siteName;
+  const file = (og.files as Record<string, string>)[image ?? 'studio'];
+  if (!file) throw new Error(`Missing sharing image for ${image}`);
+  const sharedImage = {
+    url: `/og/${file}`,
+    alt: image ? page.title : `${siteName}の手書きロゴと和室`,
+    width: og.width,
+    height: og.height,
+    type: 'image/jpeg',
+  };
   return {
     title,
     description,
@@ -51,8 +60,8 @@ export function pageMetadata(page: PageInfo, index = true): Metadata {
     alternates: index ? { canonical: path } : undefined,
     openGraph: {
       siteName, title, description, url: path, type: 'website', locale: 'ja_JP',
-      images: [{ url: image, alt }],
+      images: [sharedImage],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [{ url: image, alt }] },
+    twitter: { card: 'summary_large_image', title, description, images: [sharedImage] },
   };
 }
