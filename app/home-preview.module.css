@@ -1,0 +1,26 @@
+.anchor {
+  position: absolute;
+  top: 0;
+  scroll-margin-top: 100vh;
+}
+
+.hero {
+  mask-repeat: no-repeat;
+  mask-size: 100% 100%;
+}
+
+.hero:has([id="a1"]:target) {
+  mask-image: url("/home-a1.svg");
+}
+
+.hero:has([id="a"]:target) {
+  mask-image: url("/home-a.svg");
+}
+
+.hero:has([id="b"]:target) {
+  mask-image: url("/home-b.svg");
+}
+
+.hero:has([id="c"]:target) {
+  mask-image: url("/home-c.svg");
+}
