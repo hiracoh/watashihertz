@@ -4,44 +4,76 @@
   scroll-margin-top: 100px;
 }
 
-.sample:has([id="red"]:target) {
-  --preview-nameBar: linear-gradient(180deg, #E8A08A, #B65A43);
-  --preview-frame: #B65A43;
-  --preview-shadow: rgba(182,90,67, .35);
-  --preview-surfaceTint: rgba(230,176,160, .35);
-}
-
-.sample:has([id="green"]:target) {
-  --preview-nameBar: linear-gradient(180deg, #A9D7B3, #5E9A6C);
-  --preview-frame: #5E9A6C;
-  --preview-shadow: rgba(94,154,108, .35);
-  --preview-surfaceTint: rgba(120,180,140, .35);
-}
-
-.sample:has([id="blue"]:target) {
-  --preview-nameBar: linear-gradient(180deg, #B0C7E2, #5C7EA6);
-  --preview-frame: #5C7EA6;
-  --preview-shadow: rgba(92,126,166, .35);
-  --preview-surfaceTint: rgba(146,176,210, .35);
+/* B: warm silver, with a shallow inset edge. */
+.sample {
+  --preview-nameBar: linear-gradient(#d4d5d2, #b5b8b6);
+  --preview-frame: #969b99;
+  --preview-shadow: rgb(75 80 79 / 18%);
+  --preview-surfaceTint: rgb(169 174 173 / 32%);
+  --plate-ink: #414847;
+  --plate-border: #767c7a;
+  --plate-fill: rgb(255 255 255 / 12%);
+  --plate-edge: inset 0 1px 2px rgb(49 54 53 / 18%), 0 1px rgb(255 255 255 / 45%);
 }
 
 .sample:has([id="a"]:target) {
-  --preview-nameBar: linear-gradient(180deg, #E9D092, #B88D49);
-  --preview-frame: #B88D49;
-  --preview-shadow: rgba(184,141,73, .35);
-  --preview-surfaceTint: rgba(207,170,97, .35);
-}
-
-.sample:has([id="b"]:target) {
-  --preview-nameBar: linear-gradient(180deg, #D5CCC1, #94897C);
-  --preview-frame: #94897C;
-  --preview-shadow: rgba(148,137,124, .35);
-  --preview-surfaceTint: rgba(160,149,135, .35);
+  --preview-nameBar: linear-gradient(#d8d4cb, #bcb6ad);
+  --preview-frame: #9d978d;
+  --preview-surfaceTint: rgb(181 171 155 / 30%);
+  --plate-ink: #514c44;
+  --plate-border: #878074;
+  --plate-fill: transparent;
+  --plate-edge: inset 0 1px rgb(60 48 33 / 12%);
 }
 
 .sample:has([id="c"]:target) {
-  --preview-nameBar: linear-gradient(180deg, #D5C4DB, #9983A7);
-  --preview-frame: #9983A7;
-  --preview-shadow: rgba(153,131,167, .35);
-  --preview-surfaceTint: rgba(173,151,188, .35);
+  --preview-nameBar: linear-gradient(#dce0e1, #aeb7bc);
+  --preview-frame: #929ca1;
+  --preview-surfaceTint: rgb(156 169 180 / 32%);
+  --plate-ink: #36434b;
+  --plate-border: #697880;
+  --plate-fill: rgb(255 255 255 / 24%);
+  --plate-edge: inset 0 1px 2px rgb(31 43 51 / 22%), 0 1px rgb(255 255 255 / 60%);
+}
+
+.titleBar {
+  gap: 6px;
+  min-height: 40px;
+}
+
+.titleBar > :is(h1, h3) {
+  min-width: 0;
+  color: #343839 !important;
+}
+
+.plate {
+  margin-left: auto;
+  flex-shrink: 0;
+  border: 1px solid var(--plate-border);
+  border-radius: 2px;
+  padding: 3px 6px;
+  color: var(--plate-ink);
+  background: var(--plate-fill);
+  box-shadow: var(--plate-edge);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  text-shadow: 0 1px rgb(255 255 255 / 45%);
+}
+
+@media (max-width: 369px) {
+  .titleBar {
+    padding-inline: 6px !important;
+  }
+
+  .titleBar > :is(h1, h3) {
+    font-size: 17px !important;
+    letter-spacing: 1px !important;
+  }
+
+  .plate {
+    padding-inline: 4px;
+  }
 }

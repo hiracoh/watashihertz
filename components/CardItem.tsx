@@ -79,18 +79,20 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
   const desc = card.description || card.message || '';
   const tags = card.tags || [];
   const color = paletteFromTags(tags);
+  const sample = card.id === 'c098';
+  const tint = `var(--preview-surfaceTint, ${color.surfaceTint})`;
 
   return (
     <article
-      className={card.id === "c098" ? "card " + preview.sample : "card"}
+      className={sample ? "card " + preview.sample : "card"}
       style={{
         borderRadius: 18,
         overflow: 'hidden',
         border: '8px solid transparent',
-        boxShadow: `0 10px 26px ${`var(--preview-shadow, ${color.shadow})`}`,
+        boxShadow: `0 10px 26px var(--preview-shadow, ${color.shadow})`,
         background: [
           // 淡い色
-          `linear-gradient(180deg, ${`var(--preview-surfaceTint, ${color.surfaceTint})`} 0%, rgba(255,255,255,0.8) 100%)`,
+          `linear-gradient(180deg, ${tint} 0%, rgba(255,255,255,0.8) 100%)`,
           // 白
           `linear-gradient(white, white)`,
           // シルバーの縁
@@ -103,7 +105,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         ...(detail && { aspectRatio: 'auto', gridTemplateRows: 'auto auto auto' }),
       }}
     >
-      {card.id === "c098" && ["red", "green", "blue", "a", "b", "c"].map(id => (
+      {sample && ['a', 'b', 'c'].map(id => (
         <span key={id} id={id} className={preview.anchor} aria-hidden />
       ))}
       {/* ノイズ */}
@@ -121,12 +123,13 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
 
       {/* 名前バー */}
       <div
+        className={sample ? preview.titleBar : undefined}
         style={{
           background: `var(--preview-nameBar, ${color.nameBar})`,
           display: 'flex',
           alignItems: 'center',
           padding: detail ? '12px' : '0 12px',
-          borderBottom: `1px solid ${`var(--preview-frame, ${color.frame})`}`,
+          borderBottom: `1px solid var(--preview-frame, ${color.frame})`,
           position: 'relative',
           zIndex: 1,
         }}
@@ -149,6 +152,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         >
           {title}
         </Heading>
+        {sample && <span className={preview.plate}>専門職</span>}
       </div>
 
       {/* 画像枠 */}
@@ -160,7 +164,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
           ...(detail && { aspectRatio: '3 / 2', height: 'auto', maxHeight: 'none' }),
           border: '4px solid transparent',
           background: [
-            `linear-gradient(180deg, ${`var(--preview-surfaceTint, ${color.surfaceTint})`} 0%, rgba(255,255,255,0.8) 100%)`,
+            `linear-gradient(180deg, ${tint} 0%, rgba(255,255,255,0.8) 100%)`,
             `linear-gradient(white, white)`,
             `linear-gradient(180deg, #E1E1E1 0%, #B8B8B8 40%, #999999 100%)`
           ].join(', '),
@@ -203,11 +207,11 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
           border: '1px solid rgba(0,0,0,0.06)',
           boxShadow: '0 6px 14px rgba(0,0,0,0.06)',
           display: 'grid',
-          gridTemplateRows: 'auto 1fr',
+          gridTemplateRows: tags.length ? 'auto 1fr' : '1fr',
           gap: 4,
         }}
       >
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {tags.length > 0 && <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {tags.map((t) => (
             <span
               key={t}
@@ -224,7 +228,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
               {t}
             </span>
           ))}
-        </div>
+        </div>}
 
         <p
           className="desc"
