@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 import og from '../.generated/og.json';
+import origin from './siteOrigin.json';
 import { booksPath, cardsPath } from './workPaths';
 
 export const siteName = 'スタジオジンルイ';
-// Change only after the new production host and its certificate are verified.
-export const siteUrl = 'https://watashihertz.vercel.app';
+export const siteUrl = origin.siteUrl;
 export const isProduction = process.env.VERCEL_ENV === 'production';
 export const siteDescription = '人間として生きる上での地図';
 

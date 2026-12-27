@@ -1,3 +1,5 @@
+const { siteUrl } = require('./lib/siteOrigin.json');
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
@@ -5,7 +7,17 @@ const nextConfig = {
     // Add a previous filename and its source key here when replacing a published image.
     const previousImages = { '6b808886ff4221b6fa3b.jpg': 'studio' };
     const { files } = require('./.generated/og.json');
+    // Only production builds should move traffic from the two public aliases.
+    const aliases = process.env.VERCEL_ENV === 'production'
+      ? [`www.${new URL(siteUrl).hostname}`, 'watashihertz.vercel.app']
+      : [];
     return [
+      ...aliases.map(host => ({
+        source: '/:path*',
+        has: [{ type: 'host', value: host.replaceAll('.', '\\.')}],
+        destination: `${siteUrl}/:path*`,
+        permanent: true,
+      })),
       ...Object.entries(previousImages)
         .filter(([old, key]) => files[key] && files[key] !== old)
         .map(([old, key]) => ({
