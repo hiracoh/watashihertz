@@ -106,14 +106,6 @@ export default function GuidePage() {
       <p>{`それぞれの歩幅で残した足跡が、挑戦に向けたものであれ、休憩に腰を下ろすものであれ、これが自分の足跡だと肯定できるように。`}</p>
 
       <p>{`結果眺める景色が、世界を一望できるようなものであれ、いつでも足元にあったものであれ、自分はこれが見たかったと言えるように。`}</p>
-      <section id="analytics" aria-labelledby="analytics-title" style={{ scrollMarginTop: 80 }}>
-        <h2 id="analytics-title" style={{ marginTop: '4rem' }}>アクセス解析について</h2>
-        <p>どの作品が読まれているか、どこから訪れたかを知り、作品を見つけやすくするため、Umami Cloud（Umami Software, Inc.）で訪問者数や閲覧数を集計します。</p>
-        <p>閲覧したページのURL、参照元サイトのドメインやサイト内の直前のページ、投稿や施策を示す一部の識別情報（UTM）を送信します。検索語、絞り込みのタグ、自由記述は解析に送信しません。解析用Cookieは使いません。</p>
-        <p>Umamiは通信時のIPアドレスとブラウザ情報などを使い、訪問を集計するための識別子を作ります。解析データの保存地域はEU（フランクフルト）、保存期間は6か月です。通信や保守のため、地域外で処理されることもあります。</p>
-        <p>ブラウザの設定で「Do Not Track」または「Global Privacy Control」を有効にすると、サイトがその設定を検出した場合に計測を停止します。</p>
-        <p>お問い合わせは<a href="https://note.com/hiracoh/message" rel="noreferrer">noteの問い合わせ窓口</a>へお願いします。</p>
-      </section>
     </main>
   );
 }

@@ -33,10 +33,12 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <footer style={{ padding:'var(--page-padding-y) var(--page-padding-x)', borderTop:'1px solid var(--line)', color:'var(--muted)' }}>
-          © {new Date().getFullYear()} {siteName}
-          <a href="/guide#analytics" style={{ display: 'inline-block', color: 'inherit', marginInlineStart: '1rem', fontSize: '0.875rem' }}>
-            アクセス解析について
-          </a>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0.5rem 1rem' }}>
+            <span>© {new Date().getFullYear()} {siteName}</span>
+            <a href="/analytics" style={{ color: 'inherit', fontSize: '0.875rem', textUnderlineOffset: '0.2em' }}>
+              アクセス解析
+            </a>
+          </div>
         </footer>
       </body>
     </html>

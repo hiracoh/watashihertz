@@ -31,12 +31,12 @@ export default function ShareLink({ href, title }: Props) {
     <a href={href} className={styles.cardShare} onClick={copy}
       aria-label={`共有・「${title}」のリンクをコピー`}>
       <span aria-hidden="true">
-        共有
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
           <path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l4-4a4.5 4.5 0 0 0-6.4-6.4l-2 2" />
           <path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-4 4A4.5 4.5 0 0 0 10 21l2-2" />
         </svg>
+        共有
       </span>
       <span className={styles.status} role="status">{message}</span>
     </a>
