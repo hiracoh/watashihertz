@@ -446,6 +446,8 @@ export default function FashionMagazine({
 }
 
 .fashionHeadingMeta {
+  /* The previous stage's negative margin overlaps the next heading on desktop. */
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;

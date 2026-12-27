@@ -159,6 +159,19 @@
   margin: 0 auto;
 }
 
+.detailActions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.detailActions .detailLink {
+  margin: 0;
+}
+
 .detailLink {
   display: block;
   width: fit-content;

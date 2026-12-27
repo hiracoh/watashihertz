@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import CardItem from '@/components/CardItem';
+import ShareLink from '@/components/ShareLink';
 import MenuLink from '@/components/MenuLink';
 import { publicCards } from '@/lib/cards';
 import { pageMetadata } from '@/lib/site';
@@ -35,7 +36,10 @@ export default async function CardPage(props: Props) {
   return (
     <div className={styles.detail}>
       <CardItem card={card} detail imageDisplay={{ sizes: '(max-width: 520px) 90vw, 420px' }} />
-      <MenuLink href={cardsPath} className={styles.detailLink}>← カード一覧へ</MenuLink>
+      <div className={styles.detailActions}>
+        <MenuLink href={cardsPath} className={styles.detailLink}>← カード一覧へ</MenuLink>
+        <ShareLink href={cardPath(card.id)} title={card.name || card.message || 'カード'} label="リンクをコピー" />
+      </div>
     </div>
   );
 }

@@ -1,9 +1,5 @@
-import styles from './page.module.css';
+import ShareLink from '@/components/ShareLink';
 
 export default function ItemLink({ id, title }: { id: string; title: string }) {
-  return (
-    <a href={`#${id}`} className={styles.itemLink} aria-label={`「${title}」へのリンク`}>
-      項目リンク
-    </a>
-  );
+  return <ShareLink href={`#${id}`} title={title} label="項目リンクをコピー" />;
 }
