@@ -1,4 +1,3 @@
-import styles from "./room-preview.module.css";
 import articles from "../data/articles.json"; // 相対パスで安全（Imageは使わないのでimport不要）
 import { pageMetadata, pages } from '@/lib/site';
 
@@ -103,52 +102,22 @@ const featured = Array.isArray(articles)
   : [];
   return (
     <>
-      {/* ======================= フルブリード・ヒーロー（画面いっぱい） ======================= */}
+      {/* 和室の写真と断片を同じ座標で切り抜く */}
       <section
-        className={styles.room}
         style={{
-          position: "relative",
           width: "100vw",
-          height: "100vh",
-          marginLeft: "calc(50% - 50vw)",
-          marginRight: "calc(50% - 50vw)",
-          overflow: "hidden",
-          border: "none",
-          borderRadius: 0,
-          backgroundImage: "url('/washitsu2.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center 60%",
-          filter: "saturate(0.88) contrast(1.06)",
+          height: "min(100vh, 75vw)",
+          marginInline: "calc(50% - 50vw)",
+          display: "grid",
+          placeItems: "center",
         }}
       >
-        {/* 試作用のフラグメント。写真と既存の効果を一緒にマスクする。 */}
-        <span id="a" className={styles.anchor} />
-        <span id="b" className={styles.anchor} />
-        <span id="d" className={styles.anchor} />
-        {/* 薄ノイズ */}
         <div
           style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: "url('/paper-noise.png')",
-            backgroundRepeat: "repeat",
-            backgroundSize: "256px 256px",
-            opacity: 0.09,
-            mixBlendMode: "soft-light",
-            pointerEvents: "none",
-            zIndex: 1,
-          }}
-        />
-
-        {/* グラデーション */}
-        <div
-          style={{
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(to bottom, rgba(255,255,255,0.00) 0%, rgba(255,255,255,0.12) 55%, rgba(255,255,255,0.28) 75%, rgba(255,255,255,0.45) 100%)",
-            pointerEvents: "none",
-            zIndex: 2,
+            width: "min(83.63vw, 111.5vh)",
+            aspectRatio: "1211 / 797",
+            background: "url('/washitsu2.jpg') center 60% / cover no-repeat",
+            mask: "url('/studio-cell-mask.svg') center / contain no-repeat",
           }}
         />
       </section>
