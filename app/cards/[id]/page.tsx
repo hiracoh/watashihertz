@@ -38,7 +38,7 @@ export default async function CardPage(props: Props) {
       <CardItem card={card} detail imageDisplay={{ sizes: '(max-width: 520px) 90vw, 420px' }} />
       <div className={styles.detailActions}>
         <ShareLink href={new URL(cardPath(card.id), siteUrl).href}
-          title={card.name || card.message || 'カード'} label="共有" card />
+          title={card.name || card.message || 'カード'} />
         <MenuLink href={cardsPath} className={styles.detailLink}>← カード一覧へ</MenuLink>
       </div>
     </div>

@@ -1,5 +1,4 @@
 import { bookPath } from '@/lib/workPaths';
-import ItemLink from './ItemLink';
 import catalog from '@/data/encyclopedias.json';
 import { pageMetadata, pages } from '@/lib/site';
 import ContentReveal from '@/components/ContentReveal';
@@ -356,7 +355,6 @@ return (
               }}
             >
               {item.number}
-              <ItemLink id={item.id} title={item.title} />
             </div>
 
             {item.image && (

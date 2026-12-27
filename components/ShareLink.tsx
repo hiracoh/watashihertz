@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import styles from './ShareLink.module.css';
 
-type Props = { href: string; title: string; label: string; card?: boolean };
+type Props = { href: string; title: string };
 
-export default function ShareLink({ href, title, label, card }: Props) {
+export default function ShareLink({ href, title }: Props) {
   const [message, setMessage] = useState('');
   const timer = useRef<number | undefined>(undefined);
 
@@ -16,14 +16,11 @@ export default function ShareLink({ href, title, label, card }: Props) {
     if (!navigator.clipboard?.writeText) return;
 
     event.preventDefault();
-    const { origin, pathname } = window.location;
-    const url = new URL(href, origin + pathname);
     try {
-      await navigator.clipboard.writeText(url.href);
-      setMessage(card ? 'リンクをコピーしました' : 'コピーしました');
+      await navigator.clipboard.writeText(href);
+      setMessage('リンクをコピーしました');
     } catch {
       // Permission can be denied even when the Clipboard API exists.
-      if (url.hash && window.location.pathname === pathname) window.location.hash = url.hash;
       setMessage('リンクを長押し');
     }
     window.clearTimeout(timer.current);
@@ -31,9 +28,16 @@ export default function ShareLink({ href, title, label, card }: Props) {
   }
 
   return (
-    <a href={href} className={card ? styles.cardShare : styles.link} onClick={copy}
-      aria-label={`${card ? '共有・' : ''}「${title}」のリンクをコピー`}>
-      <span aria-hidden="true" className={!card && message ? styles.hidden : undefined}>{label}</span>
+    <a href={href} className={styles.cardShare} onClick={copy}
+      aria-label={`共有・「${title}」のリンクをコピー`}>
+      <span aria-hidden="true">
+        共有
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
+          <path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l4-4a4.5 4.5 0 0 0-6.4-6.4l-2 2" />
+          <path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-4 4A4.5 4.5 0 0 0 10 21l2-2" />
+        </svg>
+      </span>
       <span className={styles.status} role="status">{message}</span>
     </a>
   );

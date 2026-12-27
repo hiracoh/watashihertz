@@ -1,6 +1,5 @@
 'use client';
 
-import ItemLink from './ItemLink';
 import styles from './page.module.css';
 import ContentReveal from '@/components/ContentReveal';
 
@@ -124,7 +123,6 @@ export default function FashionMagazine({
     <span className="fashionHeadingEn">
       YOROI
     </span>
-    <ItemLink id={item.id} title={item.title} />
   </div>
 
   <h2 className={zenOldMincho.className}>
@@ -446,8 +444,6 @@ export default function FashionMagazine({
 }
 
 .fashionHeadingMeta {
-  /* The previous stage's negative margin overlaps the next heading on desktop. */
-  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
