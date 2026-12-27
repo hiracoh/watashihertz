@@ -13,8 +13,14 @@ const height = 630;
 const background = '#F6F1E9';
 
 async function layer(source, maxWidth, maxHeight, top) {
-  const file = path.resolve(root, '.' + source);
-  if (!file.startsWith(root + path.sep)) throw new Error(`Invalid artwork path: ${source}`);
+  if (typeof source !== 'string' || !source.startsWith('/') || /[?#\\]/.test(source) ||
+      source.split('/').some(part => part === '..' || part === '.')) {
+    throw new Error('Invalid artwork path');
+  }
+  const file = await fs.realpath(path.join(root, source));
+  if (!file.startsWith(root + path.sep) || !(await fs.stat(file)).isFile()) {
+    throw new Error('Artwork must be a file inside public');
+  }
   const { data, info } = await sharp(file)
     .autoOrient()
     .resize(maxWidth, maxHeight, { fit: 'inside', withoutEnlargement: true })

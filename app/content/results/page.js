@@ -1,7 +1,11 @@
 import ArticleContent from '../ArticleContent';
 import { pageMetadata, pages } from '@/lib/site';
 
-export const metadata = pageMetadata(pages.articles, false);
+export const metadata = {
+  ...pageMetadata(pages.articles, false),
+  // Search results can contain personal text in the URL.
+  referrer: 'no-referrer',
+};
 
 function firstValue(value) {
   return (Array.isArray(value) ? value[0] : value) ?? '';
