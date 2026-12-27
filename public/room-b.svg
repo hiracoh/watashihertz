@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" preserveAspectRatio="none">
+  <defs>
+    <radialGradient id="fade">
+      <stop offset="0" stop-color="black"/>
+      <stop offset=".36" stop-color="#333"/>
+      <stop offset=".75" stop-color="#d4d4d4"/>
+      <stop offset="1" stop-color="white"/>
+    </radialGradient>
+    <mask id="gaps" mask-type="luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="720" height="480">
+      <rect width="720" height="480" fill="white"/>
+      <g fill="url(#fade)">
+        <ellipse cx="108" cy="91" rx="84" ry="41" transform="rotate(-31 108 91)"/>
+        <ellipse cx="598" cy="412" rx="85" ry="45" transform="rotate(-31 598 412)"/>
+        <ellipse cx="693" cy="161" rx="35" ry="66" transform="rotate(-18 693 161)"/>
+        <ellipse cx="182" cy="462" rx="50" ry="32" transform="rotate(15 182 462)"/>
+      </g>
+    </mask>
+  </defs>
+  <path fill="white" mask="url(#gaps)" d="M28 230
+    C33 121 153 67 269 43
+    C421 12 536 14 612 72
+    C661 110 684 160 688 235
+    C694 350 606 412 510 426
+    C410 441 311 426 249 445
+    C144 477 21 370 28 230 Z"/>
+</svg>
