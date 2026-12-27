@@ -34,6 +34,9 @@ export default function RootLayout({ children }) {
         </main>
         <footer style={{ padding:'var(--page-padding-y) var(--page-padding-x)', borderTop:'1px solid var(--line)', color:'var(--muted)' }}>
           © {new Date().getFullYear()} {siteName}
+          <a href="/guide#analytics" style={{ display: 'inline-block', color: 'inherit', marginInlineStart: '1rem', fontSize: '0.875rem' }}>
+            アクセス解析について
+          </a>
         </footer>
       </body>
     </html>

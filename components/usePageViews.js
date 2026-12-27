@@ -16,17 +16,19 @@ export function usePageViews(pathname, config) {
   useEffect(() => {
     if (!config || !pathname || window.location.origin !== config.origin || optedOut()) return;
     const current = window.location.pathname;
-    if (last.current === current) return;
+    const previous = last.current;
+    if (previous === current) return;
+    // Remember excluded paths too, so returning to a work counts as a new view.
+    last.current = current;
     const payload = pageview({
       production: true,
       routes: new Set(config.paths),
       origin: config.origin,
       website: config.website,
       href: window.location.href,
-      referrer: last.current ? config.origin + last.current : document.referrer,
+      referrer: previous ? config.origin + previous : document.referrer,
     });
     if (!payload) return;
-    last.current = current;
     const send = () => {
       if (optedOut()) return;
       fetch('https://gateway.umami.is/api/send', {
