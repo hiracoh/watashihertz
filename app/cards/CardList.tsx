@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AnimationEvent, CSSProperties, SyntheticEvent } from 'react';
-import type { Card } from '@/lib/cards';
+import type { DisplayCard } from '@/lib/cards';
 import { cardPath } from '@/lib/workPaths';
 import CardItem from '@/components/CardItem';
 import MenuLink from '@/components/MenuLink';
@@ -90,7 +90,7 @@ function prepareTile(tile: HTMLElement, wait: number) {
   if (img.complete) decodeImage(img);
 }
 
-export default function CardList({ cards }: { cards: Card[] }) {
+export default function CardList({ cards }: { cards: DisplayCard[] }) {
   const [q, setQ] = useState('');
   const grid = useRef<HTMLElement>(null);
   const observer = useRef<IntersectionObserver | undefined>(undefined);

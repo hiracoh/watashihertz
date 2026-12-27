@@ -5,7 +5,7 @@ import stamp from './CardStamp.module.css';
 import Image from 'next/image';
 import type { ImageProps } from 'next/image';
 
-import type { Card } from '@/lib/cards';
+import type { DisplayCard } from '@/lib/cards';
 
 type ImageDisplay = Pick<ImageProps, 'sizes' | 'loading' | 'onLoad' | 'onError'> & {
   unavailable?: boolean;
@@ -77,7 +77,7 @@ const NOISE_SVG_DATAURI =
 </svg>\")";
 
 export default function CardItem({ card, imageDisplay, detail = false }: {
-  card: Card;
+  card: DisplayCard;
   imageDisplay?: ImageDisplay;
   detail?: boolean;
 }) {
@@ -85,7 +85,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
   const title = card.name || (card.message ? String(card.message).slice(0, 18) : 'カード');
   const desc = card.description || card.message || '';
   const tags = card.tags || [];
-  const label = card.categoryStamp?.trim();
+  const label = card.stampLabel;
   const color = label ? silver : paletteFromTags(tags);
 
   return (
