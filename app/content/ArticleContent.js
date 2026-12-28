@@ -179,7 +179,7 @@ style={{
                       src={a.thumb}
                       alt=""
                       fill
-                      sizes="(max-width: 768px) calc(100vw - 42px), 33vw"
+                      sizes="(min-width: 960px) 294px, (min-width: 912px) calc(33.333vw - 26px), (min-width: 616px) calc(50vw - 30px), calc(100vw - 42px)"
                       style={{ objectFit: 'cover' }}
                       loading={index === 0 ? 'eager' : 'lazy'}
                       fetchPriority={index === 0 ? 'high' : undefined}

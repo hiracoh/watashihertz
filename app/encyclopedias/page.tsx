@@ -3,10 +3,18 @@ import Image from 'next/image';
 import Link from 'next/link';
 import encyclopedias from '@/data/encyclopedias.json';
 import styles from './page.module.css';
-import { Bodoni_Moda, Noto_Serif_JP } from 'next/font/google';
+import { Bodoni_Moda, Noto_Serif_JP, Yuji_Syuku } from 'next/font/google';
 import { pageMetadata, pages } from '@/lib/site';
 
 export const metadata = pageMetadata(pages.books);
+
+const hardcoverTitleFont = Yuji_Syuku({
+  weight: '400',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: false,
+  fallback: ['serif'],
+});
 
 const magazineTitleFont = Bodoni_Moda({
   subsets: ['latin'],
@@ -260,7 +268,7 @@ lineHeight: 1,
     fontSize: 28,
     lineHeight: 1.45,
     letterSpacing: '0.11em',
-    fontFamily: "'Yuji Syuku', serif",
+    fontFamily: hardcoverTitleFont.style.fontFamily,
     fontWeight: 400,
     color: '#5A3824',
 textShadow:

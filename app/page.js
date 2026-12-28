@@ -1,6 +1,5 @@
 import articles from "../data/articles.json"; // 相対パスで安全（Imageは使わないのでimport不要）
 import { pageMetadata, pages } from '@/lib/site';
-import { preload } from 'react-dom';
 
 export const metadata = pageMetadata(pages.home);
 
@@ -98,7 +97,6 @@ function ArticleCardInline({ a }) {
 }
 
 export default function Home() {
-  preload('/washitsu2.jpg', { as: 'image', fetchPriority: 'high' });
 const featured = Array.isArray(articles)
   ? articles.filter((a) => a.featured)
   : [];
