@@ -22,7 +22,7 @@ export default function SiteNavigation({ siteName, analytics }) {
           style={{ textDecoration:'none', color:'#444' }}>今日の一枚</MenuLink>
         <ContentDropdown pathname={pathname} current={['content', 'cards', 'encyclopedias'].includes(section)} />
         <MenuLink href="/plans" className="site-nav-item" ariaCurrent={section === 'plans' ? 'page' : undefined}
-          style={{ textDecoration:'none', color:'#444' }}>サポート</MenuLink>
+          style={{ textDecoration:'none', color:'#444' }}>関わり方</MenuLink>
       </div>
     </nav>
   );

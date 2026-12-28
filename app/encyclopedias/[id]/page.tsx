@@ -290,22 +290,9 @@ return (
         </div>
       </article>
 
-      {/* ===== 図鑑本編：今は仮 ===== */}
-      <section
-        id="encyclopedia-items"
-        style={{
-          marginTop: 80,
-        }}
-      >
-        <h2
-          style={{
-            marginBottom: 32,
-            fontSize: 24,
-            color: '#403a32',
-          }}
-        >
-          {book.title}
-        </h2>
+      {/* 図鑑本編 */}
+      <section id="encyclopedia-items" className={styles.itemTarget} style={{ marginTop: 80 }}>
+        <h2 className={styles.bodyTitle}>{book.title}</h2>
 
 {renderInterludes('before', 'items')}
 
@@ -320,7 +307,7 @@ return (
   <h3
     className={styles.encyclopediaCategory}
     style={{
-      margin: '180px 0 40px',
+      margin: groupIndex === 0 ? '24px 0 40px' : '180px 0 40px',
       textAlign: 'center',
       color: '#403a32',
     }}

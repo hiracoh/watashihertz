@@ -34,7 +34,7 @@ export const pages = {
     description: '記事、カード、図鑑・雑誌を通して、探す、知る、じぶんごとにする。スタジオジンルイの歩き方を紹介します。',
   },
   support: {
-    path: '/plans', title: 'サポート',
+    path: '/plans', title: '関わり方（準備中）',
     description: '無料で読めるカードと今日の一枚、図鑑・雑誌、note記事への案内です。',
   },
 };

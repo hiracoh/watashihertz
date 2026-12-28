@@ -179,7 +179,7 @@ const featured = Array.isArray(articles)
             }}
           >
             <a href="/plans" className="button-primary">
-              サポートを見る
+              関わり方を見る
             </a>
             <a href="/content" className="button-outline">
               コンテンツへ
