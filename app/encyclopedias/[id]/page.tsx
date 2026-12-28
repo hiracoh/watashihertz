@@ -171,7 +171,7 @@ return (
             src={book.intro.design.backgroundMark}
             alt=""
             fill
-            sizes="900px"
+            sizes="(max-width: 960px) calc(100vw - 82px), 878px"
             style={{
               objectFit: 'contain',
               opacity: book.intro.design.backgroundOpacity ?? 0.08,

@@ -1,13 +1,14 @@
 'use client';
 
 import stamp from './CardStamp.module.css';
+import './NotoSans.css';
 
 import Image from 'next/image';
 import type { ImageProps } from 'next/image';
 
 import type { DisplayCard } from '@/lib/cards';
 
-type ImageDisplay = Pick<ImageProps, 'sizes' | 'loading' | 'onLoad' | 'onError'> & {
+type ImageDisplay = Pick<ImageProps, 'sizes' | 'loading' | 'fetchPriority' | 'onLoad' | 'onError'> & {
   unavailable?: boolean;
 };
 
@@ -186,10 +187,11 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
             src={card.image}
             alt={title}
             fill
-            sizes={imageDisplay?.sizes ?? '(min-width:1024px) 33vw, (min-width:768px) 50vw, 100vw'}
+            sizes={imageDisplay?.sizes ?? '(min-width: 960px) 352px, (min-width: 744px) calc(50vw - 128px), calc(100vw - 164px)'}
             style={{ objectFit: 'contain' }}
             priority={false}
             loading={imageDisplay?.loading}
+            fetchPriority={imageDisplay?.fetchPriority}
             onLoad={imageDisplay?.onLoad}
             onError={imageDisplay?.onError}
           />

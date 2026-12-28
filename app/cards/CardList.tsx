@@ -229,10 +229,10 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
         onAnimationStart={startFallback}
         onAnimationEnd={finishReveal}
       >
-        {visible.map((c) => (
+        {visible.map((c, index) => (
           <a key={c.id} className={styles.tile} data-card-id={c.id}
             href={cardPath(c.id)} draggable={false} onClick={openCard}>
-            <CardItem card={c} />
+            <CardItem card={c} imageDisplay={index === 0 ? { loading: 'eager', fetchPriority: 'high' } : undefined} />
           </a>
         ))}
       </section>

@@ -70,7 +70,7 @@ export default function EncyclopediasPage() {
   }}
 >
 
-        {encyclopedias.map((book) => (
+        {encyclopedias.map((book, index) => (
           <Link
             key={book.id}
             href={`/encyclopedias/${book.id}`}
@@ -121,6 +121,8 @@ lineHeight: 1,
         alt=""
         fill
         sizes="(max-width: 600px) 90vw, 360px"
+        loading={index === 0 ? 'eager' : 'lazy'}
+        fetchPriority={index === 0 ? 'high' : undefined}
         style={{
           objectFit: 'contain',
         }}
@@ -296,6 +298,8 @@ WebkitTextStroke: '0.1px rgba(35,18,10,0.25)',
     alt=""
     fill
     sizes="230px"
+    loading={index === 0 ? 'eager' : 'lazy'}
+    fetchPriority={index === 0 ? 'high' : undefined}
     style={{
   objectFit: 'contain',
   opacity: 0.88,
