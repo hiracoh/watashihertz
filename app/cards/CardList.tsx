@@ -195,7 +195,8 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
   }
 
   return (
-    <main style={{ padding: 24, maxWidth: 1200, margin: '0 auto' }}>
+    <div style={{ padding: 24, maxWidth: 1200, margin: '0 auto' }}>
+      <h1 className="visually-hidden">カード一覧</h1>
       <MenuLink href="/gacha" className={styles.todayCardLink}>
         <span className={styles.todayCardBack} aria-hidden="true" />
         <span className={styles.todayCardCopy}>
@@ -205,6 +206,7 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
       </MenuLink>
       <div style={{ marginBottom: 16 }}>
         <input
+          aria-label="カードをタグ・メッセージで検索"
           value={q}
           onChange={(e) => changeQuery(e.target.value)}
           placeholder="タグ・メッセージで検索"
@@ -234,6 +236,6 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
           </a>
         ))}
       </section>
-    </main>
+    </div>
   );
 }

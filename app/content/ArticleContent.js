@@ -56,7 +56,7 @@ export default function ArticleContent({ tab = 'articles', q = '', tag = '' }) {
       <h1 style={{ fontSize: '1.5rem', marginTop: 0 }}>コンテンツ</h1>
 
       {/* タブ */}
-      <div style={{ display: 'flex', gap: '0.5rem', margin: '0.75rem 0 1rem' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', margin: '0.75rem 0 1rem' }}>
         {tabs.map(t => {
           const active = tab === t.key;
           return (
@@ -91,6 +91,7 @@ style={{
             <input type="hidden" name="tab" value="articles" />
             <input
               name="q"
+              aria-label="記事をキーワードで検索"
               defaultValue={q}
               placeholder="キーワード検索（例：嫉妬 / 選択）"
               style={{ flex: 1, minWidth: 0, padding: '0.55rem 0.75rem', borderRadius: 10, border: '1px solid #ddd' }}

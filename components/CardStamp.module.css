@@ -5,8 +5,7 @@
   align-content: center;
 }
 
-.titleBar > :is(h1, h3) {
-  min-width: 0;
+.titleBar > :is(h1, h2) {
   color: #343839 !important;
 }
 
@@ -42,7 +41,7 @@
     gap: 3px;
   }
 
-  .titleBar > :is(h1, h3) {
+  .titleBar > :is(h1, h2) {
     font-size: 16px !important;
     letter-spacing: 0 !important;
   }

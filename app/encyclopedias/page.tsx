@@ -22,7 +22,7 @@ const magazineCopyFont = Noto_Serif_JP({
 
 export default function EncyclopediasPage() {
   return (
-    <ContentReveal as="main" kind="book"
+    <ContentReveal kind="book"
       style={{
         maxWidth: 1200,
         margin: '0 auto',
@@ -85,8 +85,9 @@ export default function EncyclopediasPage() {
   <div className={styles.magazine}>
   <div className={styles.magazineCover}>
     {/* 雑誌タイトル：背面 */}
-    <div
+    <h2
       style={{
+        margin: 0,
         position: 'absolute',
         top: '4%',
         left: 0,
@@ -102,7 +103,7 @@ lineHeight: 1,
       }}
     >
       {book.cover.title}
-    </div>
+    </h2>
 
     {/* モデル：タイトルより前面 */}
     <div

@@ -29,7 +29,7 @@ function ArticleCardInline({ a }) {
           />
         )}
         <div style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
-          <h3
+          <h2
             style={{
               margin: "0 0 4px",
               fontSize: 16,
@@ -54,7 +54,7 @@ function ArticleCardInline({ a }) {
                 ガイド
               </span>
             )}
-          </h3>
+          </h2>
 
           {/* 要約文 */}
           {a.summary && (
@@ -123,10 +123,10 @@ const featured = Array.isArray(articles)
       </section>
 
       {/* ======================= 本文（中央 768px コンテナ） ======================= */}
-      <main style={{ maxWidth: 768, margin: "0 auto", padding: "40px 16px" }}>
+      <div style={{ maxWidth: 768, margin: "0 auto", padding: "40px 16px" }}>
         {/* サブタイトル・説明文 */}
         <section style={{ textAlign: "center" }}>
-          <p
+          <h1
             style={{
               fontSize: "1.25rem",
               fontWeight: 600,
@@ -136,7 +136,7 @@ const featured = Array.isArray(articles)
             }}
           >
             自分を生きる、地図を描く。
-          </p>
+          </h1>
 
           <p
             style={{
@@ -197,7 +197,7 @@ const featured = Array.isArray(articles)
             </div>
           </section>
         )}
-      </main>
+      </div>
     </>
   );
 }

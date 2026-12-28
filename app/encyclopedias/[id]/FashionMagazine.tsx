@@ -1,6 +1,5 @@
 'use client';
 
-import styles from './page.module.css';
 import ContentReveal from '@/components/ContentReveal';
 
 import Image from 'next/image';
@@ -83,7 +82,8 @@ export default function FashionMagazine({
       ));
 
   return (
-    <ContentReveal as="main" kind="spread" className="magazinePage">
+    <ContentReveal kind="spread" className="magazinePage">
+      {!book.magazineIntro?.title && <h1 className="visually-hidden">{book.title}</h1>}
       {renderInterludes('before', 'items')}
       {/* 雑誌上部 */}
      
@@ -96,9 +96,9 @@ export default function FashionMagazine({
     )}
 
     {book.magazineIntro.title && (
-      <h2 className="magazineIntroTitle" style={{ fontFamily: zenOldMincho.style.fontFamily }}>
+      <h1 className="magazineIntroTitle" style={{ fontFamily: zenOldMincho.style.fontFamily }}>
         {book.magazineIntro.title}
-      </h2>
+      </h1>
     )}
 
     <div className="magazineIntroText">
@@ -113,7 +113,7 @@ export default function FashionMagazine({
   <Fragment key={item.id}>
     {renderInterludes('before', `item:${item.id}`)}
     <article id={item.id} data-reveal-unit data-reveal-initial={!book.magazineIntro && index === 0 ? '' : undefined}
-      className={`fashionArticle ${styles.itemTarget}`}>
+      className="fashionArticle">
       <div className="fashionHeading">
   <div className="fashionHeadingMeta">
     <span className="fashionHeadingNumber">

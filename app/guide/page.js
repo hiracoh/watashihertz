@@ -15,7 +15,7 @@ function GuideHeading({ image, children }) {
 
 export default function GuidePage() {
   return (
-    <main style={{ maxWidth: 768, margin: "0 auto", padding: "40px 16px" }}>
+    <div style={{ maxWidth: 768, margin: "0 auto", padding: "40px 16px" }}>
       <h1 style={{ fontSize: "clamp(1.75rem, 4vw, 2rem)", fontWeight: 600, marginBottom: "2.5rem" }}>
         このサイトの歩き方
         <span aria-hidden="true" style={{ display: "block", width: "100%", height: "2px", background: "linear-gradient(to right, #817568, transparent)", marginTop: "0.75rem" }} />
@@ -106,6 +106,6 @@ export default function GuidePage() {
       <p>{`それぞれの歩幅で残した足跡が、挑戦に向けたものであれ、休憩に腰を下ろすものであれ、これが自分の足跡だと肯定できるように。`}</p>
 
       <p>{`結果眺める景色が、世界を一望できるようなものであれ、いつでも足元にあったものであれ、自分はこれが見たかったと言えるように。`}</p>
-    </main>
+    </div>
   );
 }

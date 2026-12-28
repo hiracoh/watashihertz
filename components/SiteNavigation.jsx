@@ -3,15 +3,46 @@
 import { usePageViews } from './usePageViews';
 import MenuLink from './MenuLink';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
 export default function SiteNavigation({ siteName, analytics }) {
   const pathname = usePathname();
   usePageViews(pathname, analytics);
   const section = pathname?.split('/')[1];
+  const nav = useRef(null);
+
+  useLayoutEffect(() => {
+    const header = nav.current?.closest('header');
+    if (!header) return;
+    const root = document.documentElement;
+    const reveal = element => {
+      if (!element || header.contains(element)) return;
+      const top = element.getBoundingClientRect().top;
+      if (top >= 0 && top < header.offsetHeight + 6) {
+        element.scrollIntoView({ block: 'start' });
+      }
+    };
+    const update = () => {
+      root.style.setProperty('--header-height', header.offsetHeight + 'px');
+      reveal(document.querySelector(':target'));
+    };
+    // A tall card can fit the viewport but still sit behind the sticky header.
+    const onFocus = event => {
+      if (event.target.matches(':focus-visible')) reveal(event.target);
+    };
+    update();
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
+    observer?.observe(header);
+    document.addEventListener('focusin', onFocus);
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener('focusin', onFocus);
+      root.style.removeProperty('--header-height');
+    };
+  }, []);
 
   return (
-    <nav className="site-nav">
+    <nav ref={nav} className="site-nav">
       <MenuLink href="/" className="site-nav-item" ariaCurrent={pathname === '/' ? 'page' : undefined}
         style={{ fontWeight:700, textDecoration:'none', color:'var(--ink)' }}>
         <img className="site-home-logo" src="/studio-jinrui.webp" width="162" height="104"

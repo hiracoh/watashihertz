@@ -81,7 +81,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
   imageDisplay?: ImageDisplay;
   detail?: boolean;
 }) {
-  const Heading = detail ? 'h1' : 'h3';
+  const Heading = detail ? 'h1' : 'h2';
   const title = card.name || (card.message ? String(card.message).slice(0, 18) : 'カード');
   const desc = card.description || card.message || '';
   const tags = card.tags || [];
@@ -107,6 +107,8 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         backgroundOrigin: 'padding-box, padding-box, border-box',
         backgroundClip:   'padding-box, padding-box, border-box',
         display: 'grid',
+        gridTemplateColumns: 'minmax(0, 1fr)',
+        overflowWrap: 'anywhere',
         position: 'relative',
         ...(detail && { aspectRatio: 'auto', gridTemplateRows: 'auto auto auto' }),
       }}
@@ -146,10 +148,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
             color: '#5A3C0D',
             textShadow: '0 1.5px 0 rgba(255,255,255,0.45)',
             fontFamily: `'BIZ UDPGothic', 'Noto Sans JP', system-ui, sans-serif`,
-            whiteSpace: detail ? 'normal' : 'nowrap',
-            overflowWrap: detail ? 'anywhere' : undefined,
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
+            minWidth: 0,
           }}
           title={title}
         >
@@ -254,7 +253,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         @media (min-width: 601px) {
           .card {
             aspect-ratio: 63 / 88;
-            grid-template-rows: 12% 64% 24%;
+            grid-template-rows: 12% minmax(0, 1fr) minmax(24%, auto);
           }
           .imgWrap {
             margin: 10px;

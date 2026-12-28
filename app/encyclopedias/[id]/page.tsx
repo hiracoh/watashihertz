@@ -112,7 +112,7 @@ items.forEach((item) => {
 });
 
 return (
-  <ContentReveal as="main" kind="spread"
+  <ContentReveal kind="spread"
   className={styles.paperPage}
   style={{
         maxWidth: 1200,
@@ -291,13 +291,15 @@ return (
       </article>
 
       {/* 図鑑本編 */}
-      <section id="encyclopedia-items" className={styles.itemTarget} style={{ marginTop: 80 }}>
+      <section id="encyclopedia-items" style={{ marginTop: 80 }}>
         <h2 className={styles.bodyTitle}>{book.title}</h2>
 
 {renderInterludes('before', 'items')}
 
 <div>
-  {groups.map((group, groupIndex) => (
+{groups.map((group, groupIndex) => {
+  const ItemTitle = group.category ? 'h4' : 'h3';
+  return (
     <div key={groupIndex}>
       {group.category &&
   renderInterludes('before', `category:${group.category}`)}
@@ -325,7 +327,6 @@ return (
 >        {group.items.map((item) => (
           <article data-reveal-unit
             id={item.id}
-            className={styles.itemTarget}
             key={item.id}
             style={{
               padding: 24,
@@ -366,7 +367,7 @@ return (
               </div>
             )}
 
-            <h3
+            <ItemTitle
               className={styles.encyclopediaTitle}
               style={{
                 margin: '0 0 4px',
@@ -374,7 +375,7 @@ return (
               }}
             >
               {item.title}
-            </h3>
+            </ItemTitle>
 
             {item.description !== undefined && (
               <p
@@ -397,7 +398,8 @@ return (
   renderInterludes('after', `category:${group.category}`)}
 
     </div>
-  ))}
+  );
+})}
 </div>
       </section>
     {renderInterludes('after', 'items')}
