@@ -34,8 +34,8 @@ const translations = [
   {
     id: 'c072',
     title: 'When the Means Become the End',
-    alt: 'Three bathers soak in a hot spring. A cat climbs the steps to a flag.',
-    caption: 'The sign: “The Baths of Means. First, get qualified. First, save up. First, get to know yourself.” The flag: “Putting it into practice.”',
+    image: '/en/c072.png',
+    alt: 'Three bathers soak in a hot spring. The sign reads “The Means Baths. First, get qualified. First, save up. First, know yourself.” A cat climbs the steps toward a flag that reads “Doing it.”',
     text: 'Studying, saving, reading, holding meetings, working, looking after our health. All ways of getting somewhere. Before we know it, they’ve become the destination, and we never get around to doing what we set out to do.',
   },
   {
@@ -64,7 +64,7 @@ export const works = translations.map(work => {
   const card = publicCards.find(card => card.id === work.id);
   const item = shonin.items.find(item => item.id === work.id);
   if (card) {
-    return { ...work, width: 1200, height: 800, image: card.image, href: cardPath(card.id), original: card.name };
+    return { ...work, width: 1200, height: 800, image: work.image ?? card.image, href: cardPath(card.id), original: card.name };
   }
   if (item) {
     return { ...work, width: 1000, height: 1000, image: item.image, href: bookPath(shonin.id) + '#' + item.id, original: item.title };
