@@ -39,8 +39,8 @@ export const pages = {
     english: true,
   },
   support: {
-    path: '/plans', title: '関わり方（準備中）',
-    description: '無料で読めるカードと今日の一枚、図鑑・雑誌、note記事への案内です。',
+    path: '/plans', title: '関わり方',
+    description: '作品の楽しみ方と、紹介・転載・教材利用・翻訳などのご案内です。出版や提携のご相談もこちらから。',
   },
 };
 
