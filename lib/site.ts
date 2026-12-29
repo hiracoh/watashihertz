@@ -33,22 +33,28 @@ export const pages = {
     path: '/guide', title: 'このサイトの歩き方',
     description: '記事、カード、図鑑・雑誌を通して、探す、知る、じぶんごとにする。スタジオジンルイの歩き方を紹介します。',
   },
+  english: {
+    path: '/en', title: 'Observations on human nature and life',
+    description: 'Studio Jinrui explores how we humans and our lives work through words and illustrations.',
+    english: true,
+  },
   support: {
     path: '/plans', title: '関わり方（準備中）',
     description: '無料で読めるカードと今日の一枚、図鑑・雑誌、note記事への案内です。',
   },
 };
 
-type PageInfo = { path: string; title: string; description: string; image?: string };
+type PageInfo = { path: string; title: string; description: string; image?: string; english?: boolean };
 
 export function pageMetadata(page: PageInfo, index = true): Metadata {
-  const title = page.title ? `${page.title}｜${siteName}` : siteName;
+  const brand = page.english ? 'Studio Jinrui' : siteName;
+  const title = page.title ? page.title + (page.english ? ' | ' : '｜') + brand : brand;
   const { path, description, image } = page;
   const file = (og.files as Record<string, string>)[image ?? 'studio'];
   if (!file) throw new Error(`Missing sharing image for ${image}`);
   const sharedImage = {
     url: `/og/${file}`,
-    alt: image ? page.title : `${siteName}の手書きロゴと和室`,
+    alt: page.english ? 'Studio Jinrui’s handwritten logo beside a Japanese room' : image ? page.title : `${siteName}の手書きロゴと和室`,
     width: og.width,
     height: og.height,
     type: 'image/jpeg',
@@ -59,7 +65,7 @@ export function pageMetadata(page: PageInfo, index = true): Metadata {
     robots: { index: isProduction && index, follow: isProduction },
     alternates: index ? { canonical: path } : undefined,
     openGraph: {
-      siteName, title, description, url: path, type: 'website', locale: 'ja_JP',
+      siteName: brand, title, description, url: path, type: 'website', locale: page.english ? 'en' : 'ja_JP',
       images: [sharedImage],
     },
     twitter: { card: 'summary_large_image', title, description, images: [sharedImage] },
