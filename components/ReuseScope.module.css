@@ -1,0 +1,43 @@
+.guide {
+  margin-top: 2rem;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.guide summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  padding: .75rem 1rem;
+  border: 1px solid #d6caba;
+  border-radius: var(--radius);
+  background: var(--card);
+  list-style: none;
+}
+
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.guide summary h2 { font-size: 1.2rem; margin: 0; line-height: 1.5; }
+.guide summary::after {
+  content: '';
+  width: .55rem;
+  height: .55rem;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-.12rem) rotate(45deg);
+  flex-shrink: 0;
+}
+.guide[open] summary::after { transform: translateY(.12rem) rotate(225deg); }
+
+.body { max-width: 44rem; margin: 0 auto; }
+.body h3 {
+  background: #EAE3D8;
+  border-radius: 10px;
+  padding: .4rem .75rem;
+  font-size: 1.1rem;
+  margin: 2rem 0 .75rem;
+}
+.body p, .body ul { margin: .75rem 0; }
+.body ul { padding-left: 1.4rem; }
