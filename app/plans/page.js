@@ -1,3 +1,4 @@
+import ReuseScope from '@/components/ReuseScope';
 import { workEmail, workInquiry } from '@/lib/workContact';
 import MenuLink from '@/components/MenuLink';
 import { pageMetadata, pages, siteName } from '@/lib/site';
@@ -27,18 +28,19 @@ export default function Plans() {
         <p>気に入った作品を誰かに紹介したり、授業や研修で使ったり。いろいろな場で作品が人と出会えることを、うれしく思います。</p>
 
         <h3>無料で使えること</h3>
-        <p>次の用途は、原則として無料です。事前のご連絡は不要です。</p>
+        <p>対象作品は、次の用途で原則として無料で使えます。事前のご連絡は不要です。</p>
         <ul style={{ paddingLeft: '1.4rem' }}>
           <li>SNS・ブログ・メディアでの紹介や転載</li>
           <li>授業・教材・企業研修・有料講座での素材利用</li>
           <li>作品の翻訳や海外での紹介</li>
         </ul>
-        <p>出典には「スタジオジンルイ（studiojinrui.com）」と添えてください。翻訳した場合は、その旨もお書きください。</p>
-        <p>第三者の権利が関わる素材や有料商品は、上記の無料利用の対象外です。</p>
+        <p>出典には「スタジオジンルイ（studiojinrui.com）」と添えてください。表示位置や形式は自由です。翻訳した場合は、その旨もお書きください。</p>
+        <ReuseScope />
 
         <h3>個別にご相談いただきたいこと</h3>
         <ul style={{ paddingLeft: '1.4rem' }}>
           <li>作品そのものの商品化・再販売・出版</li>
+          <li>作品集としての再配布・販売</li>
           <li>作品群を事業用のシステムに組み込むこと</li>
           <li>独占利用</li>
           <li>取材・出演・コラボレーション・制作依頼</li>

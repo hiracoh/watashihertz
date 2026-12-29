@@ -1,3 +1,4 @@
+import ReuseScope from '@/components/ReuseScope';
 import { workEmail, workInquiry } from '@/lib/workContact';
 import Image from 'next/image';
 import { pages, pageMetadata } from '@/lib/site';
@@ -35,18 +36,19 @@ export default function EnglishPage() {
         <p>If a work speaks to you, we’d love for you to share it, bring it into a classroom or introduce it to readers in another language.</p>
 
         <h3>Free to use without contacting us first</h3>
-        <p>As a rule, you’re welcome to use our work for free in these ways:</p>
+        <p>As a rule, you can use eligible works for free in these ways:</p>
         <ul>
           <li>Feature or repost it on social media, blogs or in the press and other media.</li>
           <li>Use it in lessons, teaching materials, corporate training or paid courses.</li>
           <li>Translate it or introduce it to audiences abroad.</li>
         </ul>
-        <p>Please credit “スタジオジンルイ（studiojinrui.com）” (Studio Jinrui). If you translate a work, please say it’s a translation.</p>
-        <p>These free uses exclude paid products and material subject to third-party rights.</p>
+        <p>Please credit “Studio Jinrui (studiojinrui.com)”. You can place and format the credit however you like. If you translate a work, please say it’s a translation.</p>
+        <ReuseScope english />
 
         <h3>When to get in touch</h3>
         <ul>
           <li>Turning a work into a product, reselling it or publishing the work itself</li>
+          <li>Redistributing or selling works as a collection</li>
           <li>Integrating a collection of works into a business system</li>
           <li>Exclusive use</li>
           <li>Interviews, appearances, collaborations or commissions</li>
