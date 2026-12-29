@@ -36,14 +36,14 @@ export default function EnglishPage() {
         <p>If a work speaks to you, we’d love for you to share it, bring it into a classroom or introduce it to readers in another language.</p>
 
         <h3>Free to use without contacting us first</h3>
-        <p>As a rule, you can use eligible works for free in these ways:</p>
+        <ReuseScope english />
+        <p>You don’t need to contact us first to:</p>
         <ul>
           <li>Feature or repost it on social media, blogs or in the press and other media.</li>
           <li>Use it in lessons, teaching materials, corporate training or paid courses.</li>
           <li>Translate it or introduce it to audiences abroad.</li>
         </ul>
         <p>Please credit “Studio Jinrui (studiojinrui.com)”. You can place and format the credit however you like. If you translate a work, please say it’s a translation.</p>
-        <ReuseScope english />
 
         <h3>When to get in touch</h3>
         <ul>
