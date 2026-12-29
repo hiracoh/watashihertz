@@ -1,7 +1,7 @@
 import ReuseScope from '@/components/ReuseScope';
 import Image from 'next/image';
 import { pages, pageMetadata } from '@/lib/site';
-import { works } from './works';
+import { works } from '@/lib/englishWorks';
 import styles from './page.module.css';
 
 export const metadata = pageMetadata(pages.english);
@@ -18,7 +18,7 @@ export default function EnglishPage() {
       <div className={styles.works}>
         {works.map((work, index) => (
           <section key={work.id} id={work.id}>
-            <h3>{work.title}</h3>
+            <h3><a href={work.path}>{work.title}</a></h3>
             <figure>
               <Image src={work.image} alt={work.alt} width={work.width} height={work.height}
                 sizes="(max-width: 720px) calc(100vw - 40px), 440px"

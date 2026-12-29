@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import styles from './ShareLink.module.css';
 
-type Props = { href: string; title: string };
+type Props = { href: string; title: string; english?: boolean };
 
-export default function ShareLink({ href, title }: Props) {
+export default function ShareLink({ href, title, english = false }: Props) {
   const [message, setMessage] = useState('');
   const timer = useRef<number | undefined>(undefined);
 
@@ -18,10 +18,10 @@ export default function ShareLink({ href, title }: Props) {
     event.preventDefault();
     try {
       await navigator.clipboard.writeText(href);
-      setMessage('リンクをコピーしました');
+      setMessage(english ? 'Link copied' : 'リンクをコピーしました');
     } catch {
       // Permission can be denied even when the Clipboard API exists.
-      setMessage('リンクを長押し');
+      setMessage(english ? 'Press and hold the link' : 'リンクを長押し');
     }
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setMessage(''), 1800);
@@ -29,14 +29,14 @@ export default function ShareLink({ href, title }: Props) {
 
   return (
     <a href={href} className={styles.cardShare} onClick={copy}
-      aria-label={`共有・「${title}」のリンクをコピー`}>
+      aria-label={english ? `Copy link to “${title}”` : `共有・「${title}」のリンクをコピー`}>
       <span aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">
           <path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l4-4a4.5 4.5 0 0 0-6.4-6.4l-2 2" />
           <path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-4 4A4.5 4.5 0 0 0 10 21l2-2" />
         </svg>
-        共有
+        {english ? 'Share' : '共有'}
       </span>
       <span className={styles.status} role="status">{message}</span>
     </a>

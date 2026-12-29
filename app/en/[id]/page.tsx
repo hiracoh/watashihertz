@@ -1,0 +1,58 @@
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import ShareLink from '@/components/ShareLink';
+import { works } from '@/lib/englishWorks';
+import { pageMetadata, siteUrl } from '@/lib/site';
+import styles from '../page.module.css';
+
+export const dynamicParams = false;
+type Props = { params: Promise<{ id: string }> };
+
+export function generateStaticParams() {
+  return works.map(({ id }) => ({ id }));
+}
+
+async function getWork({ params }: Props) {
+  const { id } = await params;
+  const work = works.find(item => item.id === id);
+  if (!work) notFound();
+  return work;
+}
+
+export async function generateMetadata(props: Props) {
+  const work = await getWork(props);
+  return pageMetadata({
+    english: true,
+    path: work.path,
+    title: work.title,
+    description: work.text,
+    image: work.image,
+    imageAlt: work.alt,
+    // A book fragment is a reading position, not a separate language edition.
+    languages: work.href.includes('#') ? undefined : { en: work.path, ja: work.href },
+  });
+}
+
+export default async function EnglishWorkPage(props: Props) {
+  const work = await getWork(props);
+  return (
+    <article lang="en" className={styles.reader + ' ' + styles.detail}>
+      <h1>{work.title}</h1>
+      <figure>
+        <Image src={work.image} alt={work.alt} width={work.width} height={work.height}
+          sizes="(max-width: 560px) calc(100vw - 40px), 520px" fetchPriority="high" />
+        {work.caption && <figcaption>{work.caption}</figcaption>}
+      </figure>
+      <p>{work.text}</p>
+      <div className={styles.actions}>
+        <ShareLink href={new URL(work.path, siteUrl).href} title={work.title} english />
+        <a href={work.download} download>Save image</a>
+      </div>
+      <nav aria-label="Work links">
+        <a href={'/en#' + work.id}>← Works</a>
+        <a href={work.href} hrefLang="ja">Original in Japanese · <span lang="ja">{work.original}</span></a>
+        <a href="/en#use">Use of our work</a>
+      </nav>
+    </article>
+  );
+}

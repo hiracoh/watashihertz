@@ -44,7 +44,7 @@ export const pages = {
   },
 };
 
-type PageInfo = { path: string; title: string; description: string; image?: string; english?: boolean };
+type PageInfo = { path: string; title: string; description: string; image?: string; english?: boolean; languages?: Record<string, string>; imageAlt?: string };
 
 export function pageMetadata(page: PageInfo, index = true): Metadata {
   const brand = page.english ? 'Studio Jinrui' : siteName;
@@ -54,7 +54,7 @@ export function pageMetadata(page: PageInfo, index = true): Metadata {
   if (!file) throw new Error(`Missing sharing image for ${image}`);
   const sharedImage = {
     url: `/og/${file}`,
-    alt: page.english ? 'Studio Jinrui’s handwritten logo beside a Japanese room' : image ? page.title : `${siteName}の手書きロゴと和室`,
+    alt: page.imageAlt ?? (page.english ? 'Studio Jinrui’s handwritten logo beside a Japanese room' : image ? page.title : `${siteName}の手書きロゴと和室`),
     width: og.width,
     height: og.height,
     type: 'image/jpeg',
@@ -63,7 +63,7 @@ export function pageMetadata(page: PageInfo, index = true): Metadata {
     title,
     description,
     robots: { index: isProduction && index, follow: isProduction },
-    alternates: index ? { canonical: path } : undefined,
+    alternates: index ? { canonical: path, languages: page.languages } : undefined,
     openGraph: {
       siteName: brand, title, description, url: path, type: 'website', locale: page.english ? 'en' : 'ja_JP',
       images: [sharedImage],
