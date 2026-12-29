@@ -185,6 +185,10 @@ const featured = Array.isArray(articles)
               コンテンツへ
             </a>
           </div>
+          <a href={pages.english.path} lang="en" hrefLang="en"
+            style={{ display: 'inline-block', marginTop: '1rem', color: 'var(--muted)', textUnderlineOffset: '0.2em' }}>
+            English
+          </a>
         </section>
 
         {/* --- ガイド固定表示（featured 全部） --- */}

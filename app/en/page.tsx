@@ -1,3 +1,4 @@
+import { workEmail, workInquiry } from '@/lib/workContact';
 import Image from 'next/image';
 import { pages, pageMetadata } from '@/lib/site';
 import { works } from './works';
@@ -31,9 +32,12 @@ export default function EnglishPage() {
       </div>
       <section id="use">
         <h2>Use of our work &amp; collaborations</h2>
-        <p>Browsing the works and sharing links to their pages is free. If you’d like to use an illustration or text in a class, training session, publication or other media, or discuss translation or another collaboration, please get in touch. Terms depend on the intended use.</p>
-        <button disabled className="button-outline">Contact about licensing &amp; collaborations</button>
-        <p>Preview only. The contact link is not set up yet.</p>
+        <p>Browsing the works and sharing links to their pages is free. If you’d like to use an illustration or text in a class, training session, publication or other media, or discuss commercial use, translation or a partnership, please email us. Terms depend on the intended use.</p>
+        <a className="button-outline" href={workInquiry('Studio Jinrui | Licensing, commercial use, publishing and partnerships')}>
+          Email us about using our work
+        </a>
+        <p>{workEmail}</p>
+        <p>We may not be able to reply to every inquiry or take on every project.</p>
         <p>If available, please include the title or link, intended use, medium, audience or distribution, timing and approximate budget. Only include the contact details needed for a reply. An inquiry does not grant permission or create an agreement.</p>
       </section>
     </article>

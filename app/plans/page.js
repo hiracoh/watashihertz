@@ -1,3 +1,4 @@
+import { workEmail, workInquiry } from '@/lib/workContact';
 import MenuLink from '@/components/MenuLink';
 import { pageMetadata, pages, siteName } from '@/lib/site';
 
@@ -25,14 +26,17 @@ export default function Plans() {
         <h2 style={{ fontSize: '1.2rem' }}>作品の利用・連携について</h2>
         <p>スタジオジンルイでは、人間や人生の仕組みを探求し、絵や言葉を通した表現をしています。</p>
         <p>作品をご覧いただくことや、作品ページのリンクを紹介していただくことは無料です。</p>
-        <p>作品を教育・研修・出版・メディアなどで使用したい方、翻訳やその他の連携をご検討の方は、ご相談ください。用途に応じて利用条件をご案内します。</p>
+        <p>教育・研修・出版・メディアでの作品利用、商用利用、翻訳や提携については、メールでご相談ください。利用条件は用途によって異なります。</p>
         <ul style={{ paddingLeft: '1.4rem' }}>
           <li>教材・授業・研修資料での利用</li>
           <li>書籍・記事・映像・Webメディアへの掲載</li>
           <li>翻訳・海外での紹介・その他の企画</li>
         </ul>
-        <button className="button-outline" disabled>作品の利用・連携について相談する</button>
-        <p>試作中のため、相談先は未設定です。</p>
+        <a className="button-outline" href={workInquiry('スタジオジンルイ｜作品利用・商用利用・出版・提携のご相談')}>
+          メールで相談する
+        </a>
+        <p>{workEmail}</p>
+        <p>ご相談の内容によっては、お返事やご依頼への対応が難しい場合があります。</p>
         <p>ご相談の際は、作品名またはURL、利用目的、媒体・公開範囲、希望時期、想定予算（未定可）を、わかる範囲でお知らせください。氏名・所属・連絡先は返信に必要な範囲で結構です。</p>
         <p>ご相談だけで利用許諾や契約が成立することはありません。</p>
       </section>

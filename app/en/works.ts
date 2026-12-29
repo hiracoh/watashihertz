@@ -16,13 +16,13 @@ const translations = [
     title: 'Rubbing It In with Our Own Ruler',
     alt: 'A man grinds the end of a ruler into another man’s cheek.',
     caption: 'On the ruler: “My beliefs. My sense of justice.”',
-    text: 'We can be remarkably unaware of how we press our values on others. Truth or common sense, whatever it is, as long as we keep pressing, there’s no room for harmony to take root.',
+    text: 'We shove our values down other people’s throats and barely notice we’re doing it. Call it truth. Call it common sense. As long as we’re shoving, harmony won’t take root.',
   },
   {
     id: 'c004',
     title: 'The Ego Filter We Never Take Off',
     alt: 'Five people wear very different pairs of glasses.',
-    text: 'How differently we see the world! Given what we believe and how we’d like to feel, we see what we want to see. We can hardly feel the filter on our faces.',
+    text: 'How differently we see the world! We see what we want to see to suit our beliefs and the way we want to feel. We can hardly feel the filter on our faces.',
   },
   {
     id: 'c024',
@@ -36,7 +36,7 @@ const translations = [
     title: 'When the Means Become the End',
     alt: 'Three bathers soak in a hot spring. A cat climbs the steps to a flag.',
     caption: 'The sign: “The Baths of Means. First, get qualified. First, save up. First, get to know yourself.” The flag: “Putting it into practice.”',
-    text: 'Studying, saving, reading, holding meetings, working, looking after our health. All ways of getting somewhere. Before we know it, they’ve become the destination, and we never quite get around to doing what we set out to do.',
+    text: 'Studying, saving, reading, holding meetings, working, looking after our health. All ways of getting somewhere. Before we know it, they’ve become the destination, and we never get around to doing what we set out to do.',
   },
   {
     id: 'c030',
