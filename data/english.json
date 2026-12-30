@@ -2,9 +2,9 @@
   {
     "id": "c018",
     "title": "The Same Mountain",
-    "alt": "Three people look up at a mountain from different sides.",
-    "caption": "West: “Beautiful.” South: “Jagged.” East: “Dark.”",
-    "text": "Where we stand is a kind of filter. The view can change completely, along with what we make of it and how we feel. Every view of the mountain is true. And each shows us only a sliver of it."
+    "alt": "Three people look up at the same mountain. The signs read “Beautiful (West)”, “Jagged (South)” and “Dark (East)”.",
+    "text": "Where we stand is a kind of filter. The view can change completely, along with what we make of it and how we feel. Every view of the mountain is true. And each shows us only a sliver of it.",
+    "image": "/en/c018.png"
   },
   {
     "id": "c005",
@@ -39,6 +39,13 @@
     "alt": "A speaker addresses two listeners. The speech bubble curves back toward the speaker’s ear.",
     "caption": "“Advice.”",
     "text": "A parent offers a child some advice. A boss offers some to an employee. One friend to another. Sometimes the person who most needs to hear those words is the one saying them."
+  },
+  {
+    "id": "c042",
+    "title": "The Feeling Is the Goal",
+    "image": "/en/c042.png",
+    "alt": "Four runners race toward the finish line. From left to right, their sashes and headbands read “I'm no good (Guilt)”, “Anger”, “Fear” and “Gratitude”.",
+    "text": "We say we don’t like negative feelings, yet feeling them is the very goal. We draw experiences to us that will make us feel that way, and we interpret them to the same end."
   },
   {
     "id": "shonin-001",
