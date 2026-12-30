@@ -77,21 +77,34 @@ const NOISE_SVG_DATAURI =
 <circle cx='6' cy='6' r='0.5' fill='rgba(0,0,0,0.03)'/>\
 </svg>\")";
 
-export default function CardItem({ card, imageDisplay, detail = false }: {
+const englishLabels: Record<string, string> = {
+  '人間の傾向': 'Human Tendencies',
+  '人間・人生とは': 'Human Nature & Life',
+  'よりよく生きる': 'Living Better',
+  '専門職': 'For Professionals',
+};
+
+type Translation = { title: string; text: string; image: string; alt: string; caption?: string };
+
+export default function CardItem({ card, imageDisplay, detail = false, translation }: {
+  translation?: Translation;
   card: DisplayCard;
   imageDisplay?: ImageDisplay;
   detail?: boolean;
 }) {
   const Heading = detail ? 'h1' : 'h2';
-  const title = card.name || (card.message ? String(card.message).slice(0, 18) : 'カード');
-  const desc = card.description || card.message || '';
+  const full = detail || Boolean(translation);
+  const title = translation?.title || card.name || (card.message ? String(card.message).slice(0, 18) : 'カード');
+  const desc = translation?.text || card.description || card.message || '';
   const tags = card.tags || [];
   const label = card.stampLabel;
   const color = label ? silver : paletteFromTags(tags);
+  const displayLabel = (value: string) => translation ? englishLabels[value] ?? value : value;
 
   return (
     <article
       className="card"
+      lang={translation ? 'en' : undefined}
       style={{
         borderRadius: 18,
         overflow: 'hidden',
@@ -111,7 +124,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         gridTemplateColumns: 'minmax(0, 1fr)',
         overflowWrap: 'anywhere',
         position: 'relative',
-        ...(detail && { aspectRatio: 'auto', gridTemplateRows: 'auto auto auto' }),
+        ...(full && { aspectRatio: 'auto', gridTemplateRows: 'auto auto auto' }),
       }}
     >
       {/* ノイズ */}
@@ -134,7 +147,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
           background: `${color.nameBar}`,
           display: 'flex',
           alignItems: 'center',
-          padding: detail ? '12px' : '0 12px',
+          padding: full ? '12px' : '0 12px',
           borderBottom: `1px solid ${color.frame}`,
           position: 'relative',
           zIndex: 1,
@@ -143,9 +156,10 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         <Heading
           style={{
             margin: 0,
-            fontSize: 20,
+            fontSize: translation ? '1.25rem' : 20,
             fontWeight: 900,
-            letterSpacing: 2,
+            letterSpacing: translation ? 0 : 2,
+            ...(translation && { lineHeight: 1.5, textWrap: 'balance' }),
             color: '#5A3C0D',
             textShadow: '0 1.5px 0 rgba(255,255,255,0.45)',
             fontFamily: `'BIZ UDPGothic', 'Noto Sans JP', system-ui, sans-serif`,
@@ -155,7 +169,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         >
           {title}
         </Heading>
-        {label && <span className={stamp.plate}>{label}</span>}
+        {label && <span className={stamp.plate}>{displayLabel(label)}</span>}
       </div>
 
       {/* 画像枠 */}
@@ -164,7 +178,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
         style={{
           position: 'relative',
           margin: 10,
-          ...(detail && { aspectRatio: '3 / 2', height: 'auto', maxHeight: 'none' }),
+          ...(full && { aspectRatio: '3 / 2', height: 'auto', maxHeight: 'none' }),
           border: '4px solid transparent',
           background: [
             `linear-gradient(180deg, ${color.surfaceTint} 0%, rgba(255,255,255,0.8) 100%)`,
@@ -184,8 +198,8 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
           <span>画像を表示できません</span>
         ) : (
           <Image
-            src={card.image}
-            alt={title}
+            src={translation?.image ?? card.image}
+            alt={translation?.alt ?? title}
             fill
             sizes={imageDisplay?.sizes ?? '(min-width: 960px) 352px, (min-width: 744px) calc(50vw - 128px), calc(100vw - 164px)'}
             style={{ objectFit: 'contain' }}
@@ -220,7 +234,7 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
             <span
               key={t}
               style={{
-                fontSize: 12,
+                fontSize: translation ? '0.75rem' : 12,
                 border: '1px solid rgba(0,0,0,0.08)',
                 background: '#fff',
                 color: '#333',
@@ -229,20 +243,25 @@ export default function CardItem({ card, imageDisplay, detail = false }: {
                 boxShadow: '0 1px 0 rgba(0,0,0,0.04)',
               }}
             >
-              {t}
+              {displayLabel(t)}
             </span>
           ))}
         </div>}
 
+        {translation?.caption && (
+          <p style={{ fontSize: '0.875rem', lineHeight: 1.55, margin: '0 0 4px', color: 'var(--text-secondary)' }}>
+            {translation.caption}
+          </p>
+        )}
         <p
           className="desc"
           style={{
             margin: 0,
-            fontSize: 13.5,
+            fontSize: translation ? '0.9375rem' : 13.5,
             lineHeight: 1.55,
             color: '#1d1d1d',
-            display: detail ? 'block' : '-webkit-box',
-            WebkitLineClamp: detail ? undefined : 3,
+            display: full ? 'block' : '-webkit-box',
+            WebkitLineClamp: full ? undefined : 3,
             WebkitBoxOrient: 'vertical',
             overflow: 'hidden',
           }}

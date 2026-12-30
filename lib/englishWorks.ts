@@ -9,10 +9,10 @@ export const works = translations.map(work => {
   const card = publicCards.find(card => card.id === work.id);
   const item = shonin.items.find(item => item.id === work.id);
   if (card) {
-    return { ...work, path, download, width: 1200, height: 800, image: work.image ?? card.image, href: cardPath(card.id), original: card.name };
+    return { ...work, path, download, card, image: work.image ?? card.image, href: cardPath(card.id), original: card.name };
   }
   if (item) {
-    return { ...work, path, download, width: 1000, height: 1000, image: item.image, href: bookPath(shonin.id) + '#' + item.id, original: item.title };
+    return { ...work, path, download, card: null, width: 1000, height: 1000, image: item.image, href: bookPath(shonin.id) + '#' + item.id, original: item.title };
   }
   throw new Error('Missing original: ' + work.id);
 });
