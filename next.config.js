@@ -2,6 +2,15 @@ const { siteUrl } = require('./lib/siteOrigin.json');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async headers() {
+    return [{
+      source: '/en/rss.xml',
+      headers: [
+        { key: 'Content-Type', value: 'application/rss+xml; charset=utf-8' },
+        { key: 'Cache-Control', value: 'public, max-age=0, s-maxage=3600, stale-while-revalidate=60' },
+      ],
+    }];
+  },
   async redirects() {
     // Retain known sharing URLs without keeping old JPEGs in the deployment.
     // Add a previous filename and its source key here when replacing a published image.

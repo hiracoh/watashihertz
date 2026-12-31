@@ -1,7 +1,12 @@
 import articles from "../data/articles.json"; // 相対パスで安全（Imageは使わないのでimport不要）
 import { pageMetadata, pages } from '@/lib/site';
 
-export const metadata = pageMetadata(pages.home);
+const pinterestVerification = process.env.PINTEREST_DOMAIN_VERIFY?.trim();
+
+export const metadata = {
+  ...pageMetadata(pages.home),
+  ...(pinterestVerification && { other: { 'p:domain_verify': pinterestVerification } }),
+};
 
 // ガイド用の最小カード
 function ArticleCardInline({ a }) {

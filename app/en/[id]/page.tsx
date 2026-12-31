@@ -34,10 +34,24 @@ export async function generateMetadata(props: Props) {
   });
 }
 
+function imageMetadata(work: (typeof works)[number]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ImageObject',
+    contentUrl: new URL(work.image, siteUrl).href,
+    license: new URL('/en#use', siteUrl).href,
+    acquireLicensePage: new URL(work.path, siteUrl).href,
+    creditText: 'Studio Jinrui (studiojinrui.com)',
+    creator: { '@type': 'Organization', name: 'Studio Jinrui', url: siteUrl },
+  };
+}
+
 export default async function EnglishWorkPage(props: Props) {
   const work = await getWork(props);
   return (
     <article lang="en" className={styles.reader + ' ' + (work.card ? styles.cardDetail : styles.detail)}>
+      <script type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(imageMetadata(work)).replaceAll('<', '\\u003c') }} />
       {work.card ? (
         <CardItem card={work.card} translation={work} detail
           imageDisplay={{ sizes: '(max-width: 500px) calc(100vw - 100px), 384px', fetchPriority: 'high' }} />

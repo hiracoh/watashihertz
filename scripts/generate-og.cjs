@@ -2,6 +2,7 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const sharp = require('sharp');
+const { generateRss } = require('./generate-rss.cjs');
 const cards = require('../data/cards.json');
 const books = require('../data/encyclopedias.json');
 const translations = require('../data/english.json');
@@ -82,6 +83,7 @@ async function generate() {
   for (const name of await fs.readdir(saves)) {
     if (/^[a-z0-9-]+\.jpg$/.test(name) && !saveNames.has(name)) await fs.unlink(path.join(saves, name));
   }
+  await generateRss(translations, saves);
   await fs.mkdir(output, { recursive: true });
   await fs.mkdir(manifestDir, { recursive: true });
   const sources = [...new Set([
