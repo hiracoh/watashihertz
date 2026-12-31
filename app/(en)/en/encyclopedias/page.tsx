@@ -12,13 +12,13 @@ export default function IllustratedGuidesPage() {
       {englishBooks.map(book => (
         <section key={book.id}>
           <h2 lang={book.lang}>{book.title}</h2>
-          <p>Translated selections</p>
+          <p>Selected entries in English</p>
           <ul className={styles.workIndex}>
             {book.items.map(work => (
               <li key={work.id}><MenuLink href={work.path}>{work.title}</MenuLink></li>
             ))}
           </ul>
-          <a href={book.href} hrefLang="ja">Original in Japanese</a>
+          <a href={book.href} hrefLang="ja">See the full guide in Japanese</a>
         </section>
       ))}
     </article>

@@ -50,7 +50,7 @@ export default function HomeIntro({ english = false }) {
             }}
           >
             {english
-              ? "A place to come across something that catches your attention, sit for a while, ask yourself a question, and sketch what comes next while it's still drifting."
+              ? "A place to come across something that catches your attention, sit for a while, ask yourself a question, and sketch what comes next while it’s still drifting."
               : "気になる情報に触れて、少し座って自分に問い、たゆたう次を描く場所。"}
           </p>
 
@@ -85,7 +85,7 @@ export default function HomeIntro({ english = false }) {
               {english ? "Explore the Works" : "関わり方を見る"}
             </a>
             {english ? (
-              <MenuLink href="/en/plans#use" className="button-outline">Use of Our Work</MenuLink>
+              <MenuLink href="/en/plans#use" className="button-outline">Using our work</MenuLink>
             ) : (
               <a href="/content" className="button-outline">コンテンツへ</a>
             )}

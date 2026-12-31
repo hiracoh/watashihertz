@@ -80,8 +80,8 @@ const NOISE_SVG_DATAURI =
 export const englishLabels: Record<string, string> = {
   '人間の傾向': 'Human Tendencies',
   '人間・人生とは': 'Human Nature & Life',
-  'よりよく生きる': 'Living Better',
-  '専門職': 'For Professionals',
+  'よりよく生きる': 'Living Well',
+  '専門職': 'For Helping Professionals',
 };
 
 export type Translation = { title: string; text: string; image: string; alt: string; caption?: string };

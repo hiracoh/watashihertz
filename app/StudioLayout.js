@@ -23,7 +23,9 @@ export default function StudioLayout({ lang, children }) {
   const counterparts = Object.fromEntries(works
     .filter(work => english || work.card)
     .map(work => english ? [work.path, work.href] : [work.href, work.path]));
-  for (const pair of languagePairs) {
+  // The partial guide collection has a language switch without an SEO alternate.
+  const bookPair = { ja: '/encyclopedias', en: '/en/encyclopedias' };
+  for (const pair of [...languagePairs, bookPair]) {
     counterparts[pair[lang]] = english ? pair.ja : pair.en;
   }
   const analytics = isProduction && process.env.STUDIO_ANALYTICS_ENABLED === 'true'

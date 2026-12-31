@@ -19,7 +19,7 @@ export default function EnglishPage() {
         <p>These works are observations and reflections, not diagnoses or instructions on how to live. Explore them at your own pace.</p>
         <div className={styles.collections}>
           <MenuLink href={pages.englishCards.path}>Cards</MenuLink>
-          <MenuLink href={pages.englishBooks.path}>Illustrated Guides</MenuLink>
+          <MenuLink href={pages.englishBooks.path}>Field Guides</MenuLink>
           <a href={pages.articles.path + '?hl=en'}>Articles <small>(list in Japanese)</small></a>
         </div>
         <ul className={styles.workIndex}>

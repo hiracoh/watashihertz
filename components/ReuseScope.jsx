@@ -12,12 +12,12 @@ export default function ReuseScope({ english = false }) {
   return (
     <details className={styles.guide}>
       <summary>
-        <h2>{english ? 'Use of our work & collaborations' : '作品を使ってみたい方へ'}</h2>
+        <h2>{english ? 'Using our work & collaborating' : '作品を使ってみたい方へ'}</h2>
       </summary>
       <div className={styles.body} id={english ? 'use' : undefined}>
         <h3>{english ? 'Free use' : '無料で使えること'}</h3>
         <p>{english
-          ? "As a rule, you're welcome to use our published cards, illustrated guides and magazines for free. This also applies to works we make and publish in the same way in the future. No need to contact us first for these uses:"
+          ? "As a rule, you’re welcome to use our published cards, field guides and magazines for free. This also applies to works we make and publish in the same way in the future. No need to contact us first for these uses:"
           : '公開中のカード・図鑑・雑誌は、原則として無料で使えます。今後、同じ方法で制作・公開する作品も対象です。次の用途なら、事前のご連絡は不要です。'}</p>
         <ul>
           <li>{english ? 'Featuring or reposting work on social media, blogs or in the media' : 'SNS・ブログ・メディアでの紹介や転載'}</li>

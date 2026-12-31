@@ -21,7 +21,7 @@ export default function ShareLink({ href, title, english = false }: Props) {
       setMessage(english ? 'Link copied' : 'リンクをコピーしました');
     } catch {
       // Permission can be denied even when the Clipboard API exists.
-      setMessage(english ? 'Press and hold the link' : 'リンクを長押し');
+      setMessage(english ? 'Couldn’t copy. Press and hold the link.' : 'リンクを長押し');
     }
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setMessage(''), 1800);
@@ -29,7 +29,7 @@ export default function ShareLink({ href, title, english = false }: Props) {
 
   return (
     <a href={href} className={styles.cardShare} onClick={copy}
-      aria-label={english ? `Copy link to “${title}”` : `共有・「${title}」のリンクをコピー`}>
+      aria-label={english ? `Share “${title}”: copy link` : `共有・「${title}」のリンクをコピー`}>
       <span aria-hidden="true">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
           stroke="currentColor" strokeWidth="1.6" strokeLinecap="round">

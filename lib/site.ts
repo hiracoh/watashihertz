@@ -36,23 +36,23 @@ export const pages = {
   },
   english: {
     path: '/en', title: 'Observations on human nature and life',
-    description: 'Studio Jinrui explores how we humans and our lives work through words and illustrations.',
+    description: 'Through words and illustrations, Studio Jinrui explores how we humans and our lives work.',
     english: true,
   },
   englishCards: {
-    path: '/en/cards', title: 'Cards', description: 'Search the cards by word or tag to find works that catch your eye.', english: true,
+    path: '/en/cards', title: 'Cards', description: 'Search by word or tag for works that catch your eye.', english: true,
   },
   englishDaily: {
-    path: '/en/gacha', title: 'Card of the Day', description: 'A gentle touch of color for your day.', english: true,
+    path: '/en/gacha', title: 'Card of the Day', description: 'One card a day, drawn from the deck or picked from the spread. Free, no sign-in needed.', english: true,
   },
   englishBooks: {
-    path: '/en/encyclopedias', title: 'Illustrated Guides', description: 'Explore translated selections from Studio Jinrui’s illustrated guides.', english: true,
+    path: '/en/encyclopedias', title: 'Field Guides', description: 'Selected entries in English from Studio Jinrui’s field guides.', english: true,
   },
   englishGuide: {
-    path: '/en/guide', title: guideCopy[0].title, description: guideCopy[0].paragraphs[0], english: true,
+    path: '/en/guide', title: guideCopy[0].title, description: 'How to explore, understand, and see where you come in, through our articles, cards, field guides and magazines.', english: true,
   },
   englishSupport: {
-    path: '/en/plans', title: 'Ways to Engage', description: 'All cards at Studio Jinrui are free to view.', english: true,
+    path: '/en/plans', title: 'Ways to Engage', description: 'How to enjoy our works, and how to share, teach with or translate them. Publishing and partnership inquiries welcome.', english: true,
   },
   support: {
     path: '/plans', title: '関わり方',

@@ -71,12 +71,12 @@ export default async function EnglishWorkPage(props: Props) {
         <ShareLink href={new URL(work.path, siteUrl).href} title={work.title} english />
         <a href={work.download} download>Save image</a>
       </div>
-      <nav aria-label="Work links">
+      <nav aria-label="Related links">
         <MenuLink href={work.card ? '/en/cards' : '/en/encyclopedias'}>
-          {work.card ? '← Cards' : '← Illustrated Guides'}
+          {work.card ? '← Cards' : '← Field Guides'}
         </MenuLink>
         <a href={work.href} hrefLang="ja">Original in Japanese · <span lang="ja">{work.original}</span></a>
-        <MenuLink href="/en/plans#use">Use of our work</MenuLink>
+        <MenuLink href="/en/plans#use">Using our work</MenuLink>
       </nav>
     </article>
   );

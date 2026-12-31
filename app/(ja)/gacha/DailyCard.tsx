@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { dailySubtitle } from '@/lib/englishPages';
 import CardItem, { type Translation } from '@/components/CardItem';
 import type { Card } from '@/lib/cards';
 import styles from './page.module.css';
@@ -157,7 +158,7 @@ function Deck({ cardIds, onDraw, english }: {
   return (
     <>
       <div className={styles.toolbar}>
-        <h2>{english ? 'Deck' : '山札'} <span>{order.length}{english ? '' : '枚'}</span></h2>
+        <h2>{english ? 'Deck · ' : '山札 '}<span>{order.length}{english ? (order.length === 1 ? ' card' : ' cards') : '枚'}</span></h2>
         <button type="button" className={styles.control} onClick={shuffleDeck} aria-disabled={locked}>
           <span aria-hidden="true">⤨</span> {english ? 'Shuffle' : 'シャッフル'}
         </button>
@@ -233,12 +234,12 @@ function Deck({ cardIds, onDraw, english }: {
         )}
       </div>
       {spread && groupCount > 1 && (
-        <div className={styles.pager} role="group" aria-label={english ? 'Card range' : '山札の表示範囲'}>
+        <div className={styles.pager} role="group" aria-label={english ? 'Cards shown' : '山札の表示範囲'}>
           <button
             type="button"
             className={styles.control}
             onClick={() => changeGroup(group - 1)}
-            aria-label={english ? 'Previous range' : '前の範囲'}
+            aria-label={english ? 'Previous cards' : '前の範囲'}
             aria-disabled={locked || group === 0}
           >←</button>
           <label className={styles.range}>
@@ -255,7 +256,7 @@ function Deck({ cardIds, onDraw, english }: {
             type="button"
             className={styles.control}
             onClick={() => changeGroup(group + 1)}
-            aria-label={english ? 'Next range' : '次の範囲'}
+            aria-label={english ? 'Next cards' : '次の範囲'}
             aria-disabled={locked || group + 1 === groupCount}
           >→</button>
         </div>
@@ -351,9 +352,9 @@ function CardReveal({ card, entrance, translation }: { card: Card; entrance?: En
       </div>
       <p className={styles.resultNote} role="status">
         {turned ? (
-          translation ? <><strong>Your card for today</strong><br /><span className={styles.srOnly}>{translation.title}. </span>You can revisit today's card anytime.</>
+          translation ? <><strong>Your card for today</strong><br /><span className={styles.srOnly}>{translation.title}. </span>You can revisit your card throughout the day.</>
             : <><span className={styles.srOnly}>{card.name}。</span>今日のカードは何度でも見返せます。</>
-        ) : (translation ? 'Turning your card…' : 'カードをめくっています…')}
+        ) : (translation ? 'Turning over your card…' : 'カードをめくっています…')}
       </p>
     </>
   );
@@ -463,19 +464,19 @@ export default function DailyCard({ cards, excludedIds, translations }: {
     <section className={styles.page} aria-labelledby="gacha-title">
       <header className={styles.intro}>
         <h1 id="gacha-title">{english ? 'Card of the Day' : '今日の一枚'}</h1>
-        <p>{english ? 'A gentle touch of color for your day.' : '１日の意識をふんわり彩る'}</p>
+        <p>{english ? dailySubtitle : '１日の意識をふんわり彩る'}</p>
       </header>
       <div className={styles.table}>
         {session === null ? (
           <p className={styles.notice} role="status">{english ? 'Preparing the deck…' : '山札を準備しています…'}</p>
         ) : session === 'storage-error' ? (
-          <p className={styles.notice} role="alert">{english ? 'Unable to save your card. Allow site data storage and reload.' : '結果を保存できません。ブラウザのサイトデータの保存を許可して、再読み込みしてください。'}</p>
+          <p className={styles.notice} role="alert">{english ? 'We couldn’t save your card. Please allow this site to store data in your browser, then reload.' : '結果を保存できません。ブラウザのサイトデータの保存を許可して、再読み込みしてください。'}</p>
         ) : card ? (
           <CardReveal key={`${session.day}:${card.id}`} card={card} translation={translations?.[card.id]} entrance={session.entrance} />
         ) : !english && currentDraw !== null && excludedIds.includes(currentDraw) ? (
           <SavedCard key={currentDraw} id={currentDraw} />
         ) : currentDraw !== null ? (
-          <p className={styles.notice} role="status">{english ? 'Your card is unavailable. Please try again tomorrow.' : '今日引いたカードを表示できません。明日またお試しください。'}</p>
+          <p className={styles.notice} role="status">{english ? 'We can’t show today’s card. Please try again tomorrow.' : '今日引いたカードを表示できません。明日またお試しください。'}</p>
         ) : eligibleIds.length === 0 ? (
           <p className={styles.notice} role="status">{english ? 'No cards available.' : '現在、引けるカードはありません。'}</p>
         ) : (

@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { AnimationEvent, CSSProperties, MouseEvent, SyntheticEvent } from 'react';
 import type { DisplayCard } from '@/lib/cards';
 import { cardPath, englishWorkPath } from '@/lib/workPaths';
+import { dailySubtitle } from '@/lib/englishPages';
 import CardItem, { englishLabels, type Translation } from '@/components/CardItem';
 import MenuLink from '@/components/MenuLink';
 import styles from './page.module.css';
@@ -211,15 +212,15 @@ export default function CardList({ cards, translations }: {
         <span className={styles.todayCardBack} aria-hidden="true" />
         <span className={styles.todayCardCopy}>
           <strong>{english ? 'Card of the Day' : '今日の一枚'}</strong>
-          <span>{english ? 'A gentle touch of color for your day.' : '１日の意識をふんわり彩る'}</span>
+          <span>{english ? dailySubtitle : '１日の意識をふんわり彩る'}</span>
         </span>
       </MenuLink>
       <div style={{ marginBottom: 16 }}>
         <input
-          aria-label={english ? 'Search by tag or text' : 'カードをタグ・メッセージで検索'}
+          aria-label={english ? 'Search by word or tag' : 'カードをタグ・メッセージで検索'}
           value={q}
           onChange={(e) => changeQuery(e.target.value)}
-          placeholder={english ? 'Search by tag or text' : 'タグ・メッセージで検索'}
+          placeholder={english ? 'Search by word or tag' : 'タグ・メッセージで検索'}
           style={{
             width: '100%',
             border: '1px solid var(--line)',

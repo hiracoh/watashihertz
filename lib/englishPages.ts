@@ -4,9 +4,9 @@ export const guideCopy = [
     paragraphs: [
       "The works here each capture a slice of human nature and life.",
       "Rather than focusing on what is visible on the surface, we look at what is harder to see beneath it.",
-      "We express these observations in different forms: articles, cards, illustrated guides and magazines.",
-      "If you want to understand how something works in depth, try the articles. I try to approach each theme from multiple angles and dimensions.",
-      "If you prefer more intuitive insights, try the cards, illustrated guides and magazines. Alongside illustrations rendered by AI, a few concise words capture human nature and life.",
+      "We express these observations in different forms: articles, cards, field guides and magazines.",
+      "If you want to understand how something works in depth, try the articles. I aim to approach each theme from multiple angles and dimensions.",
+      "If you prefer more intuitive insights, try the cards, field guides and magazines. Alongside illustrations rendered by AI, a few concise words capture human nature and life.",
       "Choose what to explore according to the questions and challenges you are facing at the time.",
       "Here are three steps to help you make the most of this space.",
     ],
@@ -27,10 +27,10 @@ export const guideCopy = [
     paragraphs: [
       "Much of what we explore here is difficult to see, including the unconscious workings of human beings.",
       "We look at what lies behind the things we find ourselves doing without realizing it, and at the structures of everyday events.",
-      "“Perhaps this is what lies behind that person's behavior.” You might come to understand others more deeply.",
+      "“Perhaps this is what lies behind that person’s behavior.” You might come to understand others more deeply.",
       "“Perhaps this event carries this kind of meaning.” The knots between what happens and what happens within you might begin to loosen.",
       "Deepening our understanding of others and events in this way can help bring a little more peace to everyday life.",
-      "Because we don't understand, we repeat the same things. Because we don't understand, we feel stress. That is human.",
+      "Because we don’t understand, we repeat the same things. Because we don’t understand, we feel stress. That is human.",
       "I hope this space can take some of the “whys” out of your world and be a friend to you as you live fully as “you.”",
     ],
   },
@@ -41,7 +41,7 @@ export const guideCopy = [
       "There is something deeply satisfying about coming to understand other people and events.",
       "And precisely because it feels so good, we humans can end up satisfied with knowing alone.",
       "If there is someone you struggle with, there is a “you” who makes that person appear before you.",
-      "If something happens that you dislike, there is also a “you” who reacts to it.",
+      "If something happens that you dislike, there is a “you” who reacts to it.",
       "To live a rich inner life, it matters a great deal to understand this: “you” are always involved, as a maker of what happens and of what you feel.",
       "Whenever you leave this space, may you leave with a small resolve:",
       "“So this is what I will do.”",
@@ -79,7 +79,7 @@ export const analyticsCopy = [
       "We send information identifying the website, the URL of the page being viewed, and certain information about the source of a visit (UTM parameters).",
       "Referrer information is limited to the domain of an external website or the previous page within our website.",
       "We do not send Umami any search terms entered on this website, selected filter tags, or free-text input. We do not use analytics cookies.",
-      "Umami uses visitors' IP addresses and browser information received during communication to calculate identifiers for counting visits and to estimate their approximate geographic region.",
+      "Umami uses visitors’ IP addresses and browser information received during communication to calculate identifiers for counting visits and to estimate their approximate geographic region.",
       "IP addresses are not retained in regular analytics records. However, Umami or its service providers may record them in separate logs for troubleshooting or security purposes.",
       "Regular analytics data is stored in the EU (Frankfurt) and is retained and accessible for six months.",
       "Log retention periods vary according to purpose. Data may also be processed outside the EU for communication or maintenance purposes.",
@@ -90,7 +90,7 @@ export const analyticsCopy = [
     paragraphs: [
       "We use Vercel for website delivery and security, and Google Fonts (Google) to display fonts.",
       "Information such as IP addresses, browser information, and requested URLs is transmitted to these services.",
-      "Article search terms and tags are sent to our website's server for search functionality.",
+      "Article search terms and tags are sent to our website’s server for search functionality.",
     ],
   },
   {
@@ -103,9 +103,11 @@ export const analyticsCopy = [
   },
 ]
 
-export const futureWorkLinks = [
-  "Search the cards by word or tag to find works that catch your eye.",
-  "Draw your Card of the Day, once a day. No sign-in needed.",
-  "Take your time with a single theme, in book form, in our illustrated guides and magazines.",
-  "From the article list, go to our writing on note.",
-]
+export const dailySubtitle = 'A little color for the way you see the day.';
+
+export const workDescriptions = {
+  cards: 'Search by word or tag for works that catch your eye.',
+  daily: 'One draw a day. No sign-in needed.',
+  books: 'Read selected entries in English. The full guides are in Japanese.',
+  articles: 'Our writing on note. The list is in Japanese; some articles are available in English through note’s automatic translation.',
+};
