@@ -1,11 +1,11 @@
 import articles from "@/data/articles.json";
 import HomeIntro from "@/components/HomeIntro";
-import { pageMetadata, pages, homeLanguages } from '@/lib/site';
+import { pageMetadata, pages } from '@/lib/site';
 
 const pinterestVerification = process.env.PINTEREST_DOMAIN_VERIFY?.trim();
 
 export const metadata = {
-  ...pageMetadata({ ...pages.home, languages: homeLanguages }),
+  ...pageMetadata(pages.home),
   ...(pinterestVerification && { other: { 'p:domain_verify': pinterestVerification } }),
 };
 

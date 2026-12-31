@@ -1,3 +1,5 @@
+import MenuLink from "./MenuLink";
+
 export default function HomeIntro({ english = false }) {
   return (
     <>
@@ -35,7 +37,7 @@ export default function HomeIntro({ english = false }) {
               margin: "0 0 1.5rem",
             }}
           >
-            {english ? "Live as yourself. Draw your own map." : "自分を生きる、地図を描く。"}
+            {english ? "Living as yourself, drawing your map." : "自分を生きる、地図を描く。"}
           </h1>
 
           <p
@@ -48,16 +50,16 @@ export default function HomeIntro({ english = false }) {
             }}
           >
             {english
-              ? "A place to find something that speaks to you, sit with it for a while, question yourself, and let what comes next take shape."
+              ? "A place to come across something that catches your attention, sit for a while, ask yourself a question, and sketch what comes next while it's still drifting."
               : "気になる情報に触れて、少し座って自分に問い、たゆたう次を描く場所。"}
           </p>
 
           {/* 3つのステップ：画像・文字・矢印を独立させ、画面幅に合わせて調整 */}
-          <div className="home-steps" aria-label={english ? "Explore, Understand, Look Within" : "探す、知る、自分事する"}>
+          <div className="home-steps" aria-label={english ? "Explore, Understand, Where You Come In" : "探す、知る、自分事する"}>
             {[
               { image: "/sagasu.webp", label: english ? "Explore" : "探す" },
               { image: "/shiru.webp", label: english ? "Understand" : "知る" },
-              { image: "/jibungoto.webp", label: english ? "Look Within" : "じぶんごと" },
+              { image: "/jibungoto.webp", label: english ? "Where You Come In" : "じぶんごと" },
             ].map((step, index) => (
               <div className="home-steps-part" key={step.label}>
                 {index > 0 && (
@@ -82,9 +84,11 @@ export default function HomeIntro({ english = false }) {
             <a href={english ? "#works" : "/plans"} className="button-primary">
               {english ? "Explore the Works" : "関わり方を見る"}
             </a>
-            <a href={english ? "#use" : "/content"} className="button-outline">
-              {english ? "Use of Our Work" : "コンテンツへ"}
-            </a>
+            {english ? (
+              <MenuLink href="/en/plans#use" className="button-outline">Use of Our Work</MenuLink>
+            ) : (
+              <a href="/content" className="button-outline">コンテンツへ</a>
+            )}
           </div>
         </section>
       </div>

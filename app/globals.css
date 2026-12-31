@@ -161,7 +161,17 @@ html[lang="en"] .site-nav-links a {
   text-decoration: none;
 }
 
+html[lang="en"] .home-steps {
+  align-items: flex-start;
+}
+
+html[lang="en"] .home-steps-arrow {
+  margin-top: 10%;
+  transform: none;
+}
+
 html[lang="en"] .home-steps-label {
+  text-wrap: balance;
   text-align: center;
   white-space: normal;
   letter-spacing: normal;
@@ -175,11 +185,13 @@ html[lang="en"] .home-intro {
 @container (max-width: 14em) {
   html[lang="en"] .home-steps {
     flex-direction: column;
+    align-items: center;
   }
   html[lang="en"] .home-steps-item {
     width: 50%;
   }
   html[lang="en"] .home-steps-arrow {
+    margin-top: 0;
     transform: rotate(90deg);
     margin-bottom: 0.5rem;
   }
@@ -257,7 +269,7 @@ html[lang="en"] .home-intro {
 
   html[lang="en"] .site-nav-links {
     justify-content: center;
-    column-gap: 1.5rem;
+    column-gap: clamp(0.5rem, 3vw, 1.5rem);
   }
 
   .site-nav .site-nav-item {

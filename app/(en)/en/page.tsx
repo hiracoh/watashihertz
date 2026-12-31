@@ -3,16 +3,19 @@ import MenuLink from '@/components/MenuLink';
 import CardItem from '@/components/CardItem';
 import ReuseScope from '@/components/ReuseScope';
 import Image from 'next/image';
-import { pages, pageMetadata, homeLanguages } from '@/lib/site';
+import { pages, pageMetadata } from '@/lib/site';
 import { works } from '@/lib/englishWorks';
 import styles from './page.module.css';
 
-export const metadata = pageMetadata({ ...pages.english, languages: homeLanguages });
+export const metadata = pageMetadata(pages.english);
 
 export default function EnglishPage() {
   return (
     <>
       <HomeIntro english />
+      <div className={styles.guide}>
+        <MenuLink href={pages.englishGuide.path}>{pages.englishGuide.title}</MenuLink>
+      </div>
       <article className={styles.reader}>
         <h2 id="works">Works</h2>
         <p>These works are observations and reflections, not diagnoses or instructions on how to live. Explore them at your own pace.</p>

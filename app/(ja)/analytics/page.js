@@ -1,18 +1,12 @@
-import { pageMetadata } from '@/lib/site';
+import AnalyticsNotice, { heading } from '@/components/AnalyticsNotice';
+import { pageMetadata, notices } from '@/lib/site';
 
-// Keep the notice outside the list of pages counted by the analytics hook.
-export const metadata = pageMetadata({
-  path: '/analytics',
-  title: 'アクセス解析',
-  description: 'スタジオジンルイが閲覧状況を集計する目的、送信する情報、計測を止める方法をご案内します。',
-});
-
-const heading = { fontSize: '1.125rem', margin: '2rem 0 0.5rem' };
+export const metadata = pageMetadata(notices.ja);
 
 export default function AnalyticsPage() {
   return (
-    <article style={{ maxWidth: '40rem', margin: '0 auto', paddingBlock: '1rem', lineHeight: 1.9 }}>
-      <h1 style={{ fontSize: '1.5rem', margin: '0 0 1rem' }}>アクセス解析</h1>
+    <AnalyticsNotice title={notices.ja.title}
+      contact={{ before: 'ご質問は', label: 'noteの問い合わせ窓口', after: 'へお寄せください。' }}>
       <p>
         作品を見つけやすくするため、Umami Cloud（Umami Software, Inc.）を使い、
         訪問者数や閲覧数、どの作品がどこから読まれたかを集計しています。
@@ -46,10 +40,6 @@ export default function AnalyticsPage() {
         当サイトがその設定を検出した場合にUmamiへの解析データの送信を止めます。
         サイトの表示に必要な通信や運用・安全対策のログ処理は続きます。
       </p>
-      <p>
-        ご質問は<a href="https://note.com/hiracoh/message" rel="noreferrer"
-          style={{ color: 'inherit', textUnderlineOffset: '0.2em' }}>noteの問い合わせ窓口</a>へお寄せください。
-      </p>
-    </article>
+    </AnalyticsNotice>
   );
 }

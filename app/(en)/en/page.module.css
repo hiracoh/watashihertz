@@ -67,3 +67,12 @@
   column-gap: 1rem;
   padding-top: .5rem;
 }
+
+.guide {
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.guide a {
+  color: var(--muted);
+  text-underline-offset: .2em;
+}

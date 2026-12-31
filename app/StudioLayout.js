@@ -1,5 +1,5 @@
 import './globals.css';
-import { isProduction, siteDescription, siteName, siteUrl } from '@/lib/site';
+import { isProduction, siteDescription, siteName, siteUrl, notices, languagePairs } from '@/lib/site';
 import { publicPaths } from '@/lib/publicPaths';
 import { works } from '@/lib/englishWorks';
 import SiteNavigation from '../components/SiteNavigation';
@@ -23,6 +23,9 @@ export default function StudioLayout({ lang, children }) {
   const counterparts = Object.fromEntries(works
     .filter(work => english || work.card)
     .map(work => english ? [work.path, work.href] : [work.href, work.path]));
+  for (const pair of languagePairs) {
+    counterparts[pair[lang]] = english ? pair.ja : pair.en;
+  }
   const analytics = isProduction && process.env.STUDIO_ANALYTICS_ENABLED === 'true'
     ? { origin: siteUrl, website: 'ba00679a-9a86-4b7f-be33-a325c0cd7b73', paths: publicPaths() }
     : null;
@@ -41,9 +44,9 @@ export default function StudioLayout({ lang, children }) {
         <footer style={{ padding:'var(--page-padding-y) var(--page-padding-x)', borderTop:'1px solid var(--line)', color:'var(--muted)' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'baseline', gap: '0.5rem 1rem' }}>
             <span>© {new Date().getFullYear()} {name}</span>
-            {!english && <a href="/analytics" style={{ color: 'inherit', fontSize: '0.875rem', textUnderlineOffset: '0.2em' }}>
-              アクセス解析
-            </a>}
+            <a href={notices[lang].path} style={{ color: 'inherit', fontSize: '0.875rem', textUnderlineOffset: '0.2em' }}>
+              {notices[lang].title}
+            </a>
           </div>
         </footer>
       </body>

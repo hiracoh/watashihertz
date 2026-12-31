@@ -1,3 +1,4 @@
+import { guideCopy, analyticsCopy } from './englishPages';
 import type { Metadata } from 'next';
 import og from '../.generated/og.json';
 import origin from './siteOrigin.json';
@@ -38,13 +39,34 @@ export const pages = {
     description: 'Studio Jinrui explores how we humans and our lives work through words and illustrations.',
     english: true,
   },
+  englishGuide: {
+    path: '/en/guide', title: guideCopy[0].title, description: guideCopy[0].paragraphs[0], english: true,
+  },
+  englishSupport: {
+    path: '/en/plans', title: 'Ways to Engage', description: 'All cards at Studio Jinrui are free to view.', english: true,
+  },
   support: {
     path: '/plans', title: '関わり方',
     description: '作品の楽しみ方と、紹介・転載・教材利用・翻訳などのご案内です。出版や提携のご相談もこちらから。',
   },
 };
 
-export const homeLanguages = { ja: pages.home.path, en: pages.english.path };
+export const notices = {
+  ja: {
+    path: '/analytics', title: 'アクセス解析',
+    description: 'スタジオジンルイが閲覧状況を集計する目的、送信する情報、計測を止める方法をご案内します。',
+  },
+  en: {
+    path: '/en/analytics', title: analyticsCopy[0].title, description: analyticsCopy[0].paragraphs[0], english: true,
+  },
+};
+
+export const languagePairs = [
+  { ja: pages.home.path, en: pages.english.path },
+  { ja: pages.guide.path, en: pages.englishGuide.path },
+  { ja: pages.support.path, en: pages.englishSupport.path },
+  { ja: notices.ja.path, en: notices.en.path },
+];
 
 type PageInfo = { path: string; title: string; description: string; image?: string; english?: boolean; languages?: Record<string, string>; imageAlt?: string };
 
@@ -52,6 +74,7 @@ export function pageMetadata(page: PageInfo, index = true): Metadata {
   const brand = page.english ? 'Studio Jinrui' : siteName;
   const title = page.title ? page.title + (page.english ? ' | ' : '｜') + brand : brand;
   const { path, description, image } = page;
+  const languages = page.languages ?? languagePairs.find(pair => pair.ja === path || pair.en === path);
   const file = (og.files as Record<string, string>)[image ?? 'studio'];
   if (!file) throw new Error(`Missing sharing image for ${image}`);
   const sharedImage = {
@@ -65,7 +88,7 @@ export function pageMetadata(page: PageInfo, index = true): Metadata {
     title,
     description,
     robots: { index: isProduction && index, follow: isProduction },
-    alternates: index ? { canonical: path, languages: page.languages } : undefined,
+    alternates: index ? { canonical: path, languages } : undefined,
     openGraph: {
       siteName: brand, title, description, url: path, type: 'website', locale: page.english ? 'en' : 'ja_JP',
       images: [sharedImage],

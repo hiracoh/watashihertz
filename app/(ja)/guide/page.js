@@ -1,26 +1,11 @@
+import GuideBody, { GuideHeading } from '@/components/GuideBody';
 import { pageMetadata, pages } from '@/lib/site';
 
 export const metadata = pageMetadata(pages.guide);
 
-function GuideHeading({ image, children }) {
-  return (
-    <h2 style={{ display: "flex", alignItems: "center", gap: "0.5rem", margin: "5.5rem 0 0.75rem", background: "#EAE3D8", borderRadius: "10px", padding: "0.25rem 0.75rem" }}>
-      <img src={image} alt="" width={800} height={800} loading="lazy" decoding="async"
-        style={{ display: "block", width: "clamp(56px, 12vw, 84px)", height: "auto", aspectRatio: "1 / 1", objectFit: "contain", flexShrink: 0 }}
-      />
-      <span style={{ minWidth: 0 }}>{children}</span>
-    </h2>
-  );
-}
-
 export default function GuidePage() {
   return (
-    <div style={{ maxWidth: 768, margin: "0 auto", padding: "40px 16px" }}>
-      <h1 style={{ fontSize: "clamp(1.75rem, 4vw, 2rem)", fontWeight: 600, marginBottom: "2.5rem" }}>
-        このサイトの歩き方
-        <span aria-hidden="true" style={{ display: "block", width: "100%", height: "2px", background: "linear-gradient(to right, #817568, transparent)", marginTop: "0.75rem" }} />
-      </h1>
-
+    <GuideBody title={pages.guide.title}>
       <p>{`この場所では様々なコンテンツを通して、人間や人生を切り取っています。`}</p>
 
       <p>{`表面に見えているものというより、その背景にある見えづらい部分に焦点を当てています。`}</p>
@@ -106,6 +91,6 @@ export default function GuidePage() {
       <p>{`それぞれの歩幅で残した足跡が、挑戦に向けたものであれ、休憩に腰を下ろすものであれ、これが自分の足跡だと肯定できるように。`}</p>
 
       <p>{`結果眺める景色が、世界を一望できるようなものであれ、いつでも足元にあったものであれ、自分はこれが見たかったと言えるように。`}</p>
-    </div>
+    </GuideBody>
   );
 }

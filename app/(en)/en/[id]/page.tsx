@@ -74,7 +74,7 @@ export default async function EnglishWorkPage(props: Props) {
       <nav aria-label="Work links">
         <MenuLink href={'/en#' + work.id}>← Works</MenuLink>
         <a href={work.href} hrefLang="ja">Original in Japanese · <span lang="ja">{work.original}</span></a>
-        <MenuLink href="/en#use">Use of our work</MenuLink>
+        <MenuLink href="/en/plans#use">Use of our work</MenuLink>
       </nav>
     </article>
   );

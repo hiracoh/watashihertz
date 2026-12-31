@@ -16,14 +16,14 @@ export default function SiteNavigation({ siteName, english, counterparts, analyt
 
   // Client navigation can resolve a fragment before the browser expands its details.
   useLayoutEffect(() => {
-    if (pathname !== '/en' || window.location.hash !== '#use') return;
+    if (!english || window.location.hash !== '#use') return;
     const target = document.getElementById('use');
     const details = target?.closest('details');
     if (details) {
       details.open = true;
       target.scrollIntoView({ block: 'start' });
     }
-  }, [pathname]);
+  }, [pathname, english]);
 
   useLayoutEffect(() => {
     const header = nav.current?.closest('header');
@@ -73,9 +73,8 @@ export default function SiteNavigation({ siteName, english, counterparts, analyt
         {english ? (
           <>
             <MenuLink href="/en#works" className="site-nav-item">Works</MenuLink>
-            {pathname === '/en'
-              ? <a href="#use" className="site-nav-item">Use of Our Work</a>
-              : <MenuLink href="/en#use" className="site-nav-item">Use of Our Work</MenuLink>}
+            <MenuLink href="/en/guide" className="site-nav-item" ariaCurrent={pathname === '/en/guide' ? 'page' : undefined}>Guide</MenuLink>
+            <MenuLink href="/en/plans" className="site-nav-item" ariaCurrent={pathname === '/en/plans' ? 'page' : undefined}>Ways to Engage</MenuLink>
           </>
         ) : (
           <>
