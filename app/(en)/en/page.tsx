@@ -17,13 +17,12 @@ export default function EnglishPage() {
         <h2 id="works">Works</h2>
         <p>These works are observations and reflections, not diagnoses or instructions on how to live. Explore them at your own pace.</p>
         <div className={styles.works}>
-          {works.map((work, index) =>
+          {works.map(work =>
             work.card ? (
               <MenuLink key={work.id} id={work.id} href={work.path} className={styles.tile}>
                 <CardItem card={work.card} translation={work}
                   imageDisplay={{
                     sizes: '(max-width: 720px) calc(100vw - 100px), (max-width: 960px) calc(50vw - 96px), 384px',
-                    ...(index === 0 && { loading: 'eager', fetchPriority: 'high' }),
                   }} />
               </MenuLink>
             ) : (
@@ -32,7 +31,7 @@ export default function EnglishPage() {
                 <figure>
                   <Image src={work.image} alt={work.alt} width={work.width} height={work.height}
                     sizes="(max-width: 720px) calc(100vw - 40px), 440px"
-                    fetchPriority={index === 0 ? 'high' : undefined} />
+                  />
                   {work.caption && <figcaption>{work.caption}</figcaption>}
                 </figure>
                 <p>{work.text}</p>

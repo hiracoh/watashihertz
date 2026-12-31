@@ -29,15 +29,20 @@ export default function SiteNavigation({ siteName, english, counterparts, analyt
     const header = nav.current?.closest('header');
     if (!header) return;
     const root = document.documentElement;
+    let sticky = true;
     const reveal = element => {
-      if (!element || header.contains(element)) return;
+      if (!sticky || !element || header.contains(element)) return;
       const top = element.getBoundingClientRect().top;
       if (top >= 0 && top < header.offsetHeight + 6) {
         element.scrollIntoView({ block: 'start' });
       }
     };
     const update = () => {
-      root.style.setProperty('--header-height', header.offsetHeight + 'px');
+      // Keep at least three quarters of the viewport available for the work.
+      const height = header.offsetHeight;
+      sticky = height <= window.innerHeight / 4;
+      header.style.position = sticky ? 'sticky' : 'relative';
+      root.style.setProperty('--header-height', sticky ? height + 'px' : '0px');
       reveal(document.querySelector(':target'));
     };
     // A tall card can fit the viewport but still sit behind the sticky header.
@@ -47,9 +52,11 @@ export default function SiteNavigation({ siteName, english, counterparts, analyt
     update();
     const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(update) : null;
     observer?.observe(header);
+    window.addEventListener('resize', update);
     document.addEventListener('focusin', onFocus);
     return () => {
       observer?.disconnect();
+      window.removeEventListener('resize', update);
       document.removeEventListener('focusin', onFocus);
       root.style.removeProperty('--header-height');
     };
