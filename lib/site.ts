@@ -39,6 +39,15 @@ export const pages = {
     description: 'Studio Jinrui explores how we humans and our lives work through words and illustrations.',
     english: true,
   },
+  englishCards: {
+    path: '/en/cards', title: 'Cards', description: 'Search the cards by word or tag to find works that catch your eye.', english: true,
+  },
+  englishDaily: {
+    path: '/en/gacha', title: 'Card of the Day', description: 'A gentle touch of color for your day.', english: true,
+  },
+  englishBooks: {
+    path: '/en/encyclopedias', title: 'Illustrated Guides', description: 'Explore translated selections from Studio Jinrui’s illustrated guides.', english: true,
+  },
   englishGuide: {
     path: '/en/guide', title: guideCopy[0].title, description: guideCopy[0].paragraphs[0], english: true,
   },
@@ -63,6 +72,8 @@ export const notices = {
 
 export const languagePairs = [
   { ja: pages.home.path, en: pages.english.path },
+  { ja: pages.cards.path, en: pages.englishCards.path },
+  { ja: pages.daily.path, en: pages.englishDaily.path },
   { ja: pages.guide.path, en: pages.englishGuide.path },
   { ja: pages.support.path, en: pages.englishSupport.path },
   { ja: notices.ja.path, en: notices.en.path },

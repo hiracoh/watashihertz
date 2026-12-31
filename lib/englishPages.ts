@@ -62,7 +62,6 @@ export const guideCopy = [
       "Whether the footprints you leave at your own pace lead toward a challenge or to a place where you sit down to rest, may you be able to embrace them as your own.",
       "And whether the view you eventually find takes in the whole world or was always there at your feet, may you be able to say:",
       "This is what I wanted to see.",
-      "━━━━━━━━━━━━━━━━━━",
     ],
   },
 ]
@@ -104,10 +103,9 @@ export const analyticsCopy = [
   },
 ]
 
-// Keep the approved copy out of the UI until the corresponding features are available.
 export const futureWorkLinks = [
   "Search the cards by word or tag to find works that catch your eye.",
   "Draw your Card of the Day, once a day. No sign-in needed.",
   "Take your time with a single theme, in book form, in our illustrated guides and magazines.",
-  "From the article list, go to our writing on note (in Japanese).",
+  "From the article list, go to our writing on note.",
 ]

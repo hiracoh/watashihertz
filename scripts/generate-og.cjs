@@ -7,7 +7,7 @@ const japaneseDates = require('../data/japanese-rss.json');
 const cards = require('../data/cards.json');
 const books = require('../data/encyclopedias.json');
 const translations = require('../data/english.json');
-const shonin = require('../data/encyclopedias/shonin.json');
+const volumes = books.map(book => require('../data/encyclopedias/' + book.id + '.json'));
 
 const root = path.resolve(__dirname, '../public');
 const saves = path.join(root, 'en', 'saves');
@@ -90,11 +90,11 @@ async function saveWorks(works, directory, japanese = false) {
 }
 
 async function generate() {
-  const originals = new Map([...cards, ...shonin.items].map(item => [item.id, item.image]));
+  const originals = new Map([...cards, ...volumes.flatMap(book => book.items)].map(item => [item.id, item.image]));
   const english = translations.map(({ id, image }) => ({ id, source: image ?? originals.get(id) }));
   await saveWorks(english, saves);
   await generateRss(translations, saves);
-  const japanese = japaneseWorks(japaneseDates, cards, books.map(book => require('../data/encyclopedias/' + book.id + '.json')));
+  const japanese = japaneseWorks(japaneseDates, cards, volumes);
   const pins = path.join(root, 'pinterest');
   await saveWorks(japanese.map(({ id, image }) => ({ id, source: image })), pins, true);
   await generateRss(japanese, pins, 'ja');

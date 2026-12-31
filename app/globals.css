@@ -156,7 +156,7 @@ body {
   background-color: #eee5d7;
 }
 
-html[lang="en"] .site-nav-links a {
+html[lang="en"] .site-nav-links > a {
   color: #444;
   text-decoration: none;
 }
@@ -320,5 +320,22 @@ html[lang="en"] .home-intro {
   }
   .content-dropdown-list a {
     padding-inline: 0.5rem;
+  }
+}
+
+
+@media (max-width: 600px) {
+  html[lang="en"] .site-nav-links {
+    column-gap: 0.25rem;
+  }
+  html[lang="en"] .content-dropdown-list {
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 0;
+    width: max-content;
+    max-width: 90vw;
+  }
+  html[lang="en"] .content-dropdown-list a {
+    white-space: normal;
   }
 }

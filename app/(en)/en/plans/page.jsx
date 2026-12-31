@@ -1,5 +1,6 @@
 import PlansBody, { workLinkStyle } from '@/components/PlansBody';
 import MenuLink from '@/components/MenuLink';
+import { futureWorkLinks } from '@/lib/englishPages';
 import { pages, pageMetadata } from '@/lib/site';
 
 export const metadata = pageMetadata(pages.englishSupport);
@@ -7,7 +8,13 @@ export const metadata = pageMetadata(pages.englishSupport);
 export default function Plans() {
   return (
     <PlansBody english title={pages.englishSupport.title} intro={pages.englishSupport.description} heading="Enjoying the Works">
-      <li><MenuLink style={workLinkStyle} href="/en#works">Works</MenuLink></li>
+      {[pages.englishCards, pages.englishDaily, pages.englishBooks].map((page, index) => (
+        <li key={page.path}>
+          <MenuLink style={workLinkStyle} href={page.path}>{page.title}</MenuLink>{' '}
+          {futureWorkLinks[index]}
+        </li>
+      ))}
+      <li><a style={workLinkStyle} href={pages.articles.path}>Articles</a>{' '}{futureWorkLinks[3]}</li>
     </PlansBody>
   );
 }

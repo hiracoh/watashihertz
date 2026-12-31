@@ -196,6 +196,20 @@
   gap: clamp(0.75rem, 2vw, 1.35rem);
 }
 
+/* A small deck fits entirely in the hand, with no second pile to reserve. */
+.pickStage[data-spread="true"]:has(.pile[data-empty="true"]) {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "hand";
+}
+
+.pickStage[data-spread="true"] .pile[data-empty="true"] {
+  position: absolute;
+  grid-area: auto;
+  width: auto;
+  pointer-events: none;
+}
+
 .pile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

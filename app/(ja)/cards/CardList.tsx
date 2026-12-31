@@ -3,8 +3,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { AnimationEvent, CSSProperties, MouseEvent, SyntheticEvent } from 'react';
 import type { DisplayCard } from '@/lib/cards';
-import { cardPath } from '@/lib/workPaths';
-import CardItem from '@/components/CardItem';
+import { cardPath, englishWorkPath } from '@/lib/workPaths';
+import CardItem, { englishLabels, type Translation } from '@/components/CardItem';
 import MenuLink from '@/components/MenuLink';
 import styles from './page.module.css';
 
@@ -90,7 +90,11 @@ function prepareTile(tile: HTMLElement, wait: number) {
   if (img.complete) decodeImage(img);
 }
 
-export default function CardList({ cards }: { cards: DisplayCard[] }) {
+export default function CardList({ cards, translations }: {
+  cards: DisplayCard[];
+  translations?: Record<string, Translation>;
+}) {
+  const english = Boolean(translations);
   const [q, setQ] = useState('');
   const grid = useRef<HTMLElement>(null);
   const observer = useRef<IntersectionObserver | undefined>(undefined);
@@ -170,6 +174,12 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
     const needle = q.trim().toLowerCase();
     if (!needle) return cards;
     return cards.filter((c) => {
+      const translation = translations?.[c.id];
+      if (translation) {
+        const fields = [translation.title, translation.text, translation.caption,
+          ...(c.tags ?? []).map(tag => englishLabels[tag] ?? tag)];
+        return fields.join(' ').toLowerCase().includes(needle);
+      }
       const hay = [
         c.name ?? '',
         c.description ?? c.message ?? '',
@@ -177,7 +187,7 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
       ].join(' ').toLowerCase();
       return hay.includes(needle);
     });
-  }, [q, cards]);
+  }, [q, cards, translations]);
 
   function changeQuery(next: string) {
     if (!searched.current) {
@@ -196,20 +206,20 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
 
   return (
     <div style={{ padding: 24, maxWidth: 1200, margin: '0 auto' }}>
-      <h1 className="visually-hidden">カード一覧</h1>
-      <MenuLink href="/gacha" className={styles.todayCardLink}>
+      <h1 className="visually-hidden">{english ? 'Cards' : 'カード一覧'}</h1>
+      <MenuLink href={english ? '/en/gacha' : '/gacha'} className={styles.todayCardLink}>
         <span className={styles.todayCardBack} aria-hidden="true" />
         <span className={styles.todayCardCopy}>
-          <strong>今日の一枚</strong>
-          <span>１日の意識をふんわり彩る</span>
+          <strong>{english ? 'Card of the Day' : '今日の一枚'}</strong>
+          <span>{english ? 'A gentle touch of color for your day.' : '１日の意識をふんわり彩る'}</span>
         </span>
       </MenuLink>
       <div style={{ marginBottom: 16 }}>
         <input
-          aria-label="カードをタグ・メッセージで検索"
+          aria-label={english ? 'Search by tag or text' : 'カードをタグ・メッセージで検索'}
           value={q}
           onChange={(e) => changeQuery(e.target.value)}
-          placeholder="タグ・メッセージで検索"
+          placeholder={english ? 'Search by tag or text' : 'タグ・メッセージで検索'}
           style={{
             width: '100%',
             border: '1px solid var(--line)',
@@ -220,6 +230,7 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
         />
       </div>
 
+      {english && !visible.length && <p role="status">No matching cards.</p>}
       <section
         ref={grid}
         className={styles.grid}
@@ -231,8 +242,8 @@ export default function CardList({ cards }: { cards: DisplayCard[] }) {
       >
         {visible.map((c, index) => (
           <a key={c.id} className={styles.tile} data-card-id={c.id}
-            href={cardPath(c.id)} draggable={false} onClick={openCard}>
-            <CardItem card={c} imageDisplay={index === 0 ? { loading: 'eager', fetchPriority: 'high' } : undefined} />
+            href={english ? englishWorkPath(c.id) : cardPath(c.id)} draggable={false} onClick={openCard}>
+            <CardItem card={c} translation={translations?.[c.id]} imageDisplay={index === 0 ? { loading: 'eager', fetchPriority: 'high' } : undefined} />
           </a>
         ))}
       </section>

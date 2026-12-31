@@ -94,12 +94,12 @@
 
 /* Reserve CardItem's existing layout before its runtime styles are mounted. */
 @media (min-width: 601px) {
-  .tile > :global(.card) {
+  .tile > :global(.card):not([lang="en"]) {
     aspect-ratio: 63 / 88;
     grid-template-rows: 12% minmax(0, 1fr) minmax(24%, auto);
   }
 
-  .tile h2 {
+  .tile > :global(.card):not([lang="en"]) h2 {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;

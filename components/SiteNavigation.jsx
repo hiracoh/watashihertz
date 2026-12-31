@@ -72,8 +72,8 @@ export default function SiteNavigation({ siteName, english, counterparts, analyt
       <div className="site-nav-links">
         {english ? (
           <>
-            <MenuLink href="/en#works" className="site-nav-item">Works</MenuLink>
-            <MenuLink href="/en/guide" className="site-nav-item" ariaCurrent={pathname === '/en/guide' ? 'page' : undefined}>Guide</MenuLink>
+            <MenuLink href="/en/gacha" className="site-nav-item" ariaCurrent={pathname === '/en/gacha' ? 'page' : undefined}>Card of the Day</MenuLink>
+            <ContentDropdown english pathname={pathname} current={pathname.startsWith('/en/') && !['/en/guide', '/en/plans', '/en/gacha', '/en/analytics'].includes(pathname)} />
             <MenuLink href="/en/plans" className="site-nav-item" ariaCurrent={pathname === '/en/plans' ? 'page' : undefined}>Ways to Engage</MenuLink>
           </>
         ) : (
@@ -100,7 +100,7 @@ export default function SiteNavigation({ siteName, english, counterparts, analyt
   );
 }
 
-function ContentDropdown({ pathname, current }) {
+function ContentDropdown({ pathname, current, english = false }) {
   const [open, setOpen] = useState(false);
   const trigger = useRef(null);
 
@@ -112,7 +112,7 @@ function ContentDropdown({ pathname, current }) {
     <div
       className="content-dropdown"
       onPointerEnter={(event) => {
-        if (event.pointerType === 'mouse') setOpen(true);
+        if (!english && event.pointerType === 'mouse') setOpen(true);
       }}
       onPointerLeave={(event) => {
         if (event.pointerType === 'mouse') setOpen(false);
@@ -137,13 +137,21 @@ function ContentDropdown({ pathname, current }) {
         aria-controls="content-dropdown-links"
         onClick={() => setOpen((value) => !value)}
       >
-        コンテンツ <span aria-hidden="true" className="content-dropdown-chevron">⌄</span>
+        {english ? 'Works' : 'コンテンツ'} <span aria-hidden="true" className="content-dropdown-chevron">⌄</span>
       </button>
       {open && (
         <div className="content-dropdown-list" id="content-dropdown-links">
-          <MenuLink href="/content" onNavigate={() => setOpen(false)}>記事</MenuLink>
-          <MenuLink href="/encyclopedias" onNavigate={() => setOpen(false)}>図鑑・雑誌</MenuLink>
-          <MenuLink href="/cards" onNavigate={() => setOpen(false)}>カード</MenuLink>
+          {english ? (
+            <>
+              <MenuLink href="/en/cards" onNavigate={() => setOpen(false)}>Cards</MenuLink>
+              <MenuLink href="/en/encyclopedias" onNavigate={() => setOpen(false)}>Illustrated Guides</MenuLink>
+              <a href="/content">Articles</a>
+            </>
+          ) : <>
+            <MenuLink href="/content" onNavigate={() => setOpen(false)}>記事</MenuLink>
+            <MenuLink href="/encyclopedias" onNavigate={() => setOpen(false)}>図鑑・雑誌</MenuLink>
+            <MenuLink href="/cards" onNavigate={() => setOpen(false)}>カード</MenuLink>
+          </>}
         </div>
       )}
     </div>

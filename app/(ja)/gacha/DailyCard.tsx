@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import CardItem from '@/components/CardItem';
+import CardItem, { type Translation } from '@/components/CardItem';
 import type { Card } from '@/lib/cards';
 import styles from './page.module.css';
 
@@ -26,8 +26,8 @@ function japanDay(now = Date.now()) {
   return new Date(now + JST_OFFSET_MS).toISOString().slice(0, 10);
 }
 
-function readDraw(day: string) {
-  const stored = localStorage.getItem(DRAW_KEY);
+function readDraw(day: string, key: string) {
+  const stored = localStorage.getItem(key);
   if (!stored) return null;
   try {
     const draw = JSON.parse(stored);
@@ -59,7 +59,8 @@ function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
-function Deck({ cardIds, onDraw }: {
+function Deck({ cardIds, onDraw, english }: {
+  english: boolean;
   cardIds: string[];
   onDraw: (cardId: string, entrance: Entrance) => void;
 }) {
@@ -87,7 +88,7 @@ function Deck({ cardIds, onDraw }: {
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
   function playMotion(kind: DeckMotion) {
-    const message = kind === 'shuffling' ? '山札をシャッフルしました。' : '';
+    const message = kind === 'shuffling' ? (english ? 'Deck shuffled.' : '山札をシャッフルしました。') : '';
     setShuffleMessage('');
     if (prefersReducedMotion()) {
       setShuffleMessage(message);
@@ -151,20 +152,20 @@ function Deck({ cardIds, onDraw }: {
     setGroup(next);
   }
 
-  if (!order.length) return <p className={styles.notice}>カードを準備中です。</p>;
+  if (!order.length) return <p className={styles.notice}>{english ? 'Preparing cards…' : 'カードを準備中です。'}</p>;
 
   return (
     <>
       <div className={styles.toolbar}>
-        <h2>山札 <span>{order.length}枚</span></h2>
+        <h2>{english ? 'Deck' : '山札'} <span>{order.length}{english ? '' : '枚'}</span></h2>
         <button type="button" className={styles.control} onClick={shuffleDeck} aria-disabled={locked}>
-          <span aria-hidden="true">⤨</span> シャッフル
+          <span aria-hidden="true">⤨</span> {english ? 'Shuffle' : 'シャッフル'}
         </button>
       </div>
-      <div className={styles.modes} role="group" aria-label="カードの引き方">
+      <div className={styles.modes} role="group" aria-label={english ? 'How to draw' : 'カードの引き方'}>
         {([
-          ['stack', '山札から引く'],
-          ['spread', '広げて選ぶ'],
+          ['stack', english ? 'Draw from the deck' : '山札から引く'],
+          ['spread', english ? 'Spread and choose' : '広げて選ぶ'],
         ] as const).map(([value, label]) => (
           <button
             key={value}
@@ -199,18 +200,20 @@ function Deck({ cardIds, onDraw }: {
               <button
                 type="button"
                 className={styles.stackButton}
-                aria-label="山札の一番上を引く"
+                aria-label={english ? 'Draw the top card' : '山札の一番上を引く'}
                 aria-disabled={locked}
                 onClick={event => choose(0, event.currentTarget)}
               ><span className={styles.cardBack} aria-hidden="true" /></button>
             )}
           </div>
           <span className={styles.pileLabel}>
-            {spread ? (remaining > 0 ? `残り ${remaining}枚` : '') : '山札を押して1枚引く'}
+            {spread
+              ? (remaining > 0 ? (english ? `${remaining} left` : `残り ${remaining}枚`) : '')
+              : (english ? 'Tap the deck to draw a card' : '山札を押して1枚引く')}
           </span>
         </div>
         {spread && (
-          <div ref={hand} className={styles.hand} role="group" aria-label="広げたカード">
+          <div ref={hand} className={styles.hand} role="group" aria-label={english ? 'Spread cards' : '広げたカード'}>
             {order.slice(start, end).map((_, index) => {
               const position = start + index;
               return (
@@ -218,7 +221,7 @@ function Deck({ cardIds, onDraw }: {
                   key={index}
                   type="button"
                   className={styles.cardSlot}
-                  aria-label={`${position + 1}番目のカードを引く`}
+                  aria-label={english ? `Draw card ${position + 1}` : `${position + 1}番目のカードを引く`}
                   aria-disabled={locked}
                   onClick={event => choose(position, event.currentTarget)}
                 >
@@ -229,21 +232,21 @@ function Deck({ cardIds, onDraw }: {
           </div>
         )}
       </div>
-      {spread && (
-        <div className={styles.pager} role="group" aria-label="山札の表示範囲">
+      {spread && groupCount > 1 && (
+        <div className={styles.pager} role="group" aria-label={english ? 'Card range' : '山札の表示範囲'}>
           <button
             type="button"
             className={styles.control}
             onClick={() => changeGroup(group - 1)}
-            aria-label="前の範囲"
+            aria-label={english ? 'Previous range' : '前の範囲'}
             aria-disabled={locked || group === 0}
           >←</button>
           <label className={styles.range}>
-            <span>表示する位置</span>
+            <span>{english ? 'Showing cards' : '表示する位置'}</span>
             <select value={group} onChange={event => changeGroup(Number(event.target.value))} aria-disabled={locked}>
               {Array.from({ length: groupCount }, (_, index) => (
                 <option key={index} value={index}>
-                  {groupStart(index) + 1}〜{Math.min(groupStart(index) + CARDS_PER_GROUP, order.length)}番
+                  {groupStart(index) + 1}{english ? '–' : '〜'}{Math.min(groupStart(index) + CARDS_PER_GROUP, order.length)}{english ? '' : '番'}
                 </option>
               ))}
             </select>
@@ -252,17 +255,17 @@ function Deck({ cardIds, onDraw }: {
             type="button"
             className={styles.control}
             onClick={() => changeGroup(group + 1)}
-            aria-label="次の範囲"
+            aria-label={english ? 'Next range' : '次の範囲'}
             aria-disabled={locked || group + 1 === groupCount}
           >→</button>
         </div>
       )}
-      <p className={styles.srOnly} role="status">{shuffleMessage || (spread ? `${start + 1}〜${end}番を表示中` : '')}</p>
+      <p className={styles.srOnly} role="status">{shuffleMessage || (spread ? (english ? `Showing cards ${start + 1}–${end}` : `${start + 1}〜${end}番を表示中`) : '')}</p>
     </>
   );
 }
 
-function CardReveal({ card, entrance }: { card: Card; entrance?: Entrance }) {
+function CardReveal({ card, entrance, translation }: { card: Card; entrance?: Entrance; translation?: Translation }) {
   const [imageState, setImageState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
   const [animate] = useState(() => Boolean(entrance) && !prefersReducedMotion());
   const [pauseDone, setPauseDone] = useState(false);
@@ -325,7 +328,7 @@ function CardReveal({ card, entrance }: { card: Card; entrance?: Entrance }) {
 
   return (
     <>
-      <div className={styles.stage} ref={result} tabIndex={-1} role="group" aria-label="抽選結果">
+      <div className={styles.stage} ref={result} tabIndex={-1} role="group" aria-label={translation ? 'Your card for today' : '抽選結果'}>
         <div ref={reveal} className={styles.reveal}>
           <div className={styles.turner} data-turned={turned} data-animate={animate}>
             <div className={`${styles.revealBack} ${styles.cardBack}`} aria-hidden="true" />
@@ -333,6 +336,7 @@ function CardReveal({ card, entrance }: { card: Card; entrance?: Entrance }) {
               data-image-late={expiredWhile === 'downloading' && imageState === 'ready'}>
               <CardItem
                 card={card}
+                translation={translation}
                 imageDisplay={{
                   sizes: '(max-width: 420px) calc(100vw - 100px), 292px',
                   loading: 'eager',
@@ -346,7 +350,10 @@ function CardReveal({ card, entrance }: { card: Card; entrance?: Entrance }) {
         </div>
       </div>
       <p className={styles.resultNote} role="status">
-        {turned ? <><span className={styles.srOnly}>{card.name}。</span>今日のカードは何度でも見返せます。</> : 'カードをめくっています…'}
+        {turned ? (
+          translation ? <><strong>Your card for today</strong><br /><span className={styles.srOnly}>{translation.title}. </span>You can revisit today's card anytime.</>
+            : <><span className={styles.srOnly}>{card.name}。</span>今日のカードは何度でも見返せます。</>
+        ) : (translation ? 'Turning your card…' : 'カードをめくっています…')}
       </p>
     </>
   );
@@ -372,7 +379,16 @@ function SavedCard({ id }: { id: string }) {
   </p>;
 }
 
-export default function DailyCard({ cards, excludedIds }: { cards: Card[]; excludedIds: string[] }) {
+export default function DailyCard({ cards, excludedIds, translations }: {
+  cards: Card[];
+  excludedIds: string[];
+  translations?: Record<string, Translation>;
+}) {
+  const english = Boolean(translations);
+  const drawKey = english ? DRAW_KEY + ':en' : DRAW_KEY;
+  // A translated card that later became ineligible can still be revisited today.
+  const eligibleIds = useMemo(() => cards.filter(card => !excludedIds.includes(card.id))
+    .map(card => card.id), [cards, excludedIds]);
   const cardsById = useMemo(() => new Map(cards.map(card => [card.id, card])), [cards]);
   const [session, setSession] = useState<Session | 'storage-error' | null>(null);
 
@@ -391,7 +407,7 @@ export default function DailyCard({ cards, excludedIds }: { cards: Card[]; exclu
       const now = Date.now();
       const day = japanDay(now);
       try {
-        showSession({ day, cardId: readDraw(day) });
+        showSession({ day, cardId: readDraw(day, drawKey) });
       } catch {
         setSession('storage-error');
       }
@@ -400,7 +416,7 @@ export default function DailyCard({ cards, excludedIds }: { cards: Card[]; exclu
     }
 
     function handleStorage(event: StorageEvent) {
-      if (event.key === DRAW_KEY || event.key === null) refresh();
+      if (event.key === drawKey || event.key === null) refresh();
     }
 
     refresh();
@@ -415,23 +431,23 @@ export default function DailyCard({ cards, excludedIds }: { cards: Card[]; exclu
       window.removeEventListener('storage', handleStorage);
       document.removeEventListener('visibilitychange', refresh);
     };
-  }, [showSession]);
+  }, [showSession, drawKey]);
 
   async function drawCard(expectedDay: string, cardId: string, entrance: Entrance) {
     function save() {
       const day = japanDay();
-      const existing = readDraw(day);
+      const existing = readDraw(day, drawKey);
       if (existing !== null || day !== expectedDay) {
         showSession({ day, cardId: existing });
         return;
       }
-      localStorage.setItem(DRAW_KEY, JSON.stringify({ day, cardId }));
+      localStorage.setItem(drawKey, JSON.stringify({ day, cardId }));
       showSession({ day, cardId, entrance });
     }
 
     try {
       if (navigator.locks) {
-        await navigator.locks.request(DRAW_KEY, save);
+        await navigator.locks.request(drawKey, save);
       } else {
         save();
       }
@@ -446,30 +462,34 @@ export default function DailyCard({ cards, excludedIds }: { cards: Card[]; exclu
   return (
     <section className={styles.page} aria-labelledby="gacha-title">
       <header className={styles.intro}>
-        <h1 id="gacha-title">今日の一枚</h1>
-        <p>１日の意識をふんわり彩る</p>
+        <h1 id="gacha-title">{english ? 'Card of the Day' : '今日の一枚'}</h1>
+        <p>{english ? 'A gentle touch of color for your day.' : '１日の意識をふんわり彩る'}</p>
       </header>
       <div className={styles.table}>
         {session === null ? (
-          <p className={styles.notice} role="status">山札を準備しています…</p>
+          <p className={styles.notice} role="status">{english ? 'Preparing the deck…' : '山札を準備しています…'}</p>
         ) : session === 'storage-error' ? (
-          <p className={styles.notice} role="alert">結果を保存できません。ブラウザのサイトデータの保存を許可して、再読み込みしてください。</p>
+          <p className={styles.notice} role="alert">{english ? 'Unable to save your card. Allow site data storage and reload.' : '結果を保存できません。ブラウザのサイトデータの保存を許可して、再読み込みしてください。'}</p>
         ) : card ? (
-          <CardReveal key={`${session.day}:${card.id}`} card={card} entrance={session.entrance} />
-        ) : currentDraw !== null && excludedIds.includes(currentDraw) ? (
+          <CardReveal key={`${session.day}:${card.id}`} card={card} translation={translations?.[card.id]} entrance={session.entrance} />
+        ) : !english && currentDraw !== null && excludedIds.includes(currentDraw) ? (
           <SavedCard key={currentDraw} id={currentDraw} />
         ) : currentDraw !== null ? (
-          <p className={styles.notice} role="status">今日引いたカードを表示できません。明日またお試しください。</p>
-        ) : cardsById.size === 0 ? (
-          <p className={styles.notice} role="status">現在、引けるカードはありません。</p>
+          <p className={styles.notice} role="status">{english ? 'Your card is unavailable. Please try again tomorrow.' : '今日引いたカードを表示できません。明日またお試しください。'}</p>
+        ) : eligibleIds.length === 0 ? (
+          <p className={styles.notice} role="status">{english ? 'No cards available.' : '現在、引けるカードはありません。'}</p>
         ) : (
-          <Deck key={session.day} cardIds={[...cardsById.keys()]} onDraw={(id, entrance) => void drawCard(session.day, id, entrance)} />
+          <Deck key={session.day} english={english} cardIds={eligibleIds} onDraw={(id, entrance) => void drawCard(session.day, id, entrance)} />
         )}
       </div>
       <p className={styles.rule}>
-        <span>無料・ログイン不要。</span> <span>1日1回、日本時間の午前0時に更新。</span>
+        {english ? (
+          <><span>Free. No sign-in needed.</span> <span>One draw per day in each language.</span> <span>Resets at midnight, Japan time (JST).</span></>
+        ) : (
+          <><span>無料・ログイン不要。</span> <span>1日1回、日本時間の午前0時に更新。</span></>
+        )}
       </p>
-      <noscript><p className={styles.rule}>カードを引くにはJavaScriptを有効にしてください。</p></noscript>
+      <noscript><p className={styles.rule}>{english ? 'Enable JavaScript to draw a card.' : 'カードを引くにはJavaScriptを有効にしてください。'}</p></noscript>
     </section>
   );
 }

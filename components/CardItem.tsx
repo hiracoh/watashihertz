@@ -77,14 +77,14 @@ const NOISE_SVG_DATAURI =
 <circle cx='6' cy='6' r='0.5' fill='rgba(0,0,0,0.03)'/>\
 </svg>\")";
 
-const englishLabels: Record<string, string> = {
+export const englishLabels: Record<string, string> = {
   '人間の傾向': 'Human Tendencies',
   '人間・人生とは': 'Human Nature & Life',
   'よりよく生きる': 'Living Better',
   '専門職': 'For Professionals',
 };
 
-type Translation = { title: string; text: string; image: string; alt: string; caption?: string };
+export type Translation = { title: string; text: string; image: string; alt: string; caption?: string };
 
 export default function CardItem({ card, imageDisplay, detail = false, translation }: {
   translation?: Translation;
@@ -195,7 +195,7 @@ export default function CardItem({ card, imageDisplay, detail = false, translati
         }}
       >
         {imageDisplay?.unavailable ? (
-          <span>画像を表示できません</span>
+          <span>{translation ? 'Image unavailable' : '画像を表示できません'}</span>
         ) : (
           <Image
             src={translation?.image ?? card.image}
