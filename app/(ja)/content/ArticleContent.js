@@ -1,7 +1,7 @@
 import ContentReveal from '@/components/ContentReveal';
 import Image from 'next/image';
 import ArticleTitleFit from './ArticleTitleFit';
-import articlesData from '../../data/articles.json';
+import articlesData from '@/data/articles.json';
 
 // タグ一覧を集めるユーティリティ
 const collectTags = (items) => {

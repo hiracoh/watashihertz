@@ -5,11 +5,25 @@ import MenuLink from './MenuLink';
 import { usePathname } from 'next/navigation';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-export default function SiteNavigation({ siteName, analytics }) {
+export default function SiteNavigation({ siteName, english, counterparts, analytics }) {
   const pathname = usePathname();
   usePageViews(pathname, analytics);
   const section = pathname?.split('/')[1];
   const nav = useRef(null);
+  const home = english ? '/en' : '/';
+  const otherPath = counterparts[pathname] ?? (english ? '/' : '/en');
+  const homeOnly = pathname !== home && !counterparts[pathname];
+
+  // Client navigation can resolve a fragment before the browser expands its details.
+  useLayoutEffect(() => {
+    if (pathname !== '/en' || window.location.hash !== '#use') return;
+    const target = document.getElementById('use');
+    const details = target?.closest('details');
+    if (details) {
+      details.open = true;
+      target.scrollIntoView({ block: 'start' });
+    }
+  }, [pathname]);
 
   useLayoutEffect(() => {
     const header = nav.current?.closest('header');
@@ -43,17 +57,38 @@ export default function SiteNavigation({ siteName, analytics }) {
 
   return (
     <nav ref={nav} className="site-nav">
-      <MenuLink href="/" className="site-nav-item" ariaCurrent={pathname === '/' ? 'page' : undefined}
+      <MenuLink href={home} className="site-nav-item" ariaCurrent={pathname === home ? 'page' : undefined}
         style={{ fontWeight:700, textDecoration:'none', color:'var(--ink)' }}>
         <img className="site-home-logo" src="/studio-jinrui.webp" width="162" height="104"
-          alt={siteName + " ホーム"} />
+          alt={siteName + (english ? " Home" : " ホーム")} />
       </MenuLink>
       <div className="site-nav-links">
-        <MenuLink href="/gacha" className="site-nav-item" ariaCurrent={section === 'gacha' ? 'page' : undefined}
-          style={{ textDecoration:'none', color:'#444' }}>今日の一枚</MenuLink>
-        <ContentDropdown pathname={pathname} current={['content', 'cards', 'encyclopedias'].includes(section)} />
-        <MenuLink href="/plans" className="site-nav-item" ariaCurrent={section === 'plans' ? 'page' : undefined}
-          style={{ textDecoration:'none', color:'#444' }}>関わり方</MenuLink>
+        {english ? (
+          <>
+            <MenuLink href="/en#works" className="site-nav-item">Works</MenuLink>
+            {pathname === '/en'
+              ? <a href="#use" className="site-nav-item">Use of Our Work</a>
+              : <MenuLink href="/en#use" className="site-nav-item">Use of Our Work</MenuLink>}
+          </>
+        ) : (
+          <>
+            <MenuLink href="/gacha" className="site-nav-item" ariaCurrent={section === 'gacha' ? 'page' : undefined}
+              style={{ textDecoration:'none', color:'#444' }}>今日の一枚</MenuLink>
+            <ContentDropdown pathname={pathname} current={['content', 'cards', 'encyclopedias'].includes(section)} />
+            <MenuLink href="/plans" className="site-nav-item" ariaCurrent={section === 'plans' ? 'page' : undefined}
+              style={{ textDecoration:'none', color:'#444' }}>関わり方</MenuLink>
+          </>
+        )}
+      </div>
+      <div className="site-languages">
+        {english
+          ? <a lang="ja" hrefLang="ja" href={otherPath} className="site-nav-item">日本語</a>
+          : <span lang="ja" aria-current="true" className="site-nav-item">日本語</span>}
+        {english
+          ? <span lang="en" aria-current="true" className="site-nav-item">English</span>
+          : <a lang="en" hrefLang="en" href={otherPath} className="site-nav-item">
+              {homeOnly ? 'English Home' : 'English'}
+            </a>}
       </div>
     </nav>
   );

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import MenuLink from '@/components/MenuLink';
 import { notFound } from 'next/navigation';
 import CardItem from '@/components/CardItem';
 import ShareLink from '@/components/ShareLink';
@@ -71,9 +72,9 @@ export default async function EnglishWorkPage(props: Props) {
         <a href={work.download} download>Save image</a>
       </div>
       <nav aria-label="Work links">
-        <a href={'/en#' + work.id}>← Works</a>
+        <MenuLink href={'/en#' + work.id}>← Works</MenuLink>
         <a href={work.href} hrefLang="ja">Original in Japanese · <span lang="ja">{work.original}</span></a>
-        <a href="/en#use">Use of our work</a>
+        <MenuLink href="/en#use">Use of our work</MenuLink>
       </nav>
     </article>
   );

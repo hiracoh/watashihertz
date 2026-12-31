@@ -1,7 +1,7 @@
 "use client";
 
-import "../globals.css";
-import "../../components/NotoSans.css";
+import "../../globals.css";
+import "@/components/NotoSans.css";
 import { Noto_Sans_JP, Noto_Serif_JP } from "next/font/google";
 
 const notoSans = Noto_Sans_JP({

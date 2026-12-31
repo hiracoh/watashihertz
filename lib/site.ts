@@ -44,6 +44,8 @@ export const pages = {
   },
 };
 
+export const homeLanguages = { ja: pages.home.path, en: pages.english.path };
+
 type PageInfo = { path: string; title: string; description: string; image?: string; english?: boolean; languages?: Record<string, string>; imageAlt?: string };
 
 export function pageMetadata(page: PageInfo, index = true): Metadata {

@@ -9,7 +9,7 @@ const linkStyle = { color: 'var(--ink)', textUnderlineOffset: '0.2em' };
 export default function Plans() {
   return (
     <section>
-      <a style={linkStyle} href={pages.english.path} lang="en" hrefLang="en">English</a>
+      <a style={linkStyle} href={pages.english.path} lang="en" hrefLang="en">English Home</a>
       <h1 style={{ fontSize: '1.5rem', marginTop: '0.5rem' }}>{pages.support.title}</h1>
       <p>{siteName}では、すべてのカードを無料でご覧いただけます。</p>
 

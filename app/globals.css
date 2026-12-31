@@ -123,10 +123,12 @@ body {
 
 .site-header {
   padding: 0.45rem clamp(0.65rem, 3vw, 1.25rem);
+  container-type: inline-size;
 }
 
 .site-nav,
-.site-nav-links {
+.site-nav-links,
+.site-languages {
   display: flex;
   align-items: center;
   white-space: nowrap;
@@ -137,7 +139,54 @@ body {
   gap: 0.5rem clamp(0.5rem, 2vw, 1rem);
 }
 
+.site-languages {
+  margin-inline-start: auto;
+  gap: 0.15rem;
+}
+
+.site-languages .site-nav-item {
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.6rem;
+  color: #444;
+  text-decoration: none;
+  font-size: 0.875rem;
+}
+
+.site-languages [aria-current] {
+  background-color: #eee5d7;
+}
+
+html[lang="en"] .site-nav-links a {
+  color: #444;
+  text-decoration: none;
+}
+
+html[lang="en"] .home-steps-label {
+  text-align: center;
+  white-space: normal;
+  letter-spacing: normal;
+  font-size: clamp(0.75rem, 3.5vw, 1.25rem);
+}
+
+html[lang="en"] .home-intro {
+  container-type: inline-size;
+}
+
+@container (max-width: 14em) {
+  html[lang="en"] .home-steps {
+    flex-direction: column;
+  }
+  html[lang="en"] .home-steps-item {
+    width: 50%;
+  }
+  html[lang="en"] .home-steps-arrow {
+    transform: rotate(90deg);
+    margin-bottom: 0.5rem;
+  }
+}
+
 .site-nav-links {
+  flex-wrap: wrap;
   gap: clamp(0.4rem, 1.75vw, 0.75rem);
 }
 
@@ -200,7 +249,15 @@ body {
   }
 
   .site-nav-links {
-    display: contents;
+    order: 1;
+    flex-basis: 100%;
+    justify-content: space-between;
+    row-gap: 0.25rem;
+  }
+
+  html[lang="en"] .site-nav-links {
+    justify-content: center;
+    column-gap: 1.5rem;
   }
 
   .site-nav .site-nav-item {
@@ -214,6 +271,10 @@ body {
     font-size: 0.875rem;
   }
 
+  .site-nav .site-languages .site-nav-item {
+    padding-inline: 0.35rem;
+  }
+
   .site-nav-item[aria-current] {
     background-color: #eee5d7;
   }
@@ -224,5 +285,28 @@ body {
 
   .site-home-logo {
     width: clamp(46px, 14vw, 56px);
+  }
+}
+
+@container (max-width: 12em) {
+  .site-nav {
+    row-gap: 0;
+  }
+  .site-nav .site-nav-item {
+    padding-inline: 0;
+  }
+  .site-nav .site-languages .site-nav-item {
+    padding: 0.2rem;
+  }
+  .site-nav-links {
+    justify-content: center;
+  }
+  .content-dropdown-list {
+    left: 50%;
+    transform: translateX(-50%);
+    min-width: 0;
+  }
+  .content-dropdown-list a {
+    padding-inline: 0.5rem;
   }
 }
