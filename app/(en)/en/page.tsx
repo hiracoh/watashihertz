@@ -20,7 +20,7 @@ export default function EnglishPage() {
         <div className={styles.collections}>
           <MenuLink href={pages.englishCards.path}>Cards</MenuLink>
           <MenuLink href={pages.englishBooks.path}>Illustrated Guides</MenuLink>
-          <a href={pages.articles.path}>Articles</a>
+          <a href={pages.articles.path + '?hl=en'}>Articles <small>(list in Japanese)</small></a>
         </div>
         <ul className={styles.workIndex}>
           {works.map(work => (

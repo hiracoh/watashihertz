@@ -14,7 +14,11 @@ export default function Plans() {
           {futureWorkLinks[index]}
         </li>
       ))}
-      <li><a style={workLinkStyle} href={pages.articles.path}>Articles</a>{' '}{futureWorkLinks[3]}</li>
+      <li>
+        <a style={workLinkStyle} href={pages.articles.path + '?hl=en'}>Articles</a>{' '}
+        <span>(list in Japanese)</span> {futureWorkLinks[3]}{' '}
+        English translations are available for some articles on note.
+      </li>
     </PlansBody>
   );
 }

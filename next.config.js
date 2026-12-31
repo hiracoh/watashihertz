@@ -43,6 +43,7 @@ const nextConfig = {
       beforeFiles: [
         { type: 'query', key: 'q' },
         { type: 'query', key: 'tag' },
+        { type: 'query', key: 'hl', value: 'en' },
         { type: 'query', key: 'tab', value: '(?!articles$).+' },
       ].map(condition => ({
         source: '/content',

@@ -145,7 +145,7 @@ function ContentDropdown({ pathname, current, english = false }) {
             <>
               <MenuLink href="/en/cards" onNavigate={() => setOpen(false)}>Cards</MenuLink>
               <MenuLink href="/en/encyclopedias" onNavigate={() => setOpen(false)}>Illustrated Guides</MenuLink>
-              <a href="/content">Articles</a>
+              <a href="/content?hl=en" aria-label="Articles (list in Japanese)" title="Article list in Japanese">Articles</a>
             </>
           ) : <>
             <MenuLink href="/content" onNavigate={() => setOpen(false)}>記事</MenuLink>

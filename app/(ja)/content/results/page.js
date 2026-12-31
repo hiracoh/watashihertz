@@ -12,10 +12,11 @@ function firstValue(value) {
 }
 
 export default async function ContentResultsPage({ searchParams }) {
-  const { tab, q, tag } = await searchParams;
+  const { tab, q, tag, hl } = await searchParams;
 
   return (
     <ArticleContent
+      englishNote={firstValue(hl) === 'en'}
       tab={firstValue(tab) || 'articles'}
       q={firstValue(q).trim().toLowerCase()}
       tag={firstValue(tag).trim()}

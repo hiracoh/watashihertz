@@ -16,10 +16,18 @@ const customSummaries = {
   "https://note.com/hiracoh/n/n4d32a54331e6": "人間って実は…AIだった!?",
 };
 
-export default function ArticleContent({ tab = 'articles', q = '', tag = '' }) {
+function noteLink(href, englishNote) {
+  if (!englishNote || !href.startsWith('https://note.com/')) return href;
+  const url = new URL(href);
+  url.searchParams.set('hl', 'en');
+  return url.href;
+}
+
+export default function ArticleContent({ tab = 'articles', q = '', tag = '', englishNote = false }) {
+  const languageQuery = englishNote ? '&hl=en' : '';
 
   const tabs = [
-  { key: 'articles', label: '記事', href: '/content' },
+  { key: 'articles', label: '記事', href: englishNote ? '/content?hl=en' : '/content' },
   { key: 'encyclopedias', label: '図鑑・雑誌', href: '/encyclopedias' },
     { key: 'cards', label: 'カード', href: '/cards' },
 ];
@@ -41,7 +49,7 @@ export default function ArticleContent({ tab = 'articles', q = '', tag = '' }) {
 
   const articles = items.map(item => ({
     title: item.title,
-    link: item.url,
+    link: noteLink(item.url, englishNote),
     pubDate: item.date,
     thumb: item.thumb,
     summary: item.summary || '',
@@ -89,6 +97,7 @@ style={{
           {/* ① 検索フォーム */}
           <form action="/content" method="get" style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
             <input type="hidden" name="tab" value="articles" />
+            {englishNote && <input type="hidden" name="hl" value="en" />}
             <input
               name="q"
               aria-label="記事をキーワードで検索"
@@ -107,7 +116,7 @@ style={{
           {/* ② タグ一覧 */}
           <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', margin: '0.75rem 0' }}>
             <a
-              href="/content?tab=articles"
+              href={`/content?tab=articles${languageQuery}`}
               style={{
                 fontSize: 14,
                 padding: '0.25rem 0.6rem',
@@ -123,7 +132,7 @@ style={{
             {allTags.map(t => (
               <a
                 key={t}
-                href={`/content?tab=articles&tag=${encodeURIComponent(t)}`}
+                href={`/content?tab=articles&tag=${encodeURIComponent(t)}${languageQuery}`}
                 style={{
                   fontSize: 14,
                   padding: '0.25rem 0.6rem',
