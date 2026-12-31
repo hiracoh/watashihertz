@@ -3,3 +3,6 @@
 
 /public/en/saves/
 /public/en/rss.xml
+/public/rss.xml
+/public/pinterest/
+/.env.local

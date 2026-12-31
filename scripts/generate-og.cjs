@@ -2,7 +2,8 @@ const { createHash } = require('node:crypto');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const sharp = require('sharp');
-const { generateRss } = require('./generate-rss.cjs');
+const { generateRss, japaneseWorks } = require('./generate-rss.cjs');
+const japaneseDates = require('../data/japanese-rss.json');
 const cards = require('../data/cards.json');
 const books = require('../data/encyclopedias.json');
 const translations = require('../data/english.json');
@@ -60,30 +61,43 @@ async function render(source) {
   return filename;
 }
 
-async function saveArtwork(id, source) {
-  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid English work ID');
+async function saveArtwork(id, source, directory, japanese) {
+  if (!/^[a-z0-9-]+$/.test(id)) throw new Error('Invalid work ID');
   const artwork = await layer(source, 1200, 1200);
   const { width, height } = artwork.raw;
-  const footer = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="76">
+  // A small raster credit keeps Japanese glyphs independent of the build host's fonts.
+  const footer = japanese
+    ? await sharp(path.join(__dirname, 'japanese-credit.png'))
+      .resize(width, 76, { fit: 'contain', withoutEnlargement: true, background: '#00000000' })
+      .png().toBuffer()
+    : Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="76">
     <text x="50%" y="47" text-anchor="middle" font-family="sans-serif" font-size="27"
       fill="#605649">Studio Jinrui · studiojinrui.com</text>
   </svg>`);
   await sharp({ create: { width, height: height + 76, channels: 3, background } })
     .composite([{ ...artwork, top: 0, left: 0 }, { input: footer, top: height, left: 0 }])
     .jpeg({ quality: 92, chromaSubsampling: '4:4:4', mozjpeg: true })
-    .toFile(path.join(saves, id + '.jpg'));
+    .toFile(path.join(directory, id + '.jpg'));
+}
+
+async function saveWorks(works, directory, japanese = false) {
+  await fs.mkdir(directory, { recursive: true });
+  const saveNames = new Set(works.map(({ id }) => id + '.jpg'));
+  for (const { id, source } of works) await saveArtwork(id, source, directory, japanese);
+  for (const name of await fs.readdir(directory)) {
+    if (/^[a-z0-9-]+\.jpg$/.test(name) && !saveNames.has(name)) await fs.unlink(path.join(directory, name));
+  }
 }
 
 async function generate() {
-  await fs.mkdir(saves, { recursive: true });
   const originals = new Map([...cards, ...shonin.items].map(item => [item.id, item.image]));
   const english = translations.map(({ id, image }) => ({ id, source: image ?? originals.get(id) }));
-  const saveNames = new Set(english.map(({ id }) => id + '.jpg'));
-  for (const { id, source } of english) await saveArtwork(id, source);
-  for (const name of await fs.readdir(saves)) {
-    if (/^[a-z0-9-]+\.jpg$/.test(name) && !saveNames.has(name)) await fs.unlink(path.join(saves, name));
-  }
+  await saveWorks(english, saves);
   await generateRss(translations, saves);
+  const japanese = japaneseWorks(japaneseDates, cards, books.map(book => require('../data/encyclopedias/' + book.id + '.json')));
+  const pins = path.join(root, 'pinterest');
+  await saveWorks(japanese.map(({ id, image }) => ({ id, source: image })), pins, true);
+  await generateRss(japanese, pins, 'ja');
   await fs.mkdir(output, { recursive: true });
   await fs.mkdir(manifestDir, { recursive: true });
   const sources = [...new Set([
