@@ -40,9 +40,9 @@
   {
     "id": "c030",
     "title": "The Ear Closest to the Advice",
-    "alt": "A speaker addresses two listeners. The speech bubble curves back toward the speaker’s ear.",
-    "caption": "“Advice.”",
-    "text": "When parents advise children, bosses advise employees, or friends advise each other, sometimes the person who most needs to hear the advice is the one giving it."
+    "alt": "A man addresses two listeners. From his speech bubble, marked “Advice,” a red arrow loops around his head to his own ear.",
+    "text": "When parents advise children, bosses advise employees, or friends advise each other, sometimes the person who most needs to hear the advice is the one giving it.",
+    "image": "/en/c030.webp"
   },
   {
     "id": "c042",
@@ -55,9 +55,9 @@
   {
     "id": "shonin-001",
     "title": "Waiting to Be Invited",
-    "alt": "A person rests their cheek on one hand and looks at a restaurant post on a phone.",
-    "caption": "On the phone screen: “Anyone want to come here with me sometime? ✨”",
-    "text": "Instead of inviting someone, we wait for an invitation. It’s easier to feel we matter that way. And our pride stays intact."
+    "alt": "A person rests their cheek on one hand and looks at a restaurant post on a phone. The post reads “Anyone want to come here with me sometime? ✨”",
+    "text": "Instead of inviting someone, we wait for an invitation. It’s easier to feel we matter that way. And our pride stays intact.",
+    "image": "/en/shonin-001.webp"
   },
   {
     "id": "shonin-002",
@@ -172,43 +172,43 @@
     "id": "c068",
     "title": "Beneath the Act",
     "text": "Words and actions are visible, so they easily capture our attention. Yet their very nature changes greatly depending on the way of being that gives rise to them.",
-    "alt": "A woman with a strained expression hugs a wide-eyed child tightly. Roots run down from them to pale figures underground: one clawing at the air, one with hands on hips, one huddled in chains. A black cat peers at the ground.",
-    "caption": "“I love you so much.”"
+    "alt": "A woman with a strained expression hugs a wide-eyed child tightly, saying “I love you so much.” Roots run down from them to pale figures underground: one clawing at the air, one with hands on hips and one huddled in chains. A black cat peers at the ground.",
+    "image": "/en/c068.webp"
   },
   {
     "id": "c063",
     "title": "Reality Is a Shadow",
     "text": "Reality is something like this: light falls on you, and your way of being (mood, memories, state of health, DNA and more) is cast as a shadow on a screen.",
-    "alt": "Light strikes a man from behind. His shadow streams across a large screen and splits into many human figures and stacks of coins. A lit-up sign stands beside it.",
-    "caption": "The sign reads: “Now Showing: Reality.”"
+    "alt": "Light strikes a man from behind. His shadow streams across a large screen and splits into many human figures and stacks of coins. A horizontal illuminated sign at the lower right reads “Now Showing Reality.”",
+    "image": "/en/c063.webp"
   },
   {
     "id": "c057",
     "title": "Blaming Yourself = Blaming Others",
     "text": "We wield the same blade; only the target changes. Blaming ourselves may seem better, but the underlying way of being is the same: identify the culprit and attack.",
-    "alt": "A weeping woman raises a whip over two kneeling figures, each with a label on their back. The one on the right wears the same robe and red hair ribbon as she does.",
-    "caption": "Left: “Blaming others.” Right: “Blaming yourself.”"
+    "alt": "A woman with a pained expression raises a whip over two kneeling figures. Broad labels on their backs read “Blaming Others” and “Blaming Yourself.” The figure on the right wears the same robe and red hair ribbon as the standing woman.",
+    "image": "/en/c057.webp"
   },
   {
     "id": "c039",
     "title": "Life Is a Self-Driving Car",
     "text": "We have the “feeling” of deciding and choosing for ourselves, but the reality is closer to being driven along. Life is for enjoying the feel of the wheel and the view from the window.",
-    "alt": "A triumphant man rides in an old-fashioned automobile, holding its detached steering wheel above his head.",
-    "caption": "“Life is what you make it!” The license plate reads: “Self-driving car.”"
+    "alt": "A triumphant man rides in an old-fashioned automobile, holding its detached steering wheel above his head and declaring, “Life is what you make it!” The license plate reads “Self-Driving Car.”",
+    "image": "/en/c039.webp"
   },
   {
     "id": "c029",
     "title": "Real Problem-Solving",
     "text": "A problem is truly resolved not when we find a solution or someone is punished, but when our perspective shifts and we realize it was never a problem in the first place.",
-    "alt": "A man struggles beneath a huge boulder in the first scene. In the second, he stands calmly as the boulder dissolves into dust.",
-    "caption": "The boulder reads “Problem.” “What was I so worked up about…?”"
+    "alt": "A man struggles beneath a huge boulder marked “Problem.” In the second scene, he stands calmly as the boulder and its lettering crumble into dust, wondering, “What was I so worked up about…?”",
+    "image": "/en/c029.webp"
   },
   {
     "id": "c002",
     "title": "Victimhood Hot Springs",
     "text": "There is a certain comfort in being the victim. The validation we receive as concern and sympathy, and the free pass to stay as we are, can make us want to soak a little longer.",
-    "alt": "Two people linger in an outdoor hot spring beside a wooden sign. A black cat walks away in the distance.",
-    "caption": "The sign reads: “Honored victims, this way.”"
+    "alt": "Two people linger in an outdoor hot spring beside a horizontal wooden sign reading “Honored Victims, This Way.” A black cat walks away in the distance.",
+    "image": "/en/c002.webp"
   },
   {
     "id": "c098",
@@ -256,148 +256,148 @@
     "id": "c099",
     "title": "Love and Affection",
     "text": "Much of what humans call “love” is affection. Affection contains human elements such as dependence, clinging and a sense of lack. It’s not a matter of good or bad. Love and affection are entirely different things.",
-    "alt": "A serene, moss-covered Buddha statue holds a stone sphere in its lap, a black cat asleep at its feet. Beside it, a crowd of people, some beaming, some in tears, strains to hold up a large golden sphere.",
-    "caption": "Left: “Love.” Right: “Affection.”"
+    "alt": "A serene, moss-covered Buddha statue holds a stone sphere engraved “Love,” a black cat asleep at its feet. Beside it, a crowd, some beaming and some in tears, strains to hold up a golden sphere engraved “Affection.”",
+    "image": "/en/c099.webp"
   },
   {
     "id": "c097",
     "title": "The Exchange Called Silence",
     "text": "When silence falls, we ask questions just to fill the gap. Can we offer a peaceful silence and keep observing, undisturbed by our own awkwardness or anxiety?",
-    "alt": "One woman sits quietly with her gaze lowered. Across the table, another leans forward anxiously, trying to break the silence.",
-    "caption": "“S-so, your goal for next time…”"
+    "alt": "One woman sits quietly with her gaze lowered. Across the table, another leans forward anxiously, trying to break the silence with “S-so, your goal for next time…”",
+    "image": "/en/c097.webp"
   },
   {
     "id": "c094",
     "title": "Ego at Its Most Beautiful",
     "text": "However beautiful a wish like this may seem, it is ego, and it gets in the way of what we are capable of. Can we stay calm and simply give ourselves to the conversation or the treatment?",
-    "alt": "A concerned man sits with his hands clasped, looking intently at the woman before him. His wish appears in a dark cloud above his head.",
-    "caption": "“I want you to get better.”"
+    "alt": "A concerned man sits with his hands clasped, looking intently at the woman before him. His wish, “I want you to get better,” appears faintly in a dark cloud above his head.",
+    "image": "/en/c094.webp"
   },
   {
     "id": "c091",
     "title": "The Reaction Thief",
     "text": "Before the other person has expressed how they feel, we respond with our own impressions, sweeping them into our reaction. First, let’s receive their experience just as it is in their own world.",
-    "alt": "A man tells a woman about something that happened. She responds with delight in one scene and anger in another. A green cloth bundle is tied over her shoulders, the classic look of a cartoon burglar in Japan.",
-    "caption": "Left: “…and that’s what they said.” “That must have made you happy!”\nRight: “…and then that happened.” “Ugh, that’s infuriating!”"
+    "alt": "A man says “…and that’s what they said” and “…and then that happened.” A woman cuts in with “That must have made you happy!” and “Ugh, that’s infuriating!” She wears a green cloth bundle over her shoulders, like a cartoon burglar in Japan.",
+    "image": "/en/c091.webp"
   },
   {
     "id": "c089",
     "title": "Courage with Strings Attached",
     "text": "We open up or apologize to draw the response we want from someone. When we act in expectation of something in return, the act loses its purity, and the future that follows changes too.",
-    "alt": "A woman speaks hesitantly in one scene and apologizes in another. Above her appear imagined figures offering the responses she hopes to receive.",
-    "caption": "Left: “Actually, back then…” “Actually, I also…”\nRight: “I’m sorry.” “I’m sorry too.”"
+    "alt": "A woman says “Actually, back then…” in one scene and “I’m sorry” in another. Above her, imagined figures offer the responses she hopes to hear: “Actually, me too…” and “I’m sorry too.”",
+    "image": "/en/c089.webp"
   },
   {
     "id": "c087",
     "title": "The Side Effects of Empathy",
     "text": "Receiving empathy feels good, and we readily translate that into “I’m happy.” Yet it also locks both people into how they currently see things and their ways of being (the same patterns in life).",
-    "alt": "Two women sit over tea. One frowns in indignation, chin on hand. The other leans in with both hands raised, delighted to be understood.",
-    "caption": "“Wow… that person’s awful.” “Wait, so it’s not just me, right!?”"
+    "alt": "Two women sit over tea. One frowns in indignation, saying “Wow… that person’s awful.” The other leans in with both hands raised, asking “Wait, so it’s not just me, right!?”",
+    "image": "/en/c087.webp"
   },
   {
     "id": "c086",
     "title": "The Limits of Words",
     "text": "Putting something into words means picking out the part illuminated by a beam of light. The moment we do so, what remains insufficiently explained, or cannot be explained at all, is buried in darkness.",
-    "alt": "A smiling man shines a flashlight at large characters in the darkness, lighting only a small part. Of two listeners, one looks delighted and the other doubtful.",
-    "caption": "Sash: “Now putting it into words.” Characters: “The subject.”"
+    "alt": "A smiling man wearing a sash reading “Putting It into Words” shines a flashlight on the words “The Subject” in the darkness. Only a small portion of the lettering is clearly visible. Of two listeners, one looks delighted and the other doubtful.",
+    "image": "/en/c086.webp"
   },
   {
     "id": "c085",
     "title": "That Hit a Nerve",
     "text": "If someone’s remark unsettles your emotions or sends you scrambling to arm yourself with arguments, it’s a sign that something at your core has been touched. The ego is desperately trying to hide.",
-    "alt": "A kabuki actor addresses two people. One clenches her fists in anger, while the other begins an elaborate verbal defense. Red sparks appear on both their foreheads.",
-    "caption": "“You two are so…” “Well, actually…”"
+    "alt": "A kabuki actor tells two people, “You two are so ___.” One clenches her fists in anger, while the other begins, “Well, actually,” followed by lines of scribbled speech. Red sparks appear on both their foreheads.",
+    "image": "/en/c085.webp"
   },
   {
     "id": "c081",
     "title": "The People and Society",
     "text": "People and society exist in resonance, each a mirror of the other. If there is discord, conflict and ego in people’s everyday lives, world affairs and politics will take on the same appearance.",
-    "alt": "Two enormous figures arm-wrestle. One contains scenes of ordinary people’s daily lives; the other contains national flags, political meetings, markets, industry and global conflicts.",
-    "caption": "Left: “The people.” Right: “Society.”"
+    "alt": "Two enormous figures labeled “The People” and “Society” arm-wrestle. One contains scenes of ordinary daily life; the other contains national flags, political meetings, markets, industry and global conflicts.",
+    "image": "/en/c081.webp"
   },
   {
     "id": "c077",
     "title": "The Magnetic Pull of Stress",
     "text": "When our minds and bodies vibrate at the frequency of stress and fatigue, we’re drawn to junk and whatever stimulates dopamine, and we get hooked more easily.",
-    "alt": "A man grips a set of gears against his chest. Chains connect him to junk food, alcohol, strenuous exercise, a sauna, social media, short videos and gambling or trading.",
-    "caption": "The signs read “Social media” and “Short videos.”"
+    "alt": "A man grips a set of gears against his chest. Chains connect him to junk food, alcohol, strenuous exercise, a sauna, items labeled “Social Media” and “Short Videos,” and gambling or trading.",
+    "image": "/en/c077.webp"
   },
   {
     "id": "c067",
     "title": "Because of All They Did for Me",
     "text": "“They’ve done so much for me,” “I owe them for helping me through hard times,” “It’s the proper thing to do”… All of this looks beautiful, yet our minds are often still living in the past.",
-    "alt": "A man strains to walk forward with a heavy bundle on his back, dragging three iron balls attached to chains.",
-    "caption": "The iron balls read “Obligation,” “Debt of gratitude” and “Custom.”"
+    "alt": "A man strains forward with a heavy bundle on his back, dragging three chained iron balls engraved “Obligation,” “Debt of Gratitude” and “Custom.”",
+    "image": "/en/c067.webp"
   },
   {
     "id": "c066",
     "title": "Feelings Are Copied and Pasted",
     "text": "The feeling we start with is copied and pasted into the future. Even if our actions look righteous, even if our wishes come true, the stretched elastic tends to pull us back to that same feeling.",
-    "alt": "Two furious people struggle to run forward, their waists tied by stretched elastic bands to a large rock behind them.",
-    "caption": "Rock: “Anger.” “I won’t forgive this!” “This is wrong!”"
+    "alt": "Two furious people struggle to run forward, their waists tied by stretched elastic bands to a large rock marked “Anger.” Their cries read “I won’t forgive this!” and “This is wrong!”",
+    "image": "/en/c066.webp"
   },
   {
     "id": "c064",
     "title": "Abusive Comments Are Farts",
     "text": "Abusive comments are how highly stressed people vent gas. Often in a bad mood, they interpret everything from a low dimension, through a narrow lens.",
-    "alt": "A man hunched over a laptop releases a cloud of gas toward a woman standing on a train, looking at her phone. A stress gauge is nearly full, and a scale from 1 to 10 points just past 1.",
-    "caption": "Gauge: “Stress.” Scale: “Dimension.”"
+    "alt": "A man hunched over a laptop releases a cloud of gas toward a woman on a train looking at her phone. An arrow points down on a nearly full gauge labeled “Stress,” while a scale from 1 to 10 labeled “Dimension” points just past 1.",
+    "image": "/en/c064.webp"
   },
   {
     "id": "c061",
     "title": "Turning My Success into Your Rule",
     "text": "We impose on others the formula we credit for our own success. We overlook that people differ, and that the formula itself is a crude conclusion drawn in hindsight.",
-    "alt": "A woman fires an oversized launcher at a startled man, striking him in the face with a projectile.",
-    "caption": "Launcher: “My success story.” “This is definitely the best way!”"
+    "alt": "A woman fires an oversized launcher engraved “My Success Story,” its cannonball smashing into a man’s face, as she declares, “This is definitely the best way!”",
+    "image": "/en/c061.webp"
   },
   {
     "id": "c059",
     "title": "From “I Can’t” to “I Don’t Want To”",
     "text": "When we see someone and think, “I’d never want to do that,” we may be looking away from the self who can’t do it in the first place, and swapping in a self who simply doesn’t want to.",
-    "alt": "A man raises his hand to speak before a large gathering. Two seated men respond with dismissive expressions and gestures.",
-    "caption": "“Ridiculous.” “I’d never want to do that.” “No way.”"
+    "alt": "A man raises his hand to speak before a large gathering. Two seated men respond with dismissive expressions and gestures. The three remarks read “Ridiculous,” “I’d never want to do that” and “No way.”",
+    "image": "/en/c059.webp"
   },
   {
     "id": "c056",
     "title": "When Communication Is Impossible",
     "text": "No matter how plainly we speak, we will never get through to listeners who try to understand with their heads alone, filter our words through their own beliefs, or have no comparable experience.",
-    "alt": "A woman addresses four listeners seated with their backs to us. Three wear labels: two look puzzled, and one imagines a triumphant figure on a mountaintop. The fourth, unlabeled, sits up as if something has clicked.",
-    "caption": "The labels read “Understanding with the head,” “No similar experience” and “My own values.”"
+    "alt": "A woman addresses four listeners seated with their backs to us. Three wear labels reading “Intellect Alone,” “No Similar Experience” and “My Own Values.” The first two look puzzled, while the third imagines a triumphant figure on a mountaintop. The fourth, unlabeled listener sits up as if something has clicked.",
+    "image": "/en/c056.webp"
   },
   {
     "id": "c055",
     "title": "The Minority That Looks Like the Majority",
     "text": "When an emotional post draws a huge response, it’s people who cannot manage or regulate their own emotions making a lot of noise. That doesn’t make them the majority.",
-    "alt": "A woman looks at a social media post with 3,000 comments and 25,000 likes. Emotional figures shouting through megaphones surround her.",
-    "caption": "“So-and-so is completely in the wrong. I won’t forgive this.”"
+    "alt": "A woman looks at a social media post reading “___ is completely in the wrong. I won’t forgive this.” It shows 3,000 comments and 25K likes. Clouds billow from the phone, filled with emotional figures shouting through megaphones.",
+    "image": "/en/c055.webp"
   },
   {
     "id": "c052",
     "title": "Drowning in Hindsight",
     "text": "The laws humans discover are conclusions drawn in hindsight, riddled with exceptions. We search the past for things that fit our theories, and the present for things that will prove them.",
-    "alt": "A man with an oversized head peers through long-handled spectacles, standing on one pillar among countless others. Only a few glow, linked to his by lines of light.",
-    "caption": "The labels read “Past,” “Present” and “Event.”"
+    "alt": "A man with an oversized head peers through long-handled spectacles, standing on a pillar marked “Event” among countless others. A sign on the left reads “Past,” and one on the right reads “Present.” On each side, only a few pillars glow, linked to his by lines of light.",
+    "image": "/en/c052.webp"
   },
   {
     "id": "c046",
     "title": "What I “Really” Want",
     "text": "What we take for our true wishes is often the desire of the ego (the brain): excitement, in other words. Leaving the voices of the soul and the gut behind, we charge ahead for a while, convinced that “this is who I am.”",
-    "alt": "A barefoot man clenches his fists as lightning bursts above his head. Two quieter streams of color linger behind him.",
-    "caption": "“This is what I really want!!” The two streams read “Soul” and “Gut.”"
+    "alt": "A barefoot man clenches his fists as lightning bursts above his head and he shouts, “This is what I really want!!” Two quieter streams of color behind him are labeled “Soul” and “Gut.”",
+    "image": "/en/c046.webp"
   },
   {
     "id": "c041",
     "title": "Building Yourself Up by Putting Others Down",
     "text": "When we need to compare ourselves with others or put them down in order to affirm or show off our own worth, what lies underneath is a lack of confidence and a weak sense of self-acceptance.",
-    "alt": "A man laughs proudly while pointing at three wooden signs. Behind him, a translucent version of himself looks distressed and insecure.",
-    "caption": "“Compared with so-and-so…” “At least I’m better than so-and-so…” “Unlike that guy…”"
+    "alt": "A man laughs proudly, pointing at someone out of view. Three wooden signs beside him read “Compared to ___,” “At Least Better Than ___” and “Unlike That Guy.” Behind him, a translucent version of himself hangs his head in dejection.",
+    "image": "/en/c041.webp"
   },
   {
     "id": "c033",
     "title": "The Roots of Suffering",
     "text": "All the heavy feelings humans carry come down to fear and guilt (“Not okay as I am”). When we can step back and see our suffering from this perspective, things begin to unfold differently.",
-    "alt": "A lone silhouette faces a vast dark network branching into two large masses, from which many smaller dark spheres emerge.",
-    "caption": "Top: “Sense of separation.” Branches: “Fear” and “Guilt.”"
+    "alt": "A lone silhouette faces a vast dark network. At the top, a mass labeled “Sense of Separation” branches into two others, “Fear” and “Guilt,” from which many smaller dark spheres spread.",
+    "image": "/en/c033.webp"
   },
   {
     "id": "c034",
@@ -410,22 +410,22 @@
     "id": "c031",
     "title": "It’s Almost All Boomerangs",
     "text": "Whenever we have something to say or think about another person (family, colleagues, friends, celebrities), 99.9% of it is a boomerang. Take a very, very, very close look at your own words.",
-    "alt": "A woman and a man gossip and gesture while the boomerangs they have thrown curve back and strike their own heads.",
-    "caption": "“That person can be so…” “I bet they’re thinking…”"
+    "alt": "A woman and a man gossip as the boomerangs they have thrown curve back and strike their own heads. They say, “That person can be so ___.” and “I bet they’re thinking ___!”",
+    "image": "/en/c031.webp"
   },
   {
     "id": "c028",
     "title": "The Long Way from Heart to Mouth",
     "text": "Simply expressing the gratitude and apologies that arise within us keeps our relationships flowing smoothly. When the ego blocks them in our throat, can we find the courage to kick them through?",
-    "alt": "A tiny man inside an enormous mouth tries to kick a ball past three dark figures blocking the way.",
-    "caption": "Ball: “Sincerity.” The blockers read “Shame,” “Pride” and “Fear.”"
+    "alt": "A tiny man inside an enormous mouth tries to kick a ball labeled “Sincerity” out past three dark figures blocking the opening, labeled “Shame,” “Pride” and “Fear.”",
+    "image": "/en/c028.webp"
   },
   {
     "id": "c027",
     "title": "Satisfied with Understanding Others",
     "text": "When something unpleasant happens in a relationship, we make sense of the other person and feel satisfied. What gets left out is the perspective of “the self who makes such people appear before us.”",
-    "alt": "A detective-like man with a pipe studies two shadowy human figures, pleased with the explanation he has worked out.",
-    "caption": "“So that’s what they’re like inside. No wonder they act that way…”"
+    "alt": "A detective-like man with a pipe studies two shadowy human figures, pleased with his explanation: “So that’s what they’re like inside. No wonder they act that way…”",
+    "image": "/en/c027.webp"
   },
   {
     "id": "c025",
@@ -438,64 +438,64 @@
     "id": "c022",
     "title": "The Result Is Just a Bonus",
     "text": "As the saying goes, do all you can and leave the rest to heaven. The result is just a little bonus on the stick; the ice pop is the process. Let’s put our energy into expressing the voice within.",
-    "alt": "A surprised girl looks at the word revealed on the wooden stick of a partly eaten ice pop.",
-    "caption": "The stick reads “Result.”"
+    "alt": "A surprised girl looks at the word “Result” revealed on the wooden stick of a partly eaten ice pop.",
+    "image": "/en/c022.webp"
   },
   {
     "id": "c019",
     "title": "A Sucker for How-Tos and Results",
     "text": "The weaker our connection with ourselves, the more eagerly we latch onto formulas for success and try to control the outcome. Only humans are so preoccupied with whether they will bloom.",
-    "alt": "A drooling, human-headed horse gallops after an apple marked “How to” and a carrot, both dangling just beyond its reach. A black cat walks calmly toward a field of flowers.",
-    "caption": "The carrot reads “Results.”"
+    "alt": "A drooling, human-headed horse gallops after an apple marked “How to” and a carrot marked “Results,” both dangling just beyond its reach. A black cat walks calmly toward a field of flowers.",
+    "image": "/en/c019.webp"
   },
   {
     "id": "c020",
     "title": "Your Own Voice",
     "text": "It is easily drowned out by the sounds of the ego (thoughts and feelings) and our physical condition, yet the sound of the true self (the gut, the soul) is always there. Let’s gradually deepen our relationship with it.",
-    "alt": "A woman stands amid layers of swirling color around a golden light. Nearby, a child plays quietly beside a sleeping cat, with a similar light glowing within.",
-    "caption": "The labels read “Thoughts and feelings” and “Physical condition.”"
+    "alt": "A woman holds a hand to her face, a golden light at her center wrapped in swirling layers: a dark outer one labeled “Thoughts & Feelings” and a paler inner one labeled “Physical Condition.” Nearby, a child plays quietly beside a sleeping cat, a similar light glowing uncovered in the child’s chest.",
+    "image": "/en/c020.webp"
   },
   {
     "id": "c001",
     "title": "Watch Out for “Why”",
     "text": "When you angrily think, “Why do you…?” about another person, you’re rejecting difference and imposing your own sense of what is normal. That’s where division begins.",
-    "alt": "Four pairs of people argue beneath a large banner pulled through the sky by an airship.",
-    "caption": "Banner: “The Great ‘Why’ Brawl.”"
+    "alt": "Four pairs of people argue beneath a large banner pulled through the sky by an airship. The banner reads “The Great ‘Why’ Brawl.”",
+    "image": "/en/c001.webp"
   },
   {
     "id": "c003",
     "title": "I’m Me. And You’re Me, Too.",
     "text": "Bosses, parents, partners and others sometimes play the bully, painting other people in their own colors. At times without realizing it, they impose their abilities or the methods that worked for them on others.",
-    "alt": "A smiling man in a red robe paints another man’s gray clothing red while the latter looks uncomfortable.",
-    "caption": "“In the end, this is the best way.” “If I could do it, so can you.”"
+    "alt": "A smiling man in a red robe paints another man’s gray clothing red while the latter looks uncomfortable. Dark clouds above the smiling man read “In the end, this is the best way” and “If I could do it, so can you.”",
+    "image": "/en/c003.webp"
   },
   {
     "id": "c006",
     "title": "I Only Mean Well",
     "text": "When we express concern or offer advice with good intentions, it is often for our own sake. We may feel a sense of mission, which makes it difficult to recognize what we are doing.",
-    "alt": "A solemn woman clasps her hands against a dark background, with two phrases appearing in clouds beside her.",
-    "caption": "“I’m saying this for your own good.” “I only mean well.”"
+    "alt": "A solemn woman clasps her hands against a dark background. Two clouds beside her read “I’m saying this for YOUR own good” and “I only mean WELL,” with YOUR and WELL emphasized.",
+    "image": "/en/c006.webp"
   },
   {
     "id": "c012",
     "title": "The Film Called My Life",
     "text": "Are you absorbed in the story of your own life? If you keep meddling in the lives of family members or other people, it’s a sign that you aren’t enjoying your own story.",
-    "alt": "A woman watches a film with wide eyes, holding a bucket of popcorn and a drink.",
-    "caption": "On the screen: “My Life. Starring: Me.”"
+    "alt": "A woman watches a film with wide eyes, holding a bucket of popcorn and a drink. On the screen are the title “My Life” and the credit “Starring: Me.”",
+    "image": "/en/c012.webp"
   },
   {
     "id": "c015",
     "title": "From Self-Reflection to Self-Blame",
     "text": "When we consider our own responsibility for an unpleasant event, we can slip into blaming ourselves without noticing. Seeing where we come in and blaming ourselves are entirely different things.",
-    "alt": "A troubled woman chops a radish while resting her cheek on one hand. Four clouds of regret and self-criticism surround her.",
-    "caption": "“Why did I do that…?” “If only I’d done more…” “I always…” “Sigh… I hate everything now.”"
+    "alt": "A troubled woman chops a radish while resting her cheek on one hand. Four clouds read “Why did I do that…?” “If only I’d done more…” “I always…” and “Sigh… I hate everything now.”",
+    "image": "/en/c015.webp"
   },
   {
     "id": "c016",
     "title": "Keeping the One Who Hurt You as a Pet",
     "text": "To keep hating someone and holding on to a sense of victimhood is to keep feeding the person who hurt you, inside your own heart. To become lighter yourself, there is no way around forgiveness.",
-    "alt": "A sullen man rests his chin on one hand and grips a sword with the other. Inside his chest, a dark, spiky creature glares out from a cage surrounded by red sparks.",
-    "caption": "The creature is labeled “The one who hurt me.”"
+    "alt": "A sullen man rests his chin on one hand and grips a sword with the other. Inside his chest, a dark, spiky creature labeled “The One Who Hurt Me” glares out from a cage surrounded by red sparks.",
+    "image": "/en/c016.webp"
   },
   {
     "id": "c008",
