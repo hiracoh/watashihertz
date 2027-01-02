@@ -1,5 +1,5 @@
 .titleBar {
-  gap: 6px;
+  gap: 2px 4px;
   min-height: 40px;
   flex-wrap: wrap;
   align-content: center;
@@ -13,16 +13,16 @@
   position: relative;
   margin-left: auto;
   max-width: 100%;
-  padding: 5px 8px;
+  padding: 2px 4px;
   font-family: inherit;
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 10px;
+  line-height: 1.3;
   text-align: center;
   overflow-wrap: anywhere;
   font-weight: 500;
   color: #48504e;
-  letter-spacing: .08em;
-  text-indent: .08em;
+  letter-spacing: .03em;
+  text-indent: .03em;
   text-shadow: -.45px -.45px .5px rgb(25 36 33 / 35%), .65px .65px .5px rgb(255 255 255 / 75%);
 }
 
@@ -38,15 +38,10 @@
 @media (max-width: 369px) {
   .titleBar {
     padding-inline: 5px !important;
-    gap: 3px;
   }
 
   .titleBar > :is(h1, h2) {
     font-size: 16px !important;
     letter-spacing: 0 !important;
-  }
-
-  .plate {
-    padding-inline: 2px;
   }
 }
